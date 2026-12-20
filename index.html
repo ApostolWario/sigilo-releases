@@ -227,6 +227,7 @@
                             <div><span class="term-dim">00:01:08</span> <span class="term-amber font-semibold">TAILSCALE</span> <span>Nodo conectado (tsnet)</span></div>
                             <div class="pt-2 flex flex-wrap gap-3 text-xs">
                                 <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Clientes en línea: —</span>
+                                <span id="clientes-desplegados" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Clientes desplegados: —</span>
                                 <span id="servidores-estado" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Servidores: —</span>
                                 <span class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Cifrado: OK</span>
                                 <span class="px-2.5 py-1 rounded bg-[#4dc3ff]/10 text-[#4dc3ff] border border-[#4dc3ff]/25">Estado: Activo</span>
@@ -447,13 +448,17 @@
         async function cargarEstadoClientes() {
             const el = document.getElementById('clientes-en-linea');
             const elSrv = document.getElementById('servidores-estado');
-            if ((!el && !elSrv) || WORKER_URL.startsWith('https://REEMPLAZAR')) return;
+            const elTot = document.getElementById('clientes-desplegados');
+            if ((!el && !elSrv && !elTot) || WORKER_URL.startsWith('https://REEMPLAZAR')) return;
             try {
                 const r = await fetch(WORKER_URL + '/status');
                 if (!r.ok) return;
                 const d = await r.json();
                 if (el && typeof d.onlineCount === 'number') {
                     el.textContent = 'Clientes en línea: ' + d.onlineCount;
+                }
+                if (elTot && typeof d.totalCount === 'number') {
+                    elTot.textContent = 'Clientes desplegados: ' + d.totalCount;
                 }
                 if (elSrv && typeof d.serverCount === 'number') {
                     const activos = (typeof d.serverOnline === 'number') ? d.serverOnline : 0;
