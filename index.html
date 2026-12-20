@@ -228,6 +228,7 @@
                             <div class="pt-2 flex flex-wrap gap-3 text-xs">
                                 <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Clientes en línea: —</span>
                                 <span id="clientes-desplegados" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Clientes desplegados: —</span>
+                                <span id="clientes-historicos" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Acumulado histórico: —</span>
                                 <span id="servidores-estado" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Servidores: —</span>
                                 <span class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Cifrado: OK</span>
                                 <span class="px-2.5 py-1 rounded bg-[#4dc3ff]/10 text-[#4dc3ff] border border-[#4dc3ff]/25">Estado: Activo</span>
@@ -449,7 +450,8 @@
             const el = document.getElementById('clientes-en-linea');
             const elSrv = document.getElementById('servidores-estado');
             const elTot = document.getElementById('clientes-desplegados');
-            if ((!el && !elSrv && !elTot) || WORKER_URL.startsWith('https://REEMPLAZAR')) return;
+            const elHist = document.getElementById('clientes-historicos');
+            if ((!el && !elSrv && !elTot && !elHist) || WORKER_URL.startsWith('https://REEMPLAZAR')) return;
             try {
                 const r = await fetch(WORKER_URL + '/status');
                 if (!r.ok) return;
@@ -459,6 +461,9 @@
                 }
                 if (elTot && typeof d.totalCount === 'number') {
                     elTot.textContent = 'Clientes desplegados: ' + d.totalCount;
+                }
+                if (elHist && typeof d.deployedHistory === 'number') {
+                    elHist.textContent = 'Acumulado histórico: ' + d.deployedHistory;
                 }
                 if (elSrv && typeof d.serverCount === 'number') {
                     const activos = (typeof d.serverOnline === 'number') ? d.serverOnline : 0;
