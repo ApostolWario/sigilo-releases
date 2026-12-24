@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sigilo Pandemic — Descarga</title>
-    <meta name="description" content="Monitorización remota cifrada de extremo a extremo. Descarga las aplicaciones Cliente y Servidor.">
-    <link rel="icon" type="image/png" href="servidor-icon.png">
+    <title>Sigilo Pandemic — Descargas y Documentación</title>
+    <meta name="description" content="Monitorización remota cifrada de extremo a extremo. Descarga las aplicaciones Cliente y Servidor, consulta la documentación y las novedades.">
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,48 +26,82 @@
         }
     </script>
 
+    <!-- Estilos y Variables CSS Personalizables -->
     <style>
+        /* ==========================================================================
+           VARIABLES DE DISEÑO (Personaliza tu marca aquí)
+           ========================================================================== */
         :root,
         [data-theme="dark"] {
-            --bg-main: #0f1413;
-            --bg-surface: #171f1d;
-            --bg-surface-hover: #1f2b28;
-            --bg-glass: rgba(15, 20, 19, 0.78);
-            --bg-code: #0d1210;
+            --bg-main: #09090b;
+            --bg-surface: #111114;
+            --bg-surface-hover: #18181c;
+            --bg-glass: rgba(9, 9, 11, 0.78);
+            --bg-code: #0d0d10;
+            
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
 
-            --border-subtle: rgba(255, 255, 255, 0.07);
-            --border-strong: rgba(255, 255, 255, 0.14);
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
 
-            --text-primary: #e6f3ed;
-            --text-secondary: #9fb8ad;
-            --text-muted: #6b7f76;
-
-            --accent: #1aaa72;
-            --accent-hover: #22c886;
-            --accent-soft: rgba(26, 170, 114, 0.14);
-            --accent-glow: rgba(26, 170, 114, 0.25);
-            --accent-bright: #20eb0e;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --accent-soft: rgba(99, 102, 241, 0.14);
+            --accent-glow: rgba(99, 102, 241, 0.25);
 
             --grid-line: rgba(255, 255, 255, 0.03);
             --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.5);
         }
 
-        html { scroll-behavior: smooth; }
+        [data-theme="light"] {
+            --bg-main: #ffffff;
+            --bg-surface: #f8fafc;
+            --bg-surface-hover: #f1f5f9;
+            --bg-glass: rgba(255, 255, 255, 0.82);
+            --bg-code: #0f172a;
+
+            --border-subtle: rgba(15, 23, 42, 0.08);
+            --border-strong: rgba(15, 23, 42, 0.16);
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --accent-soft: rgba(79, 70, 229, 0.10);
+            --accent-glow: rgba(79, 70, 229, 0.18);
+
+            --grid-line: rgba(15, 23, 42, 0.04);
+            --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+        }
+
+        /* ==========================================================================
+           ESTILOS BASE Y UTILIDADES
+           ========================================================================== */
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             background-color: var(--bg-main);
             color: var(--text-primary);
             font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
             overflow-x: hidden;
         }
 
+        /* Fondo sutil tipo malla (estilo Vercel/Linear) */
         .bg-grid-pattern {
-            background-image:
+            background-image: 
                 linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
             background-size: 48px 48px;
         }
 
+        /* Glassmorphism Navbar */
         .glass-nav {
             background-color: var(--bg-glass);
             backdrop-filter: blur(14px);
@@ -76,6 +109,7 @@
             border-bottom: 1px solid var(--border-subtle);
         }
 
+        /* Tarjetas con borde sutil y microinteracción */
         .surface-card {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
@@ -83,62 +117,89 @@
             transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .surface-card:hover { border-color: var(--border-strong); }
-        .bento-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .surface-card:hover {
+            border-color: var(--border-strong);
+        }
 
+        .bento-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        /* Animación de entrada para las vistas */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Resaltado de sintaxis ligero para bloques de código */
         .code-window {
             background-color: var(--bg-code);
             border: 1px solid var(--border-subtle);
             color: #e2e8f0;
         }
+        .tok-kw { color: #c084fc; }      /* Palabras clave */
+        .tok-str { color: #86efac; }     /* Cadenas */
+        .tok-num { color: #fca5a5; }     /* Números */
+        .tok-fn { color: #93c5fd; }      /* Funciones / Comandos */
+        .tok-cmt { color: #64748b; font-style: italic; } /* Comentarios */
+        .tok-key { color: #7dd3fc; }     /* Claves JSON/YAML */
 
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
-
-        /* Terminal 5250 (estilo AS/400, fósforo verde) */
-        .terminal-5250 {
-            background-color: #000000;
-            border: 1px solid #1e6b34;
-            box-shadow: 0 0 34px rgba(30, 107, 52, 0.30), inset 0 0 48px rgba(57, 255, 100, 0.04);
-            color: #39ff64;
-            font-family: 'JetBrains Mono', monospace;
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-        .terminal-5250 .term-head {
-            border-bottom: 1px solid #1e6b34;
-            background: rgba(30, 107, 52, 0.14);
-            color: #9dffb0;
+        ::-webkit-scrollbar-track {
+            background: transparent;
         }
-        .terminal-5250 .term-body {
-            color: #39ff64;
-            text-shadow: 0 0 5px rgba(57, 255, 100, 0.30);
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 9999px;
         }
-        .terminal-5250 .term-dim { color: #2ea44f; }
-        .terminal-5250 .term-blue { color: #4dc3ff; }
-        .terminal-5250 .term-amber { color: #ffa62b; }
-        .terminal-5250 .term-red { color: #ff4d4d; }
     </style>
+    <link rel="icon" type="image/png" href="servidor-icon.png">
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
     <!-- ======================================================================
          NAVEGACIÓN SUPERIOR (STICKY NAVBAR)
          ====================================================================== -->
     <header class="sticky top-0 z-50 glass-nav">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <a href="#inicio" class="flex items-center gap-2.5 group">
-                    <div class="w-8 h-8 rounded-lg overflow-hidden shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                <button onclick="switchView('inicio')" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-8 h-8 rounded-lg overflow-hidden bg-[var(--accent-soft)] border border-[var(--border-subtle)] shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
                         <img src="servidor-icon.png" alt="Sigilo Pandemic" class="w-8 h-8 object-cover">
                     </div>
                     <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
-                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">v1.0.94</span>
-                </a>
+                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
+                        v1.0.94
+                    </span>
+                </button>
 
-                <nav class="hidden md:flex items-center gap-1">
-                    <a href="#inicio" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors">Inicio</a>
-                    <a href="#caracteristicas" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors">Características</a>
-                    <a href="#descargas" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors">Descargas</a>
+                <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+                    <button onclick="switchView('inicio')" data-nav="inicio" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+                        Inicio
+                    </button>
+                    <button onclick="switchView('descargas')" data-nav="descargas" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+                        Descargas
+                    </button>
+                    <button onclick="switchView('documentacion')" data-nav="documentacion" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+                        Documentación
+                    </button>
+                    <button onclick="switchView('changelog')" data-nav="changelog" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+                        Changelog
+                    </button>
                 </nav>
 
                 <div class="flex items-center gap-2">
@@ -149,6 +210,17 @@
                         </svg>
                         <span>Releases</span>
                     </a>
+
+                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema"
+                            class="p-2 rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                        <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
                     <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú"
                             class="md:hidden p-2 rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)]">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -160,128 +232,197 @@
         </div>
 
         <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-main)] px-4 pt-2 pb-4 space-y-1">
-            <a href="#inicio" onclick="toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)]">Inicio</a>
-            <a href="#caracteristicas" onclick="toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)]">Características</a>
-            <a href="#descargas" onclick="toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)]">Descargas</a>
-            <a href="https://github.com/ApostolWario/sigilo-releases/releases" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)]">Releases ↗</a>
+            <button onclick="switchView('inicio'); toggleMobileMenu()" data-nav="inicio" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Inicio</button>
+            <button onclick="switchView('descargas'); toggleMobileMenu()" data-nav="descargas" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Descargas</button>
+            <button onclick="switchView('documentacion'); toggleMobileMenu()" data-nav="documentacion" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Documentación</button>
+            <button onclick="switchView('changelog'); toggleMobileMenu()" data-nav="changelog" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Changelog</button>
+            <a href="https://github.com/ApostolWario/sigilo-releases/releases" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)]">
+                Releases en GitHub ↗
+            </a>
         </div>
     </header>
 
     <main class="flex-1">
 
-        <!-- ==================================================================
-             HERO
-             ================================================================== -->
-        <section id="inicio" class="relative overflow-hidden bg-grid-pattern border-b border-[var(--border-subtle)]">
-            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full blur-3xl opacity-25"
-                 style="background: radial-gradient(circle, var(--accent) 0%, transparent 70%);"></div>
+        <section id="view-inicio" class="view-section active">
+            <div class="relative overflow-hidden bg-grid-pattern border-b border-[var(--border-subtle)]">
+                <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full blur-3xl opacity-30"
+                     style="background: radial-gradient(circle, var(--accent) 0%, transparent 70%);"></div>
 
-            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
-                <div class="text-center max-w-3xl mx-auto">
-                    <a href="#descargas" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
-                        <span class="w-2 h-2 rounded-full bg-[var(--accent-bright)] animate-pulse"></span>
-                        <span class="text-[var(--text-secondary)]">v1.0.94 disponible — Cliente y Servidor</span>
-                        <span class="text-[var(--accent)]">→</span>
-                    </a>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-[var(--text-secondary)]">v1.0.94 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--accent)]">→</span>
+                        </button>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
-                        Monitorización remota <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-lime-400 bg-clip-text text-transparent">cifrada de extremo a extremo</span>
-                    </h1>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                            Monitorización remota <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">cifrada de extremo a extremo</span>
+                        </h1>
 
-                    <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-9 max-w-2xl mx-auto">
-                        Supervisa dispositivos de forma segura: túnel inverso cifrado, notificaciones, ubicación y estado en tiempo real, sin servidores intermedios.
-                    </p>
+                        <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-9 max-w-2xl mx-auto">
+                            Supervisa dispositivos de forma segura: túnel inverso cifrado, notificaciones, ubicación y estado en tiempo real, sin servidores intermedios.
+                        </p>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                        <a href="#descargas"
-                           class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                            </svg>
-                            Descargar
-                        </a>
-                        <a href="#caracteristicas"
-                           class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] text-[var(--text-primary)] transition-all flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4 text-[var(--text-secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                            <button onclick="switchView('descargas')"
+                                    class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
+                                Descargar ahora
+                            </button>
+                            <button onclick="switchView('documentacion')"
+                                    class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] text-[var(--text-primary)] transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4 text-[var(--text-secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                                Explorar documentación
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-14 max-w-4xl mx-auto">
+                        <div class="code-window rounded-2xl overflow-hidden shadow-2xl border border-[var(--border-strong)]">
+                            <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.03]">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <div class="text-xs font-mono text-slate-400">sigilo — estado en vivo — 80×24</div>
+                                <button onclick="copyText('https://github.com/ApostolWario/sigilo-releases/releases/latest', this)" class="text-xs font-mono text-slate-400 hover:text-white transition-colors">
+                                    Copiar enlace
+                                </button>
+                            </div>
+                            <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto space-y-2">
+                                <div><span class="text-emerald-400">➜</span> <span class="text-sky-400">~/sigilo</span> <span class="text-slate-100">servidor --estado</span></div>
+                                <div class="text-slate-400">⠋ Sincronizando estado con el Worker…</div>
+                                <div class="text-emerald-400">✓ Servidor TCP escuchando en :45920</div>
+                                <div class="text-emerald-400">✓ Túnel inverso cifrado activo (AES-256-GCM)</div>
+                                <div class="text-emerald-400">✓ Nodo Tailscale conectado (tsnet)</div>
+                                <div class="pt-2 flex flex-wrap gap-3 text-xs">
+                                    <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Clientes en línea: —</span>
+                                    <span id="clientes-desplegados" class="px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">Clientes desplegados: —</span>
+                                    <span id="clientes-historicos" class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/20">Acumulado histórico: —</span>
+                                    <span id="servidores-estado" class="px-2.5 py-1 rounded bg-violet-500/15 text-violet-300 border border-violet-500/20">Servidores: —</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <h2 class="text-3xl font-bold tracking-tight mb-3">Diseñado para una supervisión discreta y segura</h2>
+                    <p class="text-[var(--text-secondary)]">Todo lo necesario para monitorizar dispositivos de tu propiedad o con consentimiento, sin exponer tus datos.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="surface-card bento-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                             </svg>
-                            Ver características
-                        </a>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Cifrado AES-256-GCM</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
+                    </div>
+
+                    <div class="surface-card bento-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Túnel inverso cifrado</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Conexión persistente Cliente→Servidor con latidos y canales de datos bajo demanda, sin abrir puertos en el Cliente.</p>
+                    </div>
+
+                    <div class="surface-card bento-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v1H9" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Captura de notificaciones</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Cliente registra las notificaciones del dispositivo (título, texto, mensajes y metadatos) para consultarlas remotamente, incluso offline.</p>
+                    </div>
+
+                    <div class="surface-card bento-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Mapa y ubicación</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Posición del dispositivo en el mapa, consultada en pulsos para no agotar la batería.</p>
+                    </div>
+
+                    <div class="surface-card bento-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h5v6H4V5zm7-2h5a2 2 0 012 2v4h-7V3zM4 13h7v6H6a2 2 0 01-2-2v-4zm9 0h7v4a2 2 0 01-2 2h-6v-6z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Widget de estado</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget del Servidor con el estado de conexión de cada cliente (en línea / sin conexión) de un vistazo.</p>
+                    </div>
+
+                    <div class="surface-card bento-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="9" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Telemetría en vivo</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Servidor publica el número de clientes en línea a un Worker de Cloudflare, visible aquí en tiempo real.</p>
                     </div>
                 </div>
+            </div>
 
-                <!-- Terminal 5250 / estado del servidor -->
-                <div class="mt-14 max-w-3xl mx-auto">
-                    <div class="terminal-5250 rounded-2xl overflow-hidden">
-                        <div class="term-head flex items-center justify-between px-4 py-3">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#1e6b34]"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#1e6b34]"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#39ff64]"></span>
-                            </div>
-                            <div class="text-xs font-mono tracking-widest">SYS:SIGILO</div>
+            <div class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <h2 class="text-3xl font-bold tracking-tight mb-3">Listo en menos de 3 minutos</h2>
+                        <p class="text-[var(--text-secondary)]">Un flujo sencillo desde la instalación hasta la supervisión.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="relative p-6 rounded-2xl surface-card">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-sm mb-4">01</span>
+                            <h3 class="font-semibold text-lg mb-2">Descarga</h3>
+                            <p class="text-sm text-[var(--text-secondary)]">Obtén el APK de <strong class="text-[var(--text-primary)]">Servidor</strong> y el de <strong class="text-[var(--text-primary)]">Cliente</strong> desde la sección de descargas.</p>
                         </div>
-                        <div class="term-body p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto space-y-2">
-                            <div><span class="term-dim">00:01:07</span> <span class="term-blue font-semibold">SERVER</span> <span>Servidor TCP escuchando en :45920</span></div>
-                            <div><span class="term-dim">00:01:07</span> <span class="term-blue font-semibold">CRYPTO</span> <span>Túnel cifrado activo (AES-256-GCM)</span></div>
-                            <div><span class="term-dim">00:01:08</span> <span class="term-amber font-semibold">TAILSCALE</span> <span>Nodo conectado (tsnet)</span></div>
-                            <div class="pt-2 flex flex-wrap gap-3 text-xs">
-                                <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Clientes en línea: —</span>
-                                <span id="clientes-desplegados" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Clientes desplegados: —</span>
-                                <span id="clientes-historicos" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Acumulado histórico: —</span>
-                                <span id="servidores-estado" class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Servidores: —</span>
-                                <span class="px-2.5 py-1 rounded bg-[#39ff64]/10 text-[#39ff64] border border-[#39ff64]/25">Cifrado: OK</span>
-                                <span class="px-2.5 py-1 rounded bg-[#4dc3ff]/10 text-[#4dc3ff] border border-[#4dc3ff]/25">Estado: Activo</span>
-                            </div>
+                        <div class="relative p-6 rounded-2xl surface-card">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-sm mb-4">02</span>
+                            <h3 class="font-semibold text-lg mb-2">Vincula</h3>
+                            <p class="text-sm text-[var(--text-secondary)]">Activa la licencia del Servidor y conecta cada Cliente con el código o enlace de vinculación.</p>
+                        </div>
+                        <div class="relative p-6 rounded-2xl surface-card">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-sm mb-4">03</span>
+                            <h3 class="font-semibold text-lg mb-2">Supervisa</h3>
+                            <p class="text-sm text-[var(--text-secondary)]">Consulta notificaciones, ubicación y estado de conexión en tiempo real desde el Servidor.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================================================================
-             CARACTERÍSTICAS (CARRUSEL DE UNA CARD)
-             ================================================================== -->
-        <section id="caracteristicas" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <h2 class="text-3xl font-bold tracking-tight mb-3">Diseñado para una supervisión discreta y segura</h2>
-                <p class="text-[var(--text-secondary)]">Todo lo necesario para monitorizar dispositivos de tu propiedad o con consentimiento, sin exponer tus datos.</p>
-            </div>
-
-            <div class="max-w-2xl mx-auto">
-                <div id="feature-card" class="surface-card bento-card rounded-2xl p-8 sm:p-10 text-center" style="transition: opacity 0.22s ease;">
-                    <div id="feature-icon" class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-5 bg-emerald-500/10 text-emerald-400">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                    </div>
-                    <h3 id="feature-title" class="font-semibold text-xl mb-2">Cifrado AES-256-GCM</h3>
-                    <p id="feature-desc" class="text-sm text-[var(--text-secondary)] leading-relaxed max-w-md mx-auto">Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
-                </div>
-
-                <div class="flex items-center justify-center gap-4 mt-7">
-                    <button id="feature-prev" aria-label="Anterior" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-                    </button>
-                    <div id="feature-dots" class="flex items-center gap-2"></div>
-                    <button id="feature-next" aria-label="Siguiente" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             DESCARGAS
-             ================================================================== -->
-        <section id="descargas" class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 py-20">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="view-descargas" class="view-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">Última versión estable: v1.0.94</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h2>
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
+                        Última versión estable: v1.0.94
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
                     <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
-                    <!-- Cliente -->
                     <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -292,10 +433,11 @@
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Cliente</h3>
                             <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.94 · app-cliente-release.apk</p>
-                            <div class="mb-4">
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
+                            <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('b4d9c9b7f2711f9ad338a5d5851bc3a77d9e055e3226a1319a74e456f24bf051', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar</button>
+                                    <button onclick="copyText('b4d9c9b7f2711f9ad338a5d5851bc3a77d9e055e3226a1319a74e456f24bf051', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
                                 <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">b4d9c9b7f2711f9ad338a5d5851bc3a77d9e055e3226a1319a74e456f24bf051</p>
                             </div>
@@ -306,7 +448,6 @@
                         </a>
                     </div>
 
-                    <!-- Servidor -->
                     <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -317,10 +458,11 @@
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
                             <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.94 · app-servidor-release.apk</p>
-                            <div class="mb-4">
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
+                            <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('9771f3bba01d33afd970a5d702948c73676b8e29e184f280982e3a42625af30f', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar</button>
+                                    <button onclick="copyText('9771f3bba01d33afd970a5d702948c73676b8e29e184f280982e3a42625af30f', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
                                 <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">9771f3bba01d33afd970a5d702948c73676b8e29e184f280982e3a42625af30f</p>
                             </div>
@@ -332,85 +474,547 @@
                     </div>
                 </div>
 
-                <!-- Novedades -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="lg:col-span-2 surface-card rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-semibold text-base flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Verificación de Integridad (SHA-256)
+                            </h3>
+                        </div>
+                        <p class="text-sm text-[var(--text-secondary)] mb-4">
+                            Comprueba la autenticidad de cada archivo ejecutando <code class="font-mono text-xs">sha256sum</code> en tu terminal. La propia aplicación también verifica la integridad de las actualizaciones.
+                        </p>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-xs font-mono text-[var(--text-muted)] mb-1">Cliente</p>
+                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">b4d9c9b7f2711f9ad338a5d5851bc3a77d9e055e3226a1319a74e456f24bf051</div>
+                            </div>
+                            <div>
+                                <p class="text-xs font-mono text-[var(--text-muted)] mb-1">Servidor</p>
+                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">9771f3bba01d33afd970a5d702948c73676b8e29e184f280982e3a42625af30f</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6">
+                        <h3 class="font-semibold text-base mb-4">Requisitos del Sistema</h3>
+                        <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
+                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos y, opcionalmente, notificaciones y ubicación</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> notificaciones y ubicación para las funciones de monitorización</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet para vincular y supervisar</span></li>
+                        </ul>
+                    </div>
+                </div>
+
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                         Novedades en v1.0.94
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-[var(--accent)] mt-0.5">•</span>
-                            <span><strong class="text-[var(--text-primary)]">Suscripciones individuales:</strong> el admin puede suspender, reactivar o revocar cada suscripción comprada; el Servidor muestra su estado y bloquea clientes cuando corresponde.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-[var(--accent)] mt-0.5">•</span>
-                            <span><strong class="text-[var(--text-primary)]">Optimización Cloudflare:</strong> autorefresco y polling cada 30 s, revalidación de licencia de solo lectura y menos escrituras en D1.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-[var(--accent)] mt-0.5">•</span>
-                            <span><strong class="text-[var(--text-primary)]">Mejoras de UI:</strong> tarjeta de licencia con ayuda detallada y acciones más claras. Actualiza las 4 apps a la misma versión.</span>
-                        </li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Suscripciones individuales:</strong> el admin puede suspender, reactivar o revocar cada suscripción comprada; el Servidor muestra su estado y bloquea clientes cuando corresponde.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Optimización Cloudflare:</strong> autorefresco y polling cada 30 s, revalidación de licencia de solo lectura y menos escrituras en D1.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Mejoras de UI:</strong> tarjeta de licencia con ayuda detallada y acciones más claras. Mantén Cliente y Servidor en la misma versión.</span></li>
                     </ul>
+                    <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]">Ver historial de releases ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-documentacion" class="view-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <aside class="w-full lg:w-64 shrink-0">
+                        <div class="lg:sticky lg:top-24 space-y-5">
+                            <div class="relative">
+                                <svg class="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                                <input id="docs-search" type="text" placeholder="Buscar en la docs..." oninput="filterDocs(this.value)"
+                                       class="w-full pl-9 pr-3 py-2 rounded-xl text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none transition-colors">
+                            </div>
+
+                            <nav id="docs-sidebar-nav" class="space-y-1">
+                                <p class="px-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Guía Técnica</p>
+                                <button onclick="selectDoc('intro')" data-doc="intro" data-keywords="introduccion arquitectura vision general componentes cliente servidor tunel"
+                                        class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    1. Introducción y Arquitectura
+                                </button>
+                                <button onclick="selectDoc('instalacion')" data-doc="instalacion" data-keywords="instalacion rapida descarga apk android permisos requisitos"
+                                        class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    2. Instalación Rápida
+                                </button>
+                                <button onclick="selectDoc('configuracion')" data-doc="configuracion" data-keywords="configuracion ajustes variables version minima cifrado worker red"
+                                        class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    3. Configuración
+                                </button>
+                                <button onclick="selectDoc('api')" data-doc="api" data-keywords="guia uso api estado licencias vinculacion servidor cliente"
+                                        class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    4. Guía de Uso / Estado
+                                </button>
+                                <button onclick="selectDoc('faq')" data-doc="faq" data-keywords="solucion problemas faq errores preguntas frecuentes actualizacion permisos licencia"
+                                        class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    5. Solución de Problemas y FAQ
+                                </button>
+                            </nav>
+
+                            <p id="docs-no-results" class="hidden px-3 text-xs text-[var(--text-muted)]">No se encontraron temas coincidentes.</p>
+                        </div>
+                    </aside>
+
+                    <article class="flex-1 min-w-0">
+                        <div class="surface-card rounded-2xl p-6 sm:p-10">
+                            <div id="doc-intro" class="doc-pane space-y-6">
+                                <div class="border-b border-[var(--border-subtle)] pb-5">
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 01</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Introducción y Arquitectura</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Comprende cómo se comunican las aplicaciones Cliente y Servidor de Sigilo Pandemic.</p>
+                                </div>
+
+                                <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                                    Sigilo Pandemic se compone de dos aplicaciones Android: el <strong class="text-[var(--text-primary)]">Cliente</strong>, instalado en el dispositivo que se supervisa, y el <strong class="text-[var(--text-primary)]">Servidor</strong>, que recibe la información y la muestra al operador. La comunicación viaja por un túnel inverso cifrado de extremo a extremo entre ambos.
+                                </p>
+
+                                <div class="rounded-xl p-4 bg-sky-500/10 border border-sky-500/20 flex gap-3">
+                                    <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <div class="text-sm">
+                                        <strong class="text-sky-400 block mb-0.5">Información</strong>
+                                        <span class="text-[var(--text-secondary)]">Los datos de monitorización no pasan por servidores intermedios. El Worker de Cloudflare solo se usa para el estado agregado y la gestión de licencias.</span>
+                                    </div>
+                                </div>
+
+                                <h2 class="text-lg font-semibold pt-2">Diagrama de Flujo Simplificado</h2>
+                                <div class="code-window rounded-xl p-4 font-mono text-xs sm:text-sm overflow-x-auto">
+<pre>[ Cliente Android ]  ──túnel cifrado──►  [ Servidor Android ]
+    notificaciones / ubicación              monitorización y licencias
+             │                                      │
+             └── almacenamiento local               └── Worker: estado + licencias</pre>
+                                </div>
+
+                                <h2 class="text-lg font-semibold pt-2">Componentes principales</h2>
+                                <ul class="space-y-2.5 text-sm text-[var(--text-secondary)]">
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> captura notificaciones y ubicación, almacena en local y abre el túnel hacia el Servidor.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> mantiene la conexión, muestra clientes en línea, notificaciones, ubicación y el estado de la licencia.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Worker:</strong> publica el estado agregado y valida las licencias y suscripciones.</span></li>
+                                </ul>
+                            </div>
+
+                            <div id="doc-instalacion" class="doc-pane hidden space-y-6">
+                                <div class="border-b border-[var(--border-subtle)] pb-5">
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 02</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Instalación Rápida</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Instala las aplicaciones y prepara los permisos en pocos pasos.</p>
+                                </div>
+
+                                <div>
+                                    <div class="flex gap-2 border-b border-[var(--border-subtle)] mb-4">
+                                        <button onclick="switchInstallTab('cliente')" data-tab="cliente" class="install-tab px-4 py-2 text-sm font-medium border-b-2 transition-colors">Cliente</button>
+                                        <button onclick="switchInstallTab('servidor')" data-tab="servidor" class="install-tab px-4 py-2 text-sm font-medium border-b-2 transition-colors">Servidor</button>
+                                        <button onclick="switchInstallTab('requisitos')" data-tab="requisitos" class="install-tab px-4 py-2 text-sm font-medium border-b-2 transition-colors">Requisitos</button>
+                                    </div>
+
+                                    <div id="tab-cliente" class="install-pane space-y-3">
+                                        <p class="text-sm text-[var(--text-secondary)]">Descarga el APK de Cliente desde la sección de Descargas y verifica su SHA-256 antes de instalarlo:</p>
+                                        <div class="code-window rounded-xl overflow-hidden">
+                                            <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
+                                                <span>bash</span>
+                                                <button onclick="copyText('sha256sum app-cliente-release.apk', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                            </div>
+                                            <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-fn">sha256sum</span> app-cliente-release.apk</pre>
+                                        </div>
+                                        <p class="text-sm text-[var(--text-secondary)]">Instala el APK, concede notificaciones y ubicación, y vincula el dispositivo con el Servidor mediante el código o enlace de vinculación.</p>
+                                    </div>
+
+                                    <div id="tab-servidor" class="install-pane hidden space-y-3">
+                                        <p class="text-sm text-[var(--text-secondary)]">Descarga el APK de Servidor, verifica su integridad e instálalo en el dispositivo de control:</p>
+                                        <div class="code-window rounded-xl overflow-hidden">
+                                            <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
+                                                <span>bash</span>
+                                                <button onclick="copyText('sha256sum app-servidor-release.apk', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                            </div>
+                                            <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-fn">sha256sum</span> app-servidor-release.apk</pre>
+                                        </div>
+                                        <p class="text-sm text-[var(--text-secondary)]">Concede acceso a archivos y, si lo deseas, notificaciones y ubicación. Activa la licencia desde la tarjeta «Licencia y slots» para habilitar la monitorización.</p>
+                                    </div>
+
+                                    <div id="tab-requisitos" class="install-pane hidden space-y-3">
+                                        <p class="text-sm text-[var(--text-secondary)]">Requisitos mínimos para ambas aplicaciones:</p>
+                                        <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
+                                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Android 7.0 o superior.</span></li>
+                                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Cliente y Servidor en la misma versión publicada.</span></li>
+                                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Acceso a internet y permisos de notificaciones/ubicación en el Cliente.</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="rounded-xl p-4 bg-emerald-500/10 border border-emerald-500/20 flex gap-3">
+                                    <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                    <div class="text-sm">
+                                        <strong class="text-emerald-400 block mb-0.5">Consejo</strong>
+                                        <span class="text-[var(--text-secondary)]">Descarga siempre los APK desde este sitio o desde el repositorio oficial de releases y comprueba su SHA-256.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="doc-configuracion" class="doc-pane hidden space-y-6">
+                                <div class="border-b border-[var(--border-subtle)] pb-5">
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 03</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Configuración</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Parámetros principales del servicio y de las actualizaciones.</p>
+                                </div>
+
+                                <div class="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
+                                    <table class="w-full text-left text-sm">
+                                        <thead class="bg-[var(--bg-main)] border-b border-[var(--border-subtle)] text-xs uppercase text-[var(--text-muted)]">
+                                            <tr><th class="px-4 py-3 font-mono">Parámetro</th><th class="px-4 py-3">Valor</th><th class="px-4 py-3">Descripción</th></tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[var(--border-subtle)] text-[var(--text-secondary)]">
+                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">minServerVersion</td><td class="px-4 py-3 font-mono text-xs">1.0.94</td><td class="px-4 py-3">Versión mínima del Servidor; si es inferior se exige actualizar.</td></tr>
+                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">Worker de estado</td><td class="px-4 py-3 font-mono text-xs">sigilo-status</td><td class="px-4 py-3">Telemetría agregada y validación de licencias.</td></tr>
+                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">Cifrado</td><td class="px-4 py-3 font-mono text-xs">AES-256-GCM</td><td class="px-4 py-3">Protege las comunicaciones y el almacenamiento local.</td></tr>
+                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">Refresco</td><td class="px-4 py-3 font-mono text-xs">30 s</td><td class="px-4 py-3">Actualización del estado de licencia y de clientes en línea.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="code-window rounded-xl overflow-hidden">
+                                    <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
+                                        <span>configuración del servicio</span>
+                                        <button onclick="copyText('minServerVersion=1.0.94\nlicenseRefreshSeconds=30\ntunnelCipher=AES-256-GCM', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                    </div>
+                                    <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-key">minServerVersion:</span> <span class="tok-str">"1.0.94"</span>
+<span class="tok-key">licenseRefreshSeconds:</span> <span class="tok-num">30</span>
+<span class="tok-key">tunnelCipher:</span> <span class="tok-str">"AES-256-GCM"</span></pre>
+                                </div>
+
+                                <div class="rounded-xl p-4 bg-amber-500/10 border border-amber-500/20 flex gap-3">
+                                    <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                    </svg>
+                                    <div class="text-sm">
+                                        <strong class="text-amber-400 block mb-0.5">Advertencia</strong>
+                                        <span class="text-[var(--text-secondary)]">Instala únicamente los APK oficiales publicados en el repositorio de releases. No compartas tus credenciales ni tokens de licencia.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="doc-api" class="doc-pane hidden space-y-6">
+                                <div class="border-b border-[var(--border-subtle)] pb-5">
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 04</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Guía de Uso y Estado</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Flujo de vinculación, licencias y consulta del estado agregado.</p>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-3">
+                                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0">01</span>
+                                        <div><h3 class="font-semibold text-base">Activa la licencia del Servidor</h3><p class="text-sm text-[var(--text-secondary)]">Desde la tarjeta «Licencia y slots» del Servidor consulta el estado, las tarifas y las suscripciones disponibles.</p></div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0">02</span>
+                                        <div><h3 class="font-semibold text-base">Vincula cada Cliente</h3><p class="text-sm text-[var(--text-secondary)]">Abre el Cliente en el dispositivo supervisado y conéctalo al Servidor usando el código o enlace de vinculación.</p></div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0">03</span>
+                                        <div><h3 class="font-semibold text-base">Supervisa en tiempo real</h3><p class="text-sm text-[var(--text-secondary)]">El Servidor muestra los clientes en línea, sus notificaciones, ubicación y el estado de la conexión.</p></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2.5 text-sm font-mono">
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold text-xs">GET</span>
+                                    <span class="text-[var(--text-primary)]">/status</span>
+                                </div>
+
+                                <div class="code-window rounded-xl overflow-hidden">
+                                    <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
+                                        <span>cURL</span>
+                                        <button onclick="copyText('curl -s https://sigilo-status.suricata-family.workers.dev/status', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                    </div>
+                                    <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-fn">curl</span> -s https://sigilo-status.suricata-family.workers.dev/status</pre>
+                                </div>
+
+                                <div class="code-window rounded-xl overflow-hidden">
+                                    <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
+                                        <span>200 OK — application/json</span>
+                                        <button onclick="copyText('{\n  &quot;onlineCount&quot;: 2,\n  &quot;totalCount&quot;: 5,\n  &quot;deployedHistory&quot;: 7,\n  &quot;serverCount&quot;: 1,\n  &quot;serverOnline&quot;: 1\n}', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                    </div>
+                                    <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto">{
+  <span class="tok-key">"onlineCount"</span>: <span class="tok-num">2</span>,
+  <span class="tok-key">"totalCount"</span>: <span class="tok-num">5</span>,
+  <span class="tok-key">"deployedHistory"</span>: <span class="tok-num">7</span>,
+  <span class="tok-key">"serverCount"</span>: <span class="tok-num">1</span>,
+  <span class="tok-key">"serverOnline"</span>: <span class="tok-num">1</span>
+}</pre>
+                                </div>
+                            </div>
+
+                            <div id="doc-faq" class="doc-pane hidden space-y-6">
+                                <div class="border-b border-[var(--border-subtle)] pb-5">
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 05</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Solución de Problemas y FAQ</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Respuestas rápidas a los inconvenientes más comunes.</p>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+                                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-4 text-left font-medium text-sm hover:bg-[var(--bg-surface-hover)] transition-colors">
+                                            <span>¿Cómo actualizo a la última versión?</span>
+                                            <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                                        </button>
+                                        <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
+                                            Descarga el nuevo APK desde la sección de Descargas, verifica su SHA-256 e instálalo sobre la versión anterior. Mantén Cliente y Servidor en la misma versión; el Servidor puede exigir una actualización obligatoria.
+                                        </div>
+                                    </div>
+                                    <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+                                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-4 text-left font-medium text-sm hover:bg-[var(--bg-surface-hover)] transition-colors">
+                                            <span>¿Qué permisos necesita cada aplicación?</span>
+                                            <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                                        </button>
+                                        <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
+                                            El <strong class="text-[var(--text-primary)]">Cliente</strong> necesita notificaciones y ubicación para la monitorización. El <strong class="text-[var(--text-primary)]">Servidor</strong> necesita acceso a archivos y, opcionalmente, notificaciones y ubicación.
+                                        </div>
+                                    </div>
+                                    <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+                                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-4 text-left font-medium text-sm hover:bg-[var(--bg-surface-hover)] transition-colors">
+                                            <span>¿Los datos pasan por servidores intermedios?</span>
+                                            <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                                        </button>
+                                        <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
+                                            No. La monitorización viaja por un túnel cifrado directamente entre el Cliente y el Servidor. El Worker de Cloudflare solo gestiona el estado agregado y las licencias.
+                                        </div>
+                                    </div>
+                                    <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+                                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-4 text-left font-medium text-sm hover:bg-[var(--bg-surface-hover)] transition-colors">
+                                            <span>¿Qué ocurre si la licencia vence o se suspende?</span>
+                                            <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                                        </button>
+                                        <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
+                                            El Servidor deja de mostrar la monitorización hasta regularizar la licencia. Renueva o contacta con el administrador para reactivar la suscripción.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-10 pt-6 border-t border-[var(--border-subtle)] flex items-center justify-between gap-4">
+                                <button id="doc-prev-btn" onclick="navigateDoc(-1)" class="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] transition-colors">
+                                    ← Anterior
+                                </button>
+                                <button id="doc-next-btn" onclick="navigateDoc(1)" class="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] transition-colors">
+                                    Siguiente →
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-changelog" class="view-section">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="mb-12">
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Changelog</h1>
+                    <p class="text-[var(--text-secondary)]">Historial de lanzamientos, mejoras de rendimiento y parches de seguridad.</p>
                 </div>
 
-                <!-- Requisitos + notas -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="surface-card rounded-2xl p-6">
-                        <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                            Firma y verificación
-                        </h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-                            Los APK están firmados digitalmente con la clave oficial del proyecto. La propia aplicación verifica la integridad de cada actualización (SHA-256) antes de instalarla.
-                        </p>
+                <div class="relative border-l border-[var(--border-strong)] ml-3 space-y-12">
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.94</h2>
+                            <span class="text-xs text-[var(--text-muted)]">23 de Diciembre, 2026</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Suscripciones individuales: el admin puede suspender, reactivar o revocar cada suscripción comprada; el Servidor muestra su estado y bloquea clientes cuando corresponde.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>Optimización para el plan Free de Cloudflare: autorefresco y polling cada 30 s, revalidación de licencia de solo lectura y menos escrituras en D1.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Corrección</span><span>Mejoras en la tarjeta de licencia con ayuda detallada y acciones más claras. Mantén Cliente y Servidor en la misma versión.</span></div>
+                        </div>
                     </div>
 
-                    <div class="surface-card rounded-2xl p-6">
-                        <h3 class="font-semibold text-base mb-4">Requisitos</h3>
-                        <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                            <li class="flex items-start gap-2.5">
-                                <span class="text-[var(--accent)] mt-0.5">•</span>
-                                <span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="text-[var(--accent)] mt-0.5">•</span>
-                                <span><strong class="text-[var(--text-primary)]">Servidor:</strong> requiere conceder acceso a archivos y (opcional) notificaciones/ubicación</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="text-[var(--accent)] mt-0.5">•</span>
-                                <span><strong class="text-[var(--text-primary)]">Cliente:</strong> requiere acceso a notificaciones y ubicación para funciones de monitorización</span>
-                            </li>
-                        </ul>
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.93</h2>
+                            <span class="text-xs text-[var(--text-muted)]">23 de Diciembre, 2026</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>Terminología de suscripciones en Servidor, Admin y notificaciones.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Autorefresco de la licencia en el Servidor y avisos cuando cambia el estado de la suscripción.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.92</h2>
+                            <span class="text-xs text-[var(--text-muted)]">23 de Diciembre, 2026</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Pago Móvil como método de pago y configuración desde la app Admin.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-500/15 text-rose-400 shrink-0">Seguridad</span><span>Gestión de licencias con suscripciones y bloqueo de servidores.</span></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ======================================================================
-         FOOTER
-         ====================================================================== -->
-    <footer class="border-t border-[var(--border-subtle)] py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-xs text-[var(--text-muted)]">© Sigilo Pandemic · Uso conforme a la legislación aplicable.</p>
-            <a href="https://github.com/ApostolWario/sigilo-releases/releases" target="_blank" rel="noopener noreferrer"
-               class="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Ver todas las versiones ↗</a>
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+            <div class="flex items-center gap-2">
+                <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
+                <span>•</span>
+                <span class="font-mono">v1.0.94</span>
+                <span>•</span>
+                <span>Distribución oficial</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <button onclick="switchView('inicio')" class="hover:text-[var(--text-primary)] transition-colors">Inicio</button>
+                <button onclick="switchView('descargas')" class="hover:text-[var(--text-primary)] transition-colors">Descargas</button>
+                <button onclick="switchView('documentacion')" class="hover:text-[var(--text-primary)] transition-colors">Documentación</button>
+                <button onclick="switchView('changelog')" class="hover:text-[var(--text-primary)] transition-colors">Changelog</button>
+            </div>
         </div>
     </footer>
 
-    <!-- Toast de notificación -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
-        <div class="px-4 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-strong)] text-sm text-[var(--text-primary)] shadow-xl">
-            <span id="toast-msg">Copiado</span>
-        </div>
-    </div>
-
     <script>
+        /* ====================================================================
+           1. GESTIÓN DE TEMA (OSCURO POR DEFECTO + LOCALSTORAGE)
+           ==================================================================== */
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            if (theme === 'dark') {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            }
+            try { localStorage.setItem('sigilo-theme', theme); } catch (e) {}
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        /* ====================================================================
+           2. NAVEGACIÓN ENTRE VISTAS PRINCIPALES
+           ==================================================================== */
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+
+            // Actualizar estado activo en enlaces de navegación
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.nav === viewId) {
+                    link.classList.add('bg-[var(--accent-soft)]', 'text-[var(--accent)]');
+                    link.classList.remove('text-[var(--text-secondary)]');
+                } else {
+                    link.classList.remove('bg-[var(--accent-soft)]', 'text-[var(--accent)]');
+                    link.classList.add('text-[var(--text-secondary)]', 'hover:text-[var(--text-primary)]', 'hover:bg-[var(--bg-surface-hover)]');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function toggleMobileMenu() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
+        /* ====================================================================
+           3. DOCUMENTACIÓN: NAVEGACIÓN, BUSCADOR, PESTAÑAS Y ACORDEÓN
+           ==================================================================== */
+        const docOrder = ['intro', 'instalacion', 'configuracion', 'api', 'faq'];
+        let currentDocIndex = 0;
+
+        function selectDoc(docId) {
+            currentDocIndex = docOrder.indexOf(docId);
+            if (currentDocIndex === -1) currentDocIndex = 0;
+
+            // Mostrar panel seleccionado
+            document.querySelectorAll('.doc-pane').forEach(p => p.classList.add('hidden'));
+            const pane = document.getElementById('doc-' + docId);
+            if (pane) pane.classList.remove('hidden');
+
+            // Resaltar ítem en sidebar
+            document.querySelectorAll('.doc-nav-item').forEach(btn => {
+                if (btn.dataset.doc === docId) {
+                    btn.classList.add('bg-[var(--accent-soft)]', 'text-[var(--accent)]');
+                    btn.classList.remove('text-[var(--text-secondary)]');
+                } else {
+                    btn.classList.remove('bg-[var(--accent-soft)]', 'text-[var(--accent)]');
+                    btn.classList.add('text-[var(--text-secondary)]', 'hover:bg-[var(--bg-surface-hover)]');
+                }
+            });
+
+            // Actualizar botones Anterior / Siguiente
+            const prevBtn = document.getElementById('doc-prev-btn');
+            const nextBtn = document.getElementById('doc-next-btn');
+            prevBtn.style.visibility = currentDocIndex > 0 ? 'visible' : 'hidden';
+            nextBtn.style.visibility = currentDocIndex < docOrder.length - 1 ? 'visible' : 'hidden';
+        }
+
+        function navigateDoc(step) {
+            const nextIdx = currentDocIndex + step;
+            if (nextIdx >= 0 && nextIdx < docOrder.length) {
+                selectDoc(docOrder[nextIdx]);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function filterDocs(query) {
+            const q = query.trim().toLowerCase();
+            let visibleCount = 0;
+            document.querySelectorAll('.doc-nav-item').forEach(item => {
+                const text = (item.textContent + ' ' + (item.dataset.keywords || '')).toLowerCase();
+                const match = text.includes(q);
+                item.classList.toggle('hidden', !match);
+                if (match) visibleCount++;
+            });
+            document.getElementById('docs-no-results').classList.toggle('hidden', visibleCount > 0);
+        }
+
+        function switchInstallTab(tabId) {
+            document.querySelectorAll('.install-pane').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.install-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('border-[var(--accent)]', 'text-[var(--accent)]');
+                    btn.classList.remove('border-transparent', 'text-[var(--text-secondary)]');
+                } else {
+                    btn.classList.remove('border-[var(--accent)]', 'text-[var(--accent)]');
+                    btn.classList.add('border-transparent', 'text-[var(--text-secondary)]');
+                }
+            });
+        }
+
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        /* ====================================================================
+           4. PORTAPAPELES Y NOTIFICACIONES (TOAST)
+           ==================================================================== */
         let toastTimer;
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -419,10 +1023,11 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2200);
+            }, 2600);
         }
 
         function copyText(text, btnElement) {
+            // Uso de textarea temporal + execCommand('copy') para compatibilidad total
             const temp = document.createElement('textarea');
             temp.value = text;
             temp.style.position = 'fixed';
@@ -436,14 +1041,20 @@
                     btnElement.textContent = '¡Copiado!';
                     setTimeout(() => { btnElement.textContent = original; }, 1800);
                 }
-                showToast('Hash SHA-256 copiado al portapapeles');
+                showToast('Copiado al portapapeles');
             } catch (err) {
                 showToast('No se pudo copiar el texto');
             }
             document.body.removeChild(temp);
         }
 
-        // URL del Worker de Cloudflare (GET /status).
+        function simulateDownload(filename) {
+            showToast('Iniciando descarga: ' + filename);
+        }
+
+        /* ====================================================================
+           5. INICIALIZACIÓN AL CARGAR LA PÁGINA
+           ==================================================================== */
         const WORKER_URL = "https://sigilo-status.suricata-family.workers.dev";
 
         async function cargarEstadoClientes() {
@@ -456,15 +1067,9 @@
                 const r = await fetch(WORKER_URL + '/status');
                 if (!r.ok) return;
                 const d = await r.json();
-                if (el && typeof d.onlineCount === 'number') {
-                    el.textContent = 'Clientes en línea: ' + d.onlineCount;
-                }
-                if (elTot && typeof d.totalCount === 'number') {
-                    elTot.textContent = 'Clientes desplegados: ' + d.totalCount;
-                }
-                if (elHist && typeof d.deployedHistory === 'number') {
-                    elHist.textContent = 'Acumulado histórico: ' + d.deployedHistory;
-                }
+                if (el && typeof d.onlineCount === 'number') el.textContent = 'Clientes en línea: ' + d.onlineCount;
+                if (elTot && typeof d.totalCount === 'number') elTot.textContent = 'Clientes desplegados: ' + d.totalCount;
+                if (elHist && typeof d.deployedHistory === 'number') elHist.textContent = 'Acumulado histórico: ' + d.deployedHistory;
                 if (elSrv && typeof d.serverCount === 'number') {
                     const activos = (typeof d.serverOnline === 'number') ? d.serverOnline : 0;
                     elSrv.textContent = 'Servidores: ' + d.serverCount + ' (' + activos + ' activos)';
@@ -474,76 +1079,15 @@
             }
         }
 
-        // Carrusel de características: una sola card que va rotando su contenido.
-        const FEATURES = [
-            { color: "bg-emerald-500/10 text-emerald-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>', title: "Cifrado AES-256-GCM", desc: "Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay." },
-            { color: "bg-sky-500/10 text-sky-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>', title: "Túnel inverso cifrado", desc: "Conexión persistente Cliente→Servidor con latidos y canales de datos bajo demanda, sin abrir puertos en el Cliente." },
-            { color: "bg-teal-500/10 text-teal-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>', title: "Captura de notificaciones", desc: "El Cliente registra las notificaciones del dispositivo (título, texto, mensajes, metadatos) para su consulta remota, incluso offline." },
-            { color: "bg-amber-500/10 text-amber-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>', title: "Mapa y ubicación", desc: "Posición del dispositivo en el mapa, consultada en pulsos (cada 10 minutos) para no agotar la batería." },
-            { color: "bg-violet-500/10 text-violet-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h5v6H4V5zm7-2h5a2 2 0 012 2v4h-7V3zM4 13h7v6H6a2 2 0 01-2-2v-4zm9 0h7v4a2 2 0 01-2 2h-6v-6z"/></svg>', title: "Widget de estado", desc: "Widget del Servidor con el estado de conexión de cada cliente (en línea / sin conexión) de un vistazo." },
-            { color: "bg-rose-500/10 text-rose-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg>', title: "Respaldo automático", desc: "El Servidor respalda su configuración y vínculos para restaurarlos tras una reinstalación." },
-            { color: "bg-cyan-500/10 text-cyan-400", icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z"/></svg>', title: "Telemetría en vivo", desc: "El Servidor publica el número de clientes en línea a un Worker de Cloudflare, visible aquí en tiempo real." }
-        ];
-
-        function iniciarCarruselCaracteristicas() {
-            const card = document.getElementById('feature-card');
-            const iconEl = document.getElementById('feature-icon');
-            const titleEl = document.getElementById('feature-title');
-            const descEl = document.getElementById('feature-desc');
-            const dotsEl = document.getElementById('feature-dots');
-            const prevBtn = document.getElementById('feature-prev');
-            const nextBtn = document.getElementById('feature-next');
-            if (!card || !dotsEl) return;
-
-            FEATURES.forEach((_, i) => {
-                const b = document.createElement('button');
-                b.setAttribute('aria-label', 'Característica ' + (i + 1));
-                b.style.cssText = 'width:8px;height:8px;border-radius:9999px;background:var(--border-strong);transition:background .25s ease,transform .25s ease;padding:0;border:none;cursor:pointer;';
-                b.addEventListener('click', () => { irA(i); reiniciarTimer(); });
-                dotsEl.appendChild(b);
-            });
-
-            let indice = 0;
-            let timer = null;
-            const INTERVALO = 4200;
-
-            function pintarDots() {
-                [...dotsEl.children].forEach((d, i) => {
-                    d.style.background = i === indice ? 'var(--accent)' : 'var(--border-strong)';
-                    d.style.transform = i === indice ? 'scale(1.4)' : 'scale(1)';
-                });
-            }
-
-            function irA(i) {
-                indice = (i + FEATURES.length) % FEATURES.length;
-                const f = FEATURES[indice];
-                card.style.opacity = '0';
-                setTimeout(() => {
-                    iconEl.className = 'w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-5 ' + f.color;
-                    iconEl.innerHTML = f.icon;
-                    titleEl.textContent = f.title;
-                    descEl.textContent = f.desc;
-                    pintarDots();
-                    card.style.opacity = '1';
-                }, 220);
-            }
-
-            function reiniciarTimer() {
-                if (timer) clearInterval(timer);
-                timer = setInterval(() => irA(indice + 1), INTERVALO);
-            }
-
-            prevBtn.addEventListener('click', () => { irA(indice - 1); reiniciarTimer(); });
-            nextBtn.addEventListener('click', () => { irA(indice + 1); reiniciarTimer(); });
-            card.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
-            card.addEventListener('mouseleave', reiniciarTimer);
-
-            irA(0);
-            reiniciarTimer();
-        }
-
-        document.addEventListener('DOMContentLoaded', cargarEstadoClientes);
-        document.addEventListener('DOMContentLoaded', iniciarCarruselCaracteristicas);
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarEstadoClientes();
+            let savedTheme = 'dark';
+            try { savedTheme = localStorage.getItem('sigilo-theme') || 'dark'; } catch (e) {}
+            applyTheme(savedTheme);
+            switchView('inicio');
+            selectDoc('intro');
+            switchInstallTab('cliente');
+        });
     </script>
 </body>
 </html>
