@@ -167,7 +167,7 @@
             border-radius: 9999px;
         }
 
-        /* Carrusel continuo de características (izquierda → derecha) */
+        /* Carrusel continuo de características (derecha → izquierda) */
         .features-marquee {
             overflow: hidden;
             width: 100%;
@@ -192,8 +192,8 @@
             margin-right: 1.25rem;
         }
         @keyframes sigilo-features-marquee {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
         @media (max-width: 640px) {
             .features-group .feature-card {
@@ -221,7 +221,7 @@
                     </div>
                     <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v1.0.101
+                        v1.0.102
                     </span>
                 </button>
 
@@ -241,6 +241,13 @@
                 </nav>
 
                 <div class="flex items-center gap-2">
+                    <a href="https://t.me/apostolwario" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                        <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 512 512">
+                            <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 0.1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/>
+                        </svg>
+                        <span>Soporte</span>
+                    </a>
                     <a href="https://github.com/ApostolWario/sigilo-releases/releases" target="_blank" rel="noopener noreferrer"
                        class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -274,6 +281,9 @@
             <button onclick="switchView('descargas'); toggleMobileMenu()" data-nav="descargas" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Descargas</button>
             <button onclick="switchView('documentacion'); toggleMobileMenu()" data-nav="documentacion" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Documentación</button>
             <button onclick="switchView('changelog'); toggleMobileMenu()" data-nav="changelog" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Changelog</button>
+            <a href="https://t.me/apostolwario" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-sky-400">
+                Soporte en Telegram (@apostolwario) ↗
+            </a>
             <a href="https://github.com/ApostolWario/sigilo-releases/releases" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)]">
                 Releases en GitHub ↗
             </a>
@@ -291,7 +301,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.101 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--text-secondary)]">v1.0.102 Disponible — Cliente y Servidor</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -336,10 +346,10 @@
                             </div>
                             <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto space-y-2">
                                 <div><span class="text-emerald-400">➜</span> <span class="text-sky-400">~/sigilo</span> <span class="text-slate-100">servidor --estado</span></div>
-                                <div class="text-slate-400">⠋ Sincronizando estado con el Worker…</div>
-                                <div class="text-emerald-400">✓ Servidor TCP escuchando en :45920</div>
+                                <div class="text-slate-400">⠋ Consultando red de dispositivos en vivo…</div>
                                 <div class="text-emerald-400">✓ Túnel inverso cifrado activo (AES-256-GCM)</div>
-                                <div class="text-emerald-400">✓ Nodo Tailscale conectado (tsnet)</div>
+                                <div class="text-emerald-400">✓ Notificaciones, mapa, geocercas y archivos listos</div>
+                                <div class="text-emerald-400">✓ Licencias por slots y avisos push en tiempo real</div>
                                 <div class="pt-2 flex flex-wrap gap-3 text-xs">
                                     <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Clientes en línea: —</span>
                                     <span id="clientes-desplegados" class="px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">Clientes desplegados: —</span>
@@ -368,7 +378,7 @@
                             </svg>
                         </div>
                         <h3 class="font-semibold text-lg mb-2">Cifrado AES-256-GCM</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Todas las comunicaciones y respaldos locales se protegen de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -377,8 +387,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Túnel inverso cifrado</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Conexión persistente Cliente→Servidor con latidos y canales de datos bajo demanda, sin abrir puertos en el Cliente.</p>
+                        <h3 class="font-semibold text-lg mb-2">Túnel inverso directo</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Conexión persistente Cliente→Servidor por red privada o Wi-Fi local, sin abrir puertos ni usar servidores intermedios.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -387,8 +397,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v1H9" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Captura de notificaciones</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Cliente registra las notificaciones del dispositivo (título, texto, mensajes y metadatos) para consultarlas remotamente, incluso offline.</p>
+                        <h3 class="font-semibold text-lg mb-2">Notificaciones y filtros</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Captura notificaciones y mensajes con filtro por aplicaciones, disponibles para consulta remota incluso tras periodos sin conexión.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -398,8 +408,28 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Mapa y ubicación</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Posición del dispositivo en el mapa, consultada en pulsos para no agotar la batería.</p>
+                        <h3 class="font-semibold text-lg mb-2">Mapa y geocercas</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Ubicación del dispositivo en el mapa optimizada para cuidar la batería, con zonas personalizadas y alertas de entrada y salida.</p>
+                    </div>
+
+                    <div class="surface-card bento-card feature-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Archivos y control remoto</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Explorador de archivos, captura de pantalla, estado de batería y apps, llamadas/SMS, cámara, audio y bloqueo remoto.</p>
+                    </div>
+
+                    <div class="surface-card bento-card feature-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-300 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Suscripciones y rastreador TXID</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Licencias de 2 slots con USDT (Binance/OKX) o Pago Móvil (Bs), rastreador de transacciones en vivo e histórico completo.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -408,18 +438,18 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h5v6H4V5zm7-2h5a2 2 0 012 2v4h-7V3zM4 13h7v6H6a2 2 0 01-2-2v-4zm9 0h7v4a2 2 0 01-2 2h-6v-6z" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Widget de estado</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget del Servidor con el estado de conexión de cada cliente (en línea / sin conexión) de un vistazo.</p>
+                        <h3 class="font-semibold text-lg mb-2">Widget, PIN y modo discreto</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget de clientes en línea, protección por PIN, camuflaje del icono y avisos push instantáneos en el Servidor.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
                         <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="9" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z" />
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 512 512">
+                                <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 0.1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/>
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Telemetría en vivo</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Servidor publica el número de clientes en línea a un Worker de Cloudflare, visible aquí en tiempo real.</p>
+                        <h3 class="font-semibold text-lg mb-2">Soporte directo</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Atención directa por Telegram (@apostolwario) desde la web y desde el botón de soporte integrado en el Servidor.</p>
                     </div>
                         </div>
                         <div class="features-group" aria-hidden="true">
@@ -430,7 +460,7 @@
                             </svg>
                         </div>
                         <h3 class="font-semibold text-lg mb-2">Cifrado AES-256-GCM</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Todas las comunicaciones y el almacenamiento local se cifran de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Todas las comunicaciones y respaldos locales se protegen de extremo a extremo con firmas HMAC-SHA256 anti-replay.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -439,8 +469,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Túnel inverso cifrado</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Conexión persistente Cliente→Servidor con latidos y canales de datos bajo demanda, sin abrir puertos en el Cliente.</p>
+                        <h3 class="font-semibold text-lg mb-2">Túnel inverso directo</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Conexión persistente Cliente→Servidor por red privada o Wi-Fi local, sin abrir puertos ni usar servidores intermedios.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -449,8 +479,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v1H9" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Captura de notificaciones</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Cliente registra las notificaciones del dispositivo (título, texto, mensajes y metadatos) para consultarlas remotamente, incluso offline.</p>
+                        <h3 class="font-semibold text-lg mb-2">Notificaciones y filtros</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Captura notificaciones y mensajes con filtro por aplicaciones, disponibles para consulta remota incluso tras periodos sin conexión.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -460,8 +490,28 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Mapa y ubicación</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Posición del dispositivo en el mapa, consultada en pulsos para no agotar la batería.</p>
+                        <h3 class="font-semibold text-lg mb-2">Mapa y geocercas</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Ubicación del dispositivo en el mapa optimizada para cuidar la batería, con zonas personalizadas y alertas de entrada y salida.</p>
+                    </div>
+
+                    <div class="surface-card bento-card feature-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Archivos y control remoto</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Explorador de archivos, captura de pantalla, estado de batería y apps, llamadas/SMS, cámara, audio y bloqueo remoto.</p>
+                    </div>
+
+                    <div class="surface-card bento-card feature-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-300 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Suscripciones y rastreador TXID</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Licencias de 2 slots con USDT (Binance/OKX) o Pago Móvil (Bs), rastreador de transacciones en vivo e histórico completo.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -470,18 +520,18 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h5v6H4V5zm7-2h5a2 2 0 012 2v4h-7V3zM4 13h7v6H6a2 2 0 01-2-2v-4zm9 0h7v4a2 2 0 01-2 2h-6v-6z" />
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Widget de estado</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget del Servidor con el estado de conexión de cada cliente (en línea / sin conexión) de un vistazo.</p>
+                        <h3 class="font-semibold text-lg mb-2">Widget, PIN y modo discreto</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget de clientes en línea, protección por PIN, camuflaje del icono y avisos push instantáneos en el Servidor.</p>
                     </div>
 
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
                         <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="9" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z" />
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 512 512">
+                                <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 0.1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/>
                             </svg>
                         </div>
-                        <h3 class="font-semibold text-lg mb-2">Telemetría en vivo</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">El Servidor publica el número de clientes en línea a un Worker de Cloudflare, visible aquí en tiempo real.</p>
+                        <h3 class="font-semibold text-lg mb-2">Soporte directo</h3>
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Atención directa por Telegram (@apostolwario) desde la web y desde el botón de soporte integrado en el Servidor.</p>
                     </div>
                         </div>
                     </div>
@@ -509,7 +559,53 @@
                         <div class="relative p-6 rounded-2xl surface-card">
                             <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-sm mb-4">03</span>
                             <h3 class="font-semibold text-lg mb-2">Supervisa</h3>
-                            <p class="text-sm text-[var(--text-secondary)]">Consulta notificaciones, ubicación y estado de conexión en tiempo real desde el Servidor.</p>
+                            <p class="text-sm text-[var(--text-secondary)]">Consulta notificaciones, mapa, geocercas, archivos y estado en tiempo real desde el Servidor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-[var(--border-subtle)] py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-amber-500/15 text-amber-400 mb-3">Licenciamiento flexible</span>
+                                <h2 class="text-2xl font-bold tracking-tight mb-3">Suscripciones por slots y pagos verificados</h2>
+                                <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+                                    Cada suscripción habilita <strong class="text-[var(--text-primary)]">2 slots de Cliente</strong> con vigencia configurable y se gestiona directamente desde <strong class="text-[var(--text-primary)]">Ajustes → Licencia y slots</strong> en el Servidor.
+                                </p>
+                                <ul class="space-y-3 text-sm text-[var(--text-secondary)] mb-6">
+                                    <li class="flex items-start gap-2.5"><span class="text-amber-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">USDT (Binance / OKX · ERC20):</strong> verificación automática en blockchain por TXID con rastreador de confirmaciones en vivo y enlace directo a Etherscan.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-sky-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Pago Móvil (Bs):</strong> importe calculado según la tasa BCV vigente, registro por referencia y seguimiento en el rastreador de transacciones.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Control total:</strong> visualiza solo tus suscripciones activas, consulta el histórico completo y recibe avisos push instantáneos al acreditarse.</span></li>
+                                </ul>
+                            </div>
+                            <button onclick="switchView('documentacion'); selectDoc('configuracion')" class="w-full sm:w-auto self-start px-5 py-2.5 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors">
+                                Ver guía de licenciamiento →
+                            </button>
+                        </div>
+
+                        <div class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-sky-500/15 text-sky-400 mb-3">Atención directa</span>
+                                <h2 class="text-2xl font-bold tracking-tight mb-3">Soporte técnico oficial</h2>
+                                <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+                                    ¿Dudas con la instalación, vinculación de dispositivos, pagos o activación de licencias? Escríbenos directamente por Telegram o usa el botón de soporte integrado en la app Servidor.
+                                </p>
+                                <ul class="space-y-3 text-sm text-[var(--text-secondary)] mb-6">
+                                    <li class="flex items-start gap-2.5"><span class="text-sky-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Canal directo:</strong> Telegram <code class="font-mono text-xs text-sky-400">@apostolwario</code>.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-sky-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Ayuda integrada:</strong> guía de TXID, diagnóstico de red y acceso directo a soporte dentro del Servidor.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-sky-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Asistencia de licencias:</strong> validación de pagos, renovaciones y liberación de slots cuando cambias de dispositivo.</span></li>
+                                </ul>
+                            </div>
+                            <a href="https://t.me/apostolwario" target="_blank" rel="noopener noreferrer"
+                               class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-indigo-500/20 transition-colors">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 512 512">
+                                    <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 0.1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/>
+                                </svg>
+                                Contactar soporte (@apostolwario)
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -520,7 +616,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v1.0.101
+                        Última versión estable: v1.0.102
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
                     <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
@@ -536,14 +632,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Cliente</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.101 · app-cliente-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.102 · app-cliente-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('26e33f86f6d9a495c42ae34f04c9906fb08905dcd9e2ab832cc64941d5080d87', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('26d9330bfe655584e040f8e085555db0c62a63f3fd362bfd65b51e5593e4f755', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">26e33f86f6d9a495c42ae34f04c9906fb08905dcd9e2ab832cc64941d5080d87</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">26d9330bfe655584e040f8e085555db0c62a63f3fd362bfd65b51e5593e4f755</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-cliente-release.apk"
@@ -561,14 +657,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.101 · app-servidor-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.102 · app-servidor-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('4c8659bbab4f9a29696417addaf94b8b4bcd420ee233484fba7bf10a6a03a3f1', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('160ee8b667f1974fe6f63c8fb798fadeea127f99ab7c70f738b1a690ebf694fc', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">4c8659bbab4f9a29696417addaf94b8b4bcd420ee233484fba7bf10a6a03a3f1</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">160ee8b667f1974fe6f63c8fb798fadeea127f99ab7c70f738b1a690ebf694fc</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-servidor-release.apk"
@@ -594,11 +690,11 @@
                         <div class="space-y-3">
                             <div>
                                 <p class="text-xs font-mono text-[var(--text-muted)] mb-1">Cliente</p>
-                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">26e33f86f6d9a495c42ae34f04c9906fb08905dcd9e2ab832cc64941d5080d87</div>
+                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">26d9330bfe655584e040f8e085555db0c62a63f3fd362bfd65b51e5593e4f755</div>
                             </div>
                             <div>
                                 <p class="text-xs font-mono text-[var(--text-muted)] mb-1">Servidor</p>
-                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">4c8659bbab4f9a29696417addaf94b8b4bcd420ee233484fba7bf10a6a03a3f1</div>
+                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">160ee8b667f1974fe6f63c8fb798fadeea127f99ab7c70f738b1a690ebf694fc</div>
                             </div>
                         </div>
                     </div>
@@ -607,9 +703,9 @@
                         <h3 class="font-semibold text-base mb-4">Requisitos del Sistema</h3>
                         <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
                             <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos y, opcionalmente, notificaciones y ubicación</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> notificaciones y ubicación para las funciones de monitorización</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet para vincular y supervisar</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos (respaldos) y notificaciones para avisos de conexión y licencias</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> notificaciones, ubicación y permisos opcionales según las funciones de supervisión activadas</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet o Wi-Fi local para vincular y supervisar</span></li>
                         </ul>
                     </div>
                 </div>
@@ -617,12 +713,12 @@
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v1.0.101
+                        Novedades en v1.0.102
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Rastreador de transacción:</strong> en «Licencia y slots» puedes ver tu TXID/referencia completo y copiable, el progreso de confirmaciones en vivo, el número de bloque y abrir el TXID en Etherscan o TronScan.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Contacto directo con soporte:</strong> nuevo botón de soporte en el Servidor con acceso directo por Telegram a <code class="font-mono text-xs">@apostolwario</code>.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Respaldo y continuidad:</strong> soporte de cambio remoto y verificado hacia servidor de respaldo sin interrumpir los dispositivos conectados.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Liberación y gestión de slots mejorada:</strong> cuando se liberan los slots ocupados de una suscripción, el Servidor recibe un aviso push inmediato y los cupos quedan disponibles al instante para nuevos dispositivos.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Estabilidad en reasignación de dispositivos:</strong> corrección del conteo de slots al re-vincular dispositivos previamente liberados o revocados.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Documentación y portal actualizados:</strong> guía renovada con todas las capacidades, métodos de licenciamiento (USDT ERC20 y Pago Móvil) y acceso directo a soporte en Telegram (<code class="font-mono text-xs">@apostolwario</code>).</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -646,26 +742,26 @@
                             </div>
 
                             <nav id="docs-sidebar-nav" class="space-y-1">
-                                <p class="px-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Guía Técnica</p>
-                                <button onclick="selectDoc('intro')" data-doc="intro" data-keywords="introduccion arquitectura vision general componentes cliente servidor tunel"
+                                <p class="px-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Guía de Usuario</p>
+                                <button onclick="selectDoc('intro')" data-doc="intro" data-keywords="introduccion arquitectura vision general componentes cliente servidor tunel cifrado"
                                         class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-                                    1. Introducción y Arquitectura
+                                    1. Introducción y Funcionamiento
                                 </button>
                                 <button onclick="selectDoc('instalacion')" data-doc="instalacion" data-keywords="instalacion rapida descarga apk android permisos requisitos"
                                         class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
                                     2. Instalación Rápida
                                 </button>
-                                <button onclick="selectDoc('configuracion')" data-doc="configuracion" data-keywords="configuracion ajustes variables version minima cifrado worker red"
+                                <button onclick="selectDoc('configuracion')" data-doc="configuracion" data-keywords="licencias suscripciones slots pagos usdt binance okx pago movil bcv txid rastreador"
                                         class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-                                    3. Configuración
+                                    3. Licenciamiento y Pagos
                                 </button>
-                                <button onclick="selectDoc('api')" data-doc="api" data-keywords="guia uso api estado licencias vinculacion servidor cliente"
+                                <button onclick="selectDoc('api')" data-doc="api" data-keywords="capacidades funciones guia uso vinculacion mapa geocercas archivos notificaciones camara pantalla"
                                         class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-                                    4. Guía de Uso / Estado
+                                    4. Capacidades y Guía de Uso
                                 </button>
-                                <button onclick="selectDoc('faq')" data-doc="faq" data-keywords="solucion problemas faq errores preguntas frecuentes actualizacion permisos licencia"
+                                <button onclick="selectDoc('faq')" data-doc="faq" data-keywords="soporte telegram apostolwario preguntas frecuentes faq errores actualizacion permisos licencia"
                                         class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-                                    5. Solución de Problemas y FAQ
+                                    5. Soporte y Preguntas Frecuentes
                                 </button>
                             </nav>
 
@@ -677,13 +773,13 @@
                         <div class="surface-card rounded-2xl p-6 sm:p-10">
                             <div id="doc-intro" class="doc-pane space-y-6">
                                 <div class="border-b border-[var(--border-subtle)] pb-5">
-                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 01</span>
-                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Introducción y Arquitectura</h1>
-                                    <p class="text-[var(--text-secondary)] mt-2">Comprende cómo se comunican las aplicaciones Cliente y Servidor de Sigilo Pandemic.</p>
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía de Usuario / 01</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Introducción y Funcionamiento</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Cómo interactúan las aplicaciones Cliente y Servidor de Sigilo Pandemic.</p>
                                 </div>
 
                                 <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                                    Sigilo Pandemic se compone de dos aplicaciones Android: el <strong class="text-[var(--text-primary)]">Cliente</strong>, instalado en el dispositivo que se supervisa, y el <strong class="text-[var(--text-primary)]">Servidor</strong>, que recibe la información y la muestra al operador. La comunicación viaja por un túnel inverso cifrado de extremo a extremo entre ambos.
+                                    Sigilo Pandemic está formado por dos aplicaciones Android: el <strong class="text-[var(--text-primary)]">Cliente</strong>, instalado en el dispositivo supervisado, y el <strong class="text-[var(--text-primary)]">Servidor</strong>, desde el cual gestionas tus dispositivos, alertas, ubicación y licencias. Toda la información viaja directamente entre ambos por un túnel cifrado de extremo a extremo (AES-256-GCM).
                                 </p>
 
                                 <div class="rounded-xl p-4 bg-sky-500/10 border border-sky-500/20 flex gap-3">
@@ -691,30 +787,29 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
                                     <div class="text-sm">
-                                        <strong class="text-sky-400 block mb-0.5">Información</strong>
-                                        <span class="text-[var(--text-secondary)]">Los datos de monitorización no pasan por servidores intermedios. El Worker de Cloudflare solo se usa para el estado agregado y la gestión de licencias.</span>
+                                        <strong class="text-sky-400 block mb-0.5">Privacidad de extremo a extremo</strong>
+                                        <span class="text-[var(--text-secondary)]">Tus notificaciones, archivos, capturas y ubicaciones nunca se almacenan ni se reenvían a través de servidores de terceros: viajan cifrados directamente del Cliente a tu Servidor.</span>
                                     </div>
                                 </div>
 
-                                <h2 class="text-lg font-semibold pt-2">Diagrama de Flujo Simplificado</h2>
+                                <h2 class="text-lg font-semibold pt-2">Esquema de Conexión</h2>
                                 <div class="code-window rounded-xl p-4 font-mono text-xs sm:text-sm overflow-x-auto">
-<pre>[ Cliente Android ]  ──túnel cifrado──►  [ Servidor Android ]
-    notificaciones / ubicación              monitorización y licencias
-             │                                      │
-             └── almacenamiento local               └── Worker: estado + licencias</pre>
+<pre>[ Cliente Android ]  ──túnel cifrado AES-256-GCM──►  [ Servidor Android ]
+  notificaciones · mapa · archivos                     panel de control · alertas
+             │                                                  │
+             └── caché local cifrada                            └── gestión de licencias y respaldos</pre>
                                 </div>
 
-                                <h2 class="text-lg font-semibold pt-2">Componentes principales</h2>
+                                <h2 class="text-lg font-semibold pt-2">Aplicaciones incluidas</h2>
                                 <ul class="space-y-2.5 text-sm text-[var(--text-secondary)]">
-                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> captura notificaciones y ubicación, almacena en local y abre el túnel hacia el Servidor.</span></li>
-                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> mantiene la conexión, muestra clientes en línea, notificaciones, ubicación y el estado de la licencia.</span></li>
-                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Worker:</strong> publica el estado agregado y valida las licencias y suscripciones.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> mantiene la conexión cifrada hacia tu Servidor, captura notificaciones y ubicación, y responde a las consultas remotas autorizadas.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> centraliza todos tus clientes en línea, alertas, geocercas, archivos, widget, respaldos cifrados y la gestión de suscripciones.</span></li>
                                 </ul>
                             </div>
 
                             <div id="doc-instalacion" class="doc-pane hidden space-y-6">
                                 <div class="border-b border-[var(--border-subtle)] pb-5">
-                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 02</span>
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía de Usuario / 02</span>
                                     <h1 class="text-2xl sm:text-3xl font-bold mt-1">Instalación Rápida</h1>
                                     <p class="text-[var(--text-secondary)] mt-2">Instala las aplicaciones y prepara los permisos en pocos pasos.</p>
                                 </div>
@@ -735,7 +830,7 @@
                                             </div>
                                             <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-fn">sha256sum</span> app-cliente-release.apk</pre>
                                         </div>
-                                        <p class="text-sm text-[var(--text-secondary)]">Instala el APK, concede notificaciones y ubicación, y vincula el dispositivo con el Servidor mediante el código o enlace de vinculación.</p>
+                                        <p class="text-sm text-[var(--text-secondary)]">Instala el APK, sigue el asistente de permisos (notificaciones, ubicación y accesos opcionales) y vincúlalo a tu Servidor con el código o enlace de enrolamiento.</p>
                                     </div>
 
                                     <div id="tab-servidor" class="install-pane hidden space-y-3">
@@ -747,15 +842,15 @@
                                             </div>
                                             <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-fn">sha256sum</span> app-servidor-release.apk</pre>
                                         </div>
-                                        <p class="text-sm text-[var(--text-secondary)]">Concede acceso a archivos y, si lo deseas, notificaciones y ubicación. Activa la licencia desde la tarjeta «Licencia y slots» para habilitar la monitorización.</p>
+                                        <p class="text-sm text-[var(--text-secondary)]">El Servidor solo pide acceso a archivos (para guardar y restaurar respaldos cifrados) y permiso de notificaciones para recibir alertas de tus clientes y licencias. No solicita cámara ni ubicación.</p>
                                     </div>
 
                                     <div id="tab-requisitos" class="install-pane hidden space-y-3">
                                         <p class="text-sm text-[var(--text-secondary)]">Requisitos mínimos para ambas aplicaciones:</p>
                                         <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
                                             <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Android 7.0 o superior.</span></li>
-                                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Cliente y Servidor en la misma versión publicada.</span></li>
-                                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Acceso a internet y permisos de notificaciones/ubicación en el Cliente.</span></li>
+                                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Cliente y Servidor actualizados a la misma versión publicada.</span></li>
+                                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span>Conexión a internet o Wi-Fi local para mantener el túnel cifrado.</span></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -773,101 +868,117 @@
 
                             <div id="doc-configuracion" class="doc-pane hidden space-y-6">
                                 <div class="border-b border-[var(--border-subtle)] pb-5">
-                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 03</span>
-                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Configuración</h1>
-                                    <p class="text-[var(--text-secondary)] mt-2">Parámetros principales del servicio y de las actualizaciones.</p>
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía de Usuario / 03</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Licenciamiento y Métodos de Pago</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Activa, renueva y haz seguimiento de tus suscripciones directamente desde el Servidor.</p>
                                 </div>
 
-                                <div class="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
-                                    <table class="w-full text-left text-sm">
-                                        <thead class="bg-[var(--bg-main)] border-b border-[var(--border-subtle)] text-xs uppercase text-[var(--text-muted)]">
-                                            <tr><th class="px-4 py-3 font-mono">Parámetro</th><th class="px-4 py-3">Valor</th><th class="px-4 py-3">Descripción</th></tr>
-                                        </thead>
-                                        <tbody class="divide-y divide-[var(--border-subtle)] text-[var(--text-secondary)]">
-                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">minServerVersion</td><td class="px-4 py-3 font-mono text-xs">1.0.99</td><td class="px-4 py-3">Versión mínima del Servidor; si es inferior se exige actualizar.</td></tr>
-                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">Worker de estado</td><td class="px-4 py-3 font-mono text-xs">sigilo-status</td><td class="px-4 py-3">Telemetría agregada y validación de licencias.</td></tr>
-                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">Cifrado</td><td class="px-4 py-3 font-mono text-xs">AES-256-GCM</td><td class="px-4 py-3">Protege las comunicaciones y el almacenamiento local.</td></tr>
-                                            <tr><td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">Refresco</td><td class="px-4 py-3 font-mono text-xs">30 s</td><td class="px-4 py-3">Actualización del estado de licencia y de clientes en línea.</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+                                <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                                    Sigilo Pandemic funciona mediante <strong class="text-[var(--text-primary)]">suscripciones por slots</strong>. Cada suscripción habilita <strong class="text-[var(--text-primary)]">2 slots de Cliente</strong> durante el periodo vigente (por defecto 30 días), y puedes acumular varias suscripciones activas o renovarlas desde <strong class="text-[var(--text-primary)]">Ajustes → Licencia y slots</strong>.
+                                </p>
 
-                                <div class="code-window rounded-xl overflow-hidden">
-                                    <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
-                                        <span>configuración del servicio</span>
-                                        <button onclick="copyText('minServerVersion=1.0.99\nlicenseRefreshSeconds=30\ntunnelCipher=AES-256-GCM', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="rounded-xl p-5 border border-amber-500/30 bg-amber-500/5 space-y-2.5">
+                                        <span class="inline-flex px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-400">USDT · BINANCE / OKX</span>
+                                        <h3 class="font-semibold text-base text-[var(--text-primary)]">Pago directo con USDT (ERC20)</h3>
+                                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                                            Elige Binance u OKX, envía el importe exacto a la dirección mostrada y pega el <strong class="text-[var(--text-primary)]">TXID</strong>. El sistema comprueba la transferencia en Ethereum (6 confirmaciones) y acredita los slots automáticamente.
+                                        </p>
                                     </div>
-                                    <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-key">minServerVersion:</span> <span class="tok-str">"1.0.99"</span>
-<span class="tok-key">licenseRefreshSeconds:</span> <span class="tok-num">30</span>
-<span class="tok-key">tunnelCipher:</span> <span class="tok-str">"AES-256-GCM"</span></pre>
+                                    <div class="rounded-xl p-5 border border-sky-500/30 bg-sky-500/5 space-y-2.5">
+                                        <span class="inline-flex px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-sky-500/15 text-sky-400">PAGO MÓVIL · BS</span>
+                                        <h3 class="font-semibold text-base text-[var(--text-primary)]">Pago Móvil en Bolívares</h3>
+                                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                                            El Servidor muestra los datos bancarios y calcula el monto exacto en Bolívares según la tasa BCV vigente. Envía tu referencia y recibirás una notificación push apenas quede acreditada.
+                                        </p>
+                                    </div>
                                 </div>
+
+                                <h2 class="text-lg font-semibold pt-2">Seguimiento e Histórico integrados</h2>
+                                <ul class="space-y-2.5 text-sm text-[var(--text-secondary)]">
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Rastreador de transacción:</strong> una vez enviada una orden, puedes ver tu TXID o referencia completo y copiable, consultar el progreso de confirmaciones en vivo, ver el bloque y abrir tu TXID en Etherscan.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Guía «¿Dónde encuentro el TXID?»:</strong> ayuda paso a paso integrada para localizar el hash en Binance, OKX u otras billeteras.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Suscripciones activas e histórico:</strong> la pantalla principal muestra tus suscripciones activas diferenciadas por color según el método de pago, y el botón «Histórico de suscripciones» reúne todas las anteriores.</span></li>
+                                </ul>
 
                                 <div class="rounded-xl p-4 bg-amber-500/10 border border-amber-500/20 flex gap-3">
                                     <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                     </svg>
                                     <div class="text-sm">
-                                        <strong class="text-amber-400 block mb-0.5">Advertencia</strong>
-                                        <span class="text-[var(--text-secondary)]">Instala únicamente los APK oficiales publicados en el repositorio de releases. No compartas tus credenciales ni tokens de licencia.</span>
+                                        <strong class="text-amber-400 block mb-0.5">Recomendación de seguridad</strong>
+                                        <span class="text-[var(--text-secondary)]">Envía siempre por la red indicada dentro de la app (ERC20) y verifica el importe exacto antes de confirmar tu transferencia. Si acabas de retirar desde un exchange, espera unos minutos a que el TXID aparezca en la red.</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div id="doc-api" class="doc-pane hidden space-y-6">
                                 <div class="border-b border-[var(--border-subtle)] pb-5">
-                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 04</span>
-                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Guía de Uso y Estado</h1>
-                                    <p class="text-[var(--text-secondary)] mt-2">Flujo de vinculación, licencias y consulta del estado agregado.</p>
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía de Usuario / 04</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Capacidades y Guía de Uso</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Todo lo que puedes hacer desde tu Servidor en tiempo real.</p>
                                 </div>
 
                                 <div class="space-y-4">
                                     <div class="flex items-start gap-3">
                                         <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0">01</span>
-                                        <div><h3 class="font-semibold text-base">Activa la licencia del Servidor</h3><p class="text-sm text-[var(--text-secondary)]">Desde la tarjeta «Licencia y slots» del Servidor consulta el estado, las tarifas y las suscripciones disponibles.</p></div>
+                                        <div><h3 class="font-semibold text-base">Activa tu licencia</h3><p class="text-sm text-[var(--text-secondary)]">Abre <strong class="text-[var(--text-primary)]">Ajustes → Licencia y slots</strong> en el Servidor, elige USDT (Binance/OKX) o Pago Móvil y sigue el estado desde el rastreador integrado.</p></div>
                                     </div>
                                     <div class="flex items-start gap-3">
                                         <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0">02</span>
-                                        <div><h3 class="font-semibold text-base">Vincula cada Cliente</h3><p class="text-sm text-[var(--text-secondary)]">Abre el Cliente en el dispositivo supervisado y conéctalo al Servidor usando el código o enlace de vinculación.</p></div>
+                                        <div><h3 class="font-semibold text-base">Vincula cada Cliente</h3><p class="text-sm text-[var(--text-secondary)]">Genera un token o enlace de vinculación en el Servidor e ingrésalo en el Cliente (también puedes generar un APK preconfigurado).</p></div>
                                     </div>
                                     <div class="flex items-start gap-3">
                                         <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0">03</span>
-                                        <div><h3 class="font-semibold text-base">Supervisa en tiempo real</h3><p class="text-sm text-[var(--text-secondary)]">El Servidor muestra los clientes en línea, sus notificaciones, ubicación y el estado de la conexión.</p></div>
+                                        <div><h3 class="font-semibold text-base">Supervisa y gestiona</h3><p class="text-sm text-[var(--text-secondary)]">Accede al panel de cada dispositivo conectado para consultar información y ejecutar acciones seguras a distancia.</p></div>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center gap-2.5 text-sm font-mono">
-                                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold text-xs">GET</span>
-                                    <span class="text-[var(--text-primary)]">/status</span>
-                                </div>
-
-                                <div class="code-window rounded-xl overflow-hidden">
-                                    <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
-                                        <span>cURL</span>
-                                        <button onclick="copyText('curl -s https://sigilo-status.suricata-family.workers.dev/status', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                <h2 class="text-lg font-semibold pt-2">Funciones disponibles por dispositivo</h2>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[var(--text-secondary)]">
+                                    <div class="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-main)]/40">
+                                        <strong class="text-[var(--text-primary)] block mb-1">Notificaciones y filtro por apps</strong>
+                                        Historial de notificaciones capturadas en línea y sin conexión, con selección de aplicaciones a vigilar.
                                     </div>
-                                    <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"><span class="tok-fn">curl</span> -s https://sigilo-status.suricata-family.workers.dev/status</pre>
-                                </div>
-
-                                <div class="code-window rounded-xl overflow-hidden">
-                                    <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 text-xs text-slate-400 font-mono">
-                                        <span>200 OK — application/json</span>
-                                        <button onclick="copyText('{\n  &quot;onlineCount&quot;: 2,\n  &quot;totalCount&quot;: 5,\n  &quot;deployedHistory&quot;: 7,\n  &quot;serverCount&quot;: 1,\n  &quot;serverOnline&quot;: 1\n}', this)" class="hover:text-white transition-colors">Copiar código</button>
+                                    <div class="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-main)]/40">
+                                        <strong class="text-[var(--text-primary)] block mb-1">Mapa y geocercas</strong>
+                                        Ubicación en mapa bajo demanda o por pulsos, zonas personalizadas y alertas automáticas de entrada/salida.
                                     </div>
-                                    <pre class="p-4 font-mono text-xs sm:text-sm overflow-x-auto">{
-  <span class="tok-key">"onlineCount"</span>: <span class="tok-num">2</span>,
-  <span class="tok-key">"totalCount"</span>: <span class="tok-num">5</span>,
-  <span class="tok-key">"deployedHistory"</span>: <span class="tok-num">7</span>,
-  <span class="tok-key">"serverCount"</span>: <span class="tok-num">1</span>,
-  <span class="tok-key">"serverOnline"</span>: <span class="tok-num">1</span>
-}</pre>
+                                    <div class="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-main)]/40">
+                                        <strong class="text-[var(--text-primary)] block mb-1">Explorador de archivos</strong>
+                                        Navega carpetas, consulta contenido y descarga o transfiere archivos de forma cifrada.
+                                    </div>
+                                    <div class="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-main)]/40">
+                                        <strong class="text-[var(--text-primary)] block mb-1">Pantalla, cámara y audio</strong>
+                                        Captura de pantalla, consulta de cámara/micrófono, control de sonido y bloqueo remoto de pantalla.
+                                    </div>
+                                    <div class="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-main)]/40">
+                                        <strong class="text-[var(--text-primary)] block mb-1">Estado del dispositivo</strong>
+                                        Nivel de batería, tipo de red, apps instaladas, registro de llamadas/SMS y consumo de tráfico.
+                                    </div>
+                                    <div class="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-main)]/40">
+                                        <strong class="text-[var(--text-primary)] block mb-1">Seguridad del Servidor</strong>
+                                        Bloqueo por PIN, camuflaje de icono, widget de estado en pantalla y respaldos locales cifrados.
+                                    </div>
                                 </div>
                             </div>
 
                             <div id="doc-faq" class="doc-pane hidden space-y-6">
                                 <div class="border-b border-[var(--border-subtle)] pb-5">
-                                    <span class="text-xs font-mono text-[var(--accent)]">Guía Técnica / 05</span>
-                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Solución de Problemas y FAQ</h1>
-                                    <p class="text-[var(--text-secondary)] mt-2">Respuestas rápidas a los inconvenientes más comunes.</p>
+                                    <span class="text-xs font-mono text-[var(--accent)]">Guía de Usuario / 05</span>
+                                    <h1 class="text-2xl sm:text-3xl font-bold mt-1">Soporte y Preguntas Frecuentes</h1>
+                                    <p class="text-[var(--text-secondary)] mt-2">Respuestas rápidas y canal de soporte directo.</p>
+                                </div>
+
+                                <div class="rounded-xl p-5 bg-sky-500/10 border border-sky-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div class="text-sm">
+                                        <strong class="text-sky-400 block mb-1">¿Necesitas ayuda personalizada?</strong>
+                                        <span class="text-[var(--text-secondary)]">Escríbenos directamente en Telegram <code class="font-mono text-xs text-[var(--text-primary)]">@apostolwario</code> o toca el icono de soporte dentro de la app Servidor.</span>
+                                    </div>
+                                    <a href="https://t.me/apostolwario" target="_blank" rel="noopener noreferrer"
+                                       class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors">
+                                        Abrir Telegram ↗
+                                    </a>
                                 </div>
 
                                 <div class="space-y-3">
@@ -877,7 +988,7 @@
                                             <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                                         </button>
                                         <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
-                                            Descarga el nuevo APK desde la sección de Descargas, verifica su SHA-256 e instálalo sobre la versión anterior. Mantén Cliente y Servidor en la misma versión; el Servidor puede exigir una actualización obligatoria.
+                                            Descarga el nuevo APK desde la sección de Descargas, verifica su SHA-256 e instálalo sobre la versión anterior sin desinstalar para conservar tus datos. Mantén Cliente y Servidor en la misma versión.
                                         </div>
                                     </div>
                                     <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
@@ -886,7 +997,7 @@
                                             <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                                         </button>
                                         <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
-                                            El <strong class="text-[var(--text-primary)]">Cliente</strong> necesita notificaciones y ubicación para la monitorización. El <strong class="text-[var(--text-primary)]">Servidor</strong> necesita acceso a archivos y, opcionalmente, notificaciones y ubicación.
+                                            El <strong class="text-[var(--text-primary)]">Cliente</strong> requiere notificaciones, ubicación y los permisos opcionales que decidas habilitar para las funciones remotas. El <strong class="text-[var(--text-primary)]">Servidor</strong> solo solicita acceso a archivos (para respaldos) y notificaciones para recibir alertas.
                                         </div>
                                     </div>
                                     <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
@@ -895,16 +1006,25 @@
                                             <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                                         </button>
                                         <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
-                                            No. La monitorización viaja por un túnel cifrado directamente entre el Cliente y el Servidor. El Worker de Cloudflare solo gestiona el estado agregado y las licencias.
+                                            No. Toda la información supervisada viaja cifrada (AES-256-GCM) directamente entre el Cliente y tu Servidor.
                                         </div>
                                     </div>
                                     <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
                                         <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-4 text-left font-medium text-sm hover:bg-[var(--bg-surface-hover)] transition-colors">
-                                            <span>¿Qué ocurre si la licencia vence o se suspende?</span>
+                                            <span>¿Qué métodos de pago existen y cuánto tarda la activación?</span>
                                             <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                                         </button>
                                         <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
-                                            El Servidor deja de mostrar la monitorización hasta regularizar la licencia. Renueva o contacta con el administrador para reactivar la suscripción.
+                                            Puedes pagar con <strong class="text-[var(--text-primary)]">USDT (Binance / OKX en red ERC20)</strong> con verificación automática en pocos minutos (6 confirmaciones) o mediante <strong class="text-[var(--text-primary)]">Pago Móvil en Bolívares</strong>. En ambos casos puedes seguir el estado desde el Rastreador de transacción del Servidor y recibirás una notificación push al activarse.
+                                        </div>
+                                    </div>
+                                    <div class="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+                                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-4 text-left font-medium text-sm hover:bg-[var(--bg-surface-hover)] transition-colors">
+                                            <span>¿Qué ocurre si la licencia vence o necesito cambiar de clientes?</span>
+                                            <svg class="w-4 h-4 text-[var(--text-muted)] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                                        </button>
+                                        <div class="hidden px-4 pb-4 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)] pt-3">
+                                            Cuando una suscripción vence, puedes renovarla desde «Licencia y slots» en el Servidor. Si necesitas asistencia con tu licencia o liberar slots para nuevos dispositivos, contacta a soporte por Telegram (<a href="https://t.me/apostolwario" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">@apostolwario</a>).
                                         </div>
                                     </div>
                                 </div>
@@ -935,14 +1055,26 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h2 class="text-xl font-bold font-mono">v1.0.101</h2>
+                            <h2 class="text-xl font-bold font-mono">v1.0.102</h2>
                             <span class="text-xs text-[var(--text-muted)]">24 de Diciembre, 2026</span>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Rastreador de transacción en el Servidor con TXID/referencia visible y copiable, progreso de confirmaciones en vivo, bloque y enlace directo a Etherscan/TronScan.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Notificación push instantánea en el Servidor cuando se liberan los slots ocupados de una suscripción, dejando los cupos listos para volver a vincular dispositivos.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Corrección</span><span>Ajuste en el conteo de cupos al re-vincular dispositivos previamente liberados y mejoras de fiabilidad en la gestión de sesiones.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.101</h2>
+                            <span class="text-xs text-[var(--text-muted)]">24 de Diciembre, 2026</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Rastreador de transacción en el Servidor con TXID o referencia visible y copiable, progreso de confirmaciones en vivo, bloque y enlace directo a Etherscan/TronScan.</span></div>
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Soporte</span><span>Acceso rápido con icono de soporte en el Servidor para contactar directamente por Telegram (@apostolwario).</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Continuidad</span><span>Soporte de cuenta Cloudflare de respaldo con cambio remoto verificado del Servidor sin perder suscripciones ni dispositivos.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Continuidad</span><span>Mejoras de continuidad del servicio con respaldo verificado sin perder suscripciones ni dispositivos vinculados.</span></div>
                         </div>
                     </div>
 
@@ -953,8 +1085,8 @@
                             <span class="text-xs text-[var(--text-muted)]">24 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Seguridad</span><span>Verificación cripto USDT endurecida: validación on-chain previa (con detección en mempool) antes de crear órdenes pendientes, límite de 1 orden pendiente vigente por servidor y aviso dedicado en Servidor si el TXID aún no se propaga.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Tarjeta «Licencia y slots» enfocada en suscripciones activas diferenciadas por método de pago (Pago Móvil, Binance/OKX o Cortesía) y ventana emergente con el histórico completo de suscripciones.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Seguridad</span><span>Verificación cripto USDT endurecida: comprobación en blockchain previa al registro de órdenes, detección en mempool y aviso claro si el TXID aún se está propagando.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Tarjeta «Licencia y slots» enfocada en suscripciones activas diferenciadas por método de pago (Pago Móvil, Binance/OKX o Cortesía) y ventana emergente con el histórico completo.</span></div>
                         </div>
                     </div>
 
@@ -965,7 +1097,7 @@
                             <span class="text-xs text-[var(--text-muted)]">24 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-violet-500/15 text-violet-400 shrink-0">FCM</span><span>Campañas push masivas e individuales desde Admin hacia los Servidores, con canal dedicado y diálogo de lectura en el Servidor.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-violet-500/15 text-violet-400 shrink-0">Avisos</span><span>Canal dedicado de comunicados y avisos push en el Servidor con lectura completa en ventana emergente.</span></div>
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>Ayuda integrada «¿Dónde encuentro el TXID?» y flujo más claro de selección de exchange en Pago USDT (Binance / OKX).</span></div>
                         </div>
                     </div>
@@ -977,9 +1109,8 @@
                             <span class="text-xs text-[var(--text-muted)]">24 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Seguridad</span><span>Permisos y componentes innecesarios retirados del Servidor y Admin (sin cámara, ubicación, acceso a notificaciones ni Wi-Fi en segundo plano).</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>«Licencia y slots» ahora aparece antes de «Identidad y red» en Ajustes del Servidor.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-violet-500/15 text-violet-400 shrink-0">FCM</span><span>Notificaciones push bidireccionales Admin/Servidor y mejoras de UX en el cobro Binance/OKX.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Seguridad</span><span>Permisos y componentes innecesarios retirados del Servidor (sin cámara, ubicación, acceso a notificaciones ni Wi-Fi en segundo plano).</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>«Licencia y slots» ahora aparece primero en Ajustes del Servidor y se añaden avisos push instantáneos de licencia.</span></div>
                         </div>
                     </div>
 
@@ -990,8 +1121,7 @@
                             <span class="text-xs text-[var(--text-muted)]">24 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>El Servidor muestra una advertencia de «Sin slots disponibles» al intentar vincular o conectar un cliente nuevo si no hay licencia activa o cupos disponibles.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>El aviso también aparece cuando el Worker rechaza el emparejamiento o la conexión de un cliente por falta de licencia o slots.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>El Servidor muestra una advertencia clara de «Sin slots disponibles» al intentar vincular o conectar un cliente nuevo si no hay cupos activos.</span></div>
                         </div>
                     </div>
 
@@ -1002,9 +1132,7 @@
                             <span class="text-xs text-[var(--text-muted)]">24 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Cobro directo USDT ERC20 en Binance y OKX con verificación automática por TXID en Ethereum (6 confirmaciones) y respaldo de validación manual.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>Admin: configuración de direcciones Binance/OKX, notificaciones push FCM, modificación de duración y control de órdenes vencidas.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Seguridad</span><span>TXID único globalmente, validación de formato de direcciones y bloqueo de los endpoints antiguos de cobro automático.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Cobro directo USDT ERC20 en Binance y OKX con verificación automática por TXID en Ethereum (6 confirmaciones) y protección contra TXID duplicados.</span></div>
                         </div>
                     </div>
 
@@ -1015,8 +1143,7 @@
                             <span class="text-xs text-[var(--text-muted)]">23 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Suscripciones individuales: el admin puede suspender, reactivar o revocar cada suscripción comprada; el Servidor muestra su estado y bloquea clientes cuando corresponde.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>Optimización para el plan Free de Cloudflare: autorefresco y polling cada 30 s, revalidación de licencia de solo lectura y menos escrituras en D1.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Gestión de suscripciones individuales por slots con control de estado y mejoras de rendimiento en la verificación de licencia.</span></div>
                         </div>
                     </div>
 
@@ -1027,8 +1154,7 @@
                             <span class="text-xs text-[var(--text-muted)]">23 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">Mejora</span><span>Terminología de suscripciones en Servidor, Admin y notificaciones.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Autorefresco de la licencia en el Servidor y avisos cuando cambia el estado de la suscripción.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Autorefresco de la licencia en el Servidor y avisos claros ante cambios de estado de suscripción.</span></div>
                         </div>
                     </div>
 
@@ -1039,8 +1165,7 @@
                             <span class="text-xs text-[var(--text-muted)]">23 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Pago Móvil como método de pago y configuración desde la app Admin.</span></div>
-                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-500/15 text-rose-400 shrink-0">Seguridad</span><span>Gestión de licencias con suscripciones y bloqueo de servidores.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Soporte de Pago Móvil en Bolívares como método de licenciamiento.</span></div>
                         </div>
                     </div>
                 </div>
@@ -1053,7 +1178,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
                 <span>•</span>
-                <span class="font-mono">v1.0.101</span>
+                <span class="font-mono">v1.0.102</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
@@ -1062,6 +1187,7 @@
                 <button onclick="switchView('descargas')" class="hover:text-[var(--text-primary)] transition-colors">Descargas</button>
                 <button onclick="switchView('documentacion')" class="hover:text-[var(--text-primary)] transition-colors">Documentación</button>
                 <button onclick="switchView('changelog')" class="hover:text-[var(--text-primary)] transition-colors">Changelog</button>
+                <a href="https://t.me/apostolwario" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline transition-colors">Soporte</a>
             </div>
         </div>
     </footer>
