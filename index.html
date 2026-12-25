@@ -367,7 +367,7 @@
                     </div>
                     <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v1.0.115
+                        v1.0.116
                     </span>
                 </button>
 
@@ -447,7 +447,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.115 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--text-secondary)]">v1.0.116 Disponible — Cliente y Servidor</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -486,16 +486,17 @@
                                     <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
                                 </div>
                                 <div class="text-xs font-mono text-slate-400">sigilo — estado en vivo — 80×24</div>
-                                <button onclick="copyText('https://github.com/ApostolWario/sigilo-releases/releases/latest', this)" class="text-xs font-mono text-slate-400 hover:text-white transition-colors">
-                                    Copiar enlace
-                                </button>
+                                <span class="w-12" aria-hidden="true"></span>
                             </div>
                             <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto space-y-2">
                                 <div><span class="text-emerald-400">➜</span> <span class="text-sky-400">~/sigilo</span> <span class="text-slate-100">servidor --estado</span></div>
                                 <div class="text-slate-400">⠋ Consultando red de dispositivos en vivo…</div>
-                                <div class="text-emerald-400">✓ Túnel inverso cifrado activo (AES-256-GCM)</div>
-                                <div class="text-emerald-400">✓ Notificaciones, mapa, geocercas y archivos listos</div>
-                                <div class="text-emerald-400">✓ Licencias por slots y avisos push en tiempo real</div>
+                                <div class="text-emerald-400">✓ Túnel inverso cifrado activo (AES-256-GCM · LAN / Tailscale)</div>
+                                <div class="text-emerald-400">✓ Notificaciones con filtro por apps, llamadas, SMS, batería y red</div>
+                                <div class="text-emerald-400">✓ Mapa en vivo, historial de rutas y geocercas con alertas</div>
+                                <div class="text-emerald-400">✓ Explorador de archivos, captura de pantalla, cámara y audio/micrófono</div>
+                                <div class="text-emerald-400">✓ Bloqueo remoto, camuflaje, huella/patrón/PIN y widget en línea</div>
+                                <div class="text-emerald-400">✓ Licencias por slots, códigos promocionales, rastreador TXID y push</div>
                                 <div class="pt-2 flex flex-wrap gap-3 text-xs">
                                     <span id="clientes-en-linea" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Clientes en línea: —</span>
                                     <span id="clientes-desplegados" class="px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">Clientes desplegados: —</span>
@@ -587,16 +588,6 @@
                         <h3 class="font-semibold text-lg mb-2">Widget, PIN y modo discreto</h3>
                         <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget de clientes en línea, protección por PIN, camuflaje del icono y avisos push instantáneos en el Servidor.</p>
                     </div>
-
-                    <div class="surface-card bento-card feature-card rounded-2xl p-6">
-                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 512 512">
-                                <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 0.1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="font-semibold text-lg mb-2">Soporte directo</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Atención directa por Telegram (@apostolwario) desde la web y desde el botón de soporte integrado en el Servidor.</p>
-                    </div>
                         </div>
                         <div class="features-group" aria-hidden="true">
                     <div class="surface-card bento-card feature-card rounded-2xl p-6">
@@ -668,16 +659,6 @@
                         </div>
                         <h3 class="font-semibold text-lg mb-2">Widget, PIN y modo discreto</h3>
                         <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Widget de clientes en línea, protección por PIN, camuflaje del icono y avisos push instantáneos en el Servidor.</p>
-                    </div>
-
-                    <div class="surface-card bento-card feature-card rounded-2xl p-6">
-                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 512 512">
-                                <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 0.1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="font-semibold text-lg mb-2">Soporte directo</h3>
-                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">Atención directa por Telegram (@apostolwario) desde la web y desde el botón de soporte integrado en el Servidor.</p>
                     </div>
                         </div>
                     </div>
@@ -762,7 +743,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v1.0.115
+                        Última versión estable: v1.0.116
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
                     <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
@@ -778,14 +759,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Cliente</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.115 · app-cliente-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.116 · app-cliente-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('8747622822315df4a295f4e2a13cf373e9cf50ff93e18d0a78217062c05023a2', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('93a4c53c62d450d7e6891fc63a2d6695e61539c7d9754b2bb6f01f468815a4be', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">8747622822315df4a295f4e2a13cf373e9cf50ff93e18d0a78217062c05023a2</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">93a4c53c62d450d7e6891fc63a2d6695e61539c7d9754b2bb6f01f468815a4be</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-cliente-release.apk"
@@ -803,14 +784,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.115 · app-servidor-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.116 · app-servidor-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('30685d19ec0c134cee25fae18f132393f746b7311e00805664a22970b59a6bae', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('ef5407182bf617c890e4b56a3b892498275e3dfb60b6114fa83012353032d14c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">30685d19ec0c134cee25fae18f132393f746b7311e00805664a22970b59a6bae</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">ef5407182bf617c890e4b56a3b892498275e3dfb60b6114fa83012353032d14c</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-servidor-release.apk"
@@ -836,12 +817,12 @@
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v1.0.115
+                        Novedades en v1.0.116
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Pantalla de desbloqueo ergonómica:</strong> teclado PIN, cuadrícula de patrón 3×3 y botones de desbloqueo situados en la zona inferior al alcance del pulgar.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Iconos dedicados por método de desbloqueo:</strong> indicadores y botones con icono específico de huella, patrón o PIN según el bloqueo configurado.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Estabilidad y seguridad de acceso:</strong> protección en Apps Recientes y bloqueo automático configurable en Servidor.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Protección anticaptura en Servidor:</strong> bloqueo permanente de capturas y grabación de pantalla en toda la aplicación, mapa, panel de control, explorador y visores.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Consulta directa de TXID:</strong> desde «¿Dónde encuentro el TXID?» y en avisos de verificación puedes abrir al instante tu transacción en Etherscan o TronScan.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Estado de soporte en vivo:</strong> aviso claro cuando el canal de soporte está temporalmente fuera de servicio tanto en la web como en el Servidor.</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -1215,9 +1196,22 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h2 class="text-xl font-bold font-mono">v1.0.115</h2>
+                            <h2 class="text-xl font-bold font-mono">v1.0.116</h2>
                             <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Seguridad</span><span>Bloqueo permanente de capturas y grabación de pantalla en el Servidor (pantalla principal, mapa, panel de control, explorador de archivos, visores y diálogos).</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Consulta directa del TXID introducido desde la tarjeta «¿Dónde encuentro el TXID?» y en avisos de verificación hacia Etherscan/TronScan.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Mejora</span><span>Aviso en tiempo real cuando el canal de soporte no está disponible en la web y el Servidor, y resumen ampliado de funciones en la portada.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.115</h2>
+                            <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Mejora</span><span>Pantalla de desbloqueo reubicada en la zona inferior al alcance del pulgar (teclado PIN, cuadrícula de patrón 3×3 y botón de desbloqueo/huella).</span></div>
@@ -1492,7 +1486,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
                 <span>•</span>
-                <span class="font-mono">v1.0.115</span>
+                <span class="font-mono">v1.0.116</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
@@ -1505,6 +1499,27 @@
             </div>
         </div>
     </footer>
+
+    <div id="support-unavailable-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="support-unavailable-title" onclick="if (event.target === this) cerrarModalSoporteNoDisponible()">
+        <div class="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-2xl">
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h3 id="support-unavailable-title" class="text-base font-bold text-[var(--text-primary)]">Soporte no disponible</h3>
+                    <p id="support-unavailable-msg" class="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">El soporte no está disponible en este momento.</p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" onclick="cerrarModalSoporteNoDisponible()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script>
         /* ====================================================================
@@ -1738,6 +1753,50 @@
         const STATUS_ENDPOINTS = WORKER_URLS.map((u) => u + "/status");
         const ACTIVE_WINDOW_MS = 15 * 60 * 1000;
         let promosFirmaActual = "";
+        let soporteHabilitado = true;
+        let soporteMensaje = "";
+
+        function aplicarEstadoSoporte(habilitado, mensaje) {
+            soporteHabilitado = habilitado !== false;
+            soporteMensaje = String(mensaje || '').trim();
+            const enlaces = document.querySelectorAll('a[href*="t.me/apostolwario"]');
+            enlaces.forEach((a) => {
+                if (soporteHabilitado) {
+                    a.classList.remove('opacity-60');
+                    a.removeAttribute('aria-disabled');
+                    a.removeAttribute('title');
+                } else {
+                    a.classList.add('opacity-60');
+                    a.setAttribute('aria-disabled', 'true');
+                    a.setAttribute('title', soporteMensaje || 'El soporte no está disponible en este momento.');
+                }
+            });
+        }
+
+        function abrirModalSoporteNoDisponible() {
+            const modal = document.getElementById('support-unavailable-modal');
+            const msgEl = document.getElementById('support-unavailable-msg');
+            if (msgEl) {
+                msgEl.textContent = soporteMensaje || 'El soporte no está disponible en este momento.';
+            }
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function cerrarModalSoporteNoDisponible() {
+            const modal = document.getElementById('support-unavailable-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const link = e.target && e.target.closest ? e.target.closest('a[href*="t.me/apostolwario"]') : null;
+            if (!link || soporteHabilitado) return;
+            e.preventDefault();
+            abrirModalSoporteNoDisponible();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarModalSoporteNoDisponible();
+        });
 
         function cerrarCintilloPromos() {
             const bar = document.getElementById('promo-ticker-bar');
@@ -1971,18 +2030,25 @@
             const resultados = await Promise.allSettled(
                 PROMO_ENDPOINTS.map(async (url) => {
                     const r = await fetch(url, { cache: 'no-store' });
-                    if (!r.ok) return { promos: [], messages: [] };
+                    if (!r.ok) return { promos: [], messages: [], supportEnabled: undefined, supportMessage: '' };
                     const d = await r.json();
                     return {
                         promos: Array.isArray(d.promos) ? d.promos : [],
-                        messages: Array.isArray(d.messages) ? d.messages : []
+                        messages: Array.isArray(d.messages) ? d.messages : [],
+                        supportEnabled: typeof d.supportEnabled === 'boolean' ? d.supportEnabled : undefined,
+                        supportMessage: typeof d.supportMessage === 'string' ? d.supportMessage : ''
                     };
                 })
             );
+            let soporteResuelto = false;
             const mapaPromos = new Map();
             const mapaMsgs = new Map();
             for (const res of resultados) {
                 if (res.status !== 'fulfilled') continue;
+                if (!soporteResuelto && typeof res.value.supportEnabled === 'boolean') {
+                    soporteResuelto = true;
+                    aplicarEstadoSoporte(res.value.supportEnabled, res.value.supportMessage);
+                }
                 for (const p of res.value.promos) {
                     const code = String(p && p.code ? p.code : '').trim();
                     if (code && !mapaPromos.has(code)) mapaPromos.set(code, p);
@@ -2014,6 +2080,11 @@
                     .filter((res) => res.status === 'fulfilled' && res.value && typeof res.value === 'object')
                     .map((res) => res.value);
                 if (validos.length === 0) return;
+
+                const conSoporte = validos.find((d) => typeof d.supportEnabled === 'boolean');
+                if (conSoporte) {
+                    aplicarEstadoSoporte(conSoporte.supportEnabled, conSoporte.supportMessage || '');
+                }
 
                 const mapaServidores = new Map();
                 let histMax = 0;
