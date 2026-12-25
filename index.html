@@ -233,7 +233,8 @@
             will-change: transform;
         }
         .promo-ticker-bar:hover .promo-ticker-track,
-        .promo-ticker-bar:focus-within .promo-ticker-track {
+        .promo-ticker-bar:focus-within .promo-ticker-track,
+        .promo-ticker-bar.is-paused .promo-ticker-track {
             animation-play-state: paused;
         }
         .promo-ticker-group {
@@ -246,15 +247,18 @@
             align-items: center;
             gap: 0.45rem;
             margin-right: 1.75rem;
-            padding: 0.2rem 0.65rem;
+            padding: 0.22rem 0.7rem;
             border-radius: 9999px;
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(196, 181, 253, 0.25);
+            border: 1px solid rgba(196, 181, 253, 0.28);
             font-size: 12px;
             line-height: 1.2;
             white-space: nowrap;
             color: #f5f3ff;
             cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
             transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
         }
         .promo-ticker-item:hover {
@@ -263,6 +267,14 @@
         }
         .promo-ticker-item:active {
             transform: scale(0.97);
+        }
+        .promo-ticker-item.is-copied {
+            background: rgba(16, 185, 129, 0.24);
+            border-color: rgba(110, 231, 183, 0.75);
+        }
+        .promo-ticker-item.is-copied .promo-ticker-hint {
+            color: #6ee7b7;
+            font-weight: 700;
         }
         .promo-ticker-badge {
             padding: 0.1rem 0.4rem;
@@ -287,6 +299,14 @@
         .promo-ticker-meta {
             color: #c4b5fd;
             font-size: 11px;
+        }
+        .promo-ticker-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            color: #ddd6fe;
+            font-size: 11px;
+            font-weight: 600;
         }
         @keyframes sigilo-promo-marquee {
             0% { transform: translateX(0); }
@@ -320,7 +340,7 @@
                     </div>
                     <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v1.0.109
+                        v1.0.110
                     </span>
                 </button>
 
@@ -400,7 +420,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.109 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--text-secondary)]">v1.0.110 Disponible — Cliente y Servidor</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -715,7 +735,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v1.0.109
+                        Última versión estable: v1.0.110
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
                     <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
@@ -731,14 +751,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Cliente</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.109 · app-cliente-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.110 · app-cliente-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('fc641aa6924bc4828769f7227e916a9226063043a3d59c88789f75789c3ba744', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('09bde791f1d175d61a96978ddb74687a968c3b9cdad5922ad41e6f443530eda5', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">fc641aa6924bc4828769f7227e916a9226063043a3d59c88789f75789c3ba744</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">09bde791f1d175d61a96978ddb74687a968c3b9cdad5922ad41e6f443530eda5</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-cliente-release.apk"
@@ -756,14 +776,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.109 · app-servidor-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.110 · app-servidor-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('ac8abb283eb40f98971aaf20d476eb09a326fbedaf60cecd30169e3857d76db6', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('23002bba8dd3f110ff4688826017909a6de64ffbd664112a8f4a30993a49d878', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">ac8abb283eb40f98971aaf20d476eb09a326fbedaf60cecd30169e3857d76db6</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">23002bba8dd3f110ff4688826017909a6de64ffbd664112a8f4a30993a49d878</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-servidor-release.apk"
@@ -789,12 +809,12 @@
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v1.0.109
+                        Novedades en v1.0.110
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Guía visual en Dispositivos:</strong> nuevo icono de ayuda «?» en la pestaña Dispositivos del Servidor explicando los colores de conexión, variantes de cliente, iconos e interacciones.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Estadísticas en vivo mejoradas:</strong> reporte autenticado mediante firma criptográfica desde el Servidor y refresco automático en la web.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Interfaz más limpia:</strong> tarjetas de favoritos sin contorno negro en el Servidor y carrusel de características interactivo con pausa y arrastre en la web.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Control inmediato de licencias y seguridad:</strong> corte instantáneo de sesiones y bloqueo de controles en el Servidor ante suspensión, revocación o bloqueo administrativo.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Licencia de software actualizada:</strong> condiciones comerciales y marcas de terceros actualizadas en español, inglés y portugués.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Mejoras en la web oficial:</strong> vídeo animado en «Esquema de Conexión» con reproducción automática y copia táctil instantánea en los códigos promocionales.</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -869,6 +889,20 @@
                                 </div>
 
                                 <h2 class="text-lg font-semibold pt-2">Esquema de Conexión</h2>
+                                <div class="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-slate-950 shadow-xl">
+                                    <video id="video-esquema-conexion"
+                                           class="w-full h-auto block"
+                                           autoplay
+                                           loop
+                                           muted
+                                           playsinline
+                                           preload="metadata"
+                                           poster="esquema-conexion-poster.webp"
+                                           aria-label="Esquema animado de conexión cifrada entre Cliente y Servidor">
+                                        <source src="esquema-conexion.webm" type="video/webm; codecs=av01.0.05M.08">
+                                        <source src="esquema-conexion.mp4" type="video/mp4">
+                                    </video>
+                                </div>
                                 <div class="code-window rounded-xl p-4 font-mono text-xs sm:text-sm overflow-x-auto">
 <pre>[ Cliente Android ]  ──túnel cifrado AES-256-GCM──►  [ Servidor Android ]
   notificaciones · mapa · archivos                     panel de control · alertas
@@ -1131,9 +1165,22 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h2 class="text-xl font-bold font-mono">v1.0.109</h2>
+                            <h2 class="text-xl font-bold font-mono">v1.0.110</h2>
                             <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Seguridad</span><span>Corte inmediato de túneles activos y bloqueo del acceso a Dispositivos y Panel de control ante bloqueo del servidor, suspensión o revocación de licencias.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Esquema de conexión animado en la documentación web y licencia de software actualizada en ES, EN y PT.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Mejora</span><span>Copia táctil instantánea con pausa automática y confirmación visual al tocar códigos promocionales en la web.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.109</h2>
+                            <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Icono de ayuda «?» en la pestaña Dispositivos del Servidor con «Guía de Dispositivos» explicando los colores de estado, variantes, iconos y controles.</span></div>
@@ -1335,7 +1382,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
                 <span>•</span>
-                <span class="font-mono">v1.0.109</span>
+                <span class="font-mono">v1.0.110</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
@@ -1392,6 +1439,25 @@
             });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            sincronizarVideoEsquema();
+        }
+
+        function sincronizarVideoEsquema() {
+            const video = document.getElementById('video-esquema-conexion');
+            if (!video) return;
+            const docView = document.getElementById('view-documentacion');
+            const introPane = document.getElementById('doc-intro');
+            const visible = Boolean(
+                docView && docView.classList.contains('active') &&
+                introPane && !introPane.classList.contains('hidden')
+            );
+            if (visible) {
+                video.muted = true;
+                const p = video.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            } else {
+                video.pause();
+            }
         }
 
         function toggleMobileMenu() {
@@ -1429,6 +1495,7 @@
             const nextBtn = document.getElementById('doc-next-btn');
             prevBtn.style.visibility = currentDocIndex > 0 ? 'visible' : 'hidden';
             nextBtn.style.visibility = currentDocIndex < docOrder.length - 1 ? 'visible' : 'hidden';
+            sincronizarVideoEsquema();
         }
 
         function navigateDoc(step) {
@@ -1487,26 +1554,63 @@
             }, 2600);
         }
 
-        function copyText(text, btnElement) {
-            // Uso de textarea temporal + execCommand('copy') para compatibilidad total
+        function copiarConFallback(text) {
             const temp = document.createElement('textarea');
             temp.value = text;
+            temp.setAttribute('readonly', '');
             temp.style.position = 'fixed';
+            temp.style.top = '0';
+            temp.style.left = '-9999px';
+            temp.style.fontSize = '16px';
             temp.style.opacity = '0';
             document.body.appendChild(temp);
+            try {
+                temp.focus({ preventScroll: true });
+            } catch (e) {
+                temp.focus();
+            }
             temp.select();
             try {
-                document.execCommand('copy');
-                if (btnElement) {
-                    const original = btnElement.textContent;
-                    btnElement.textContent = '¡Copiado!';
-                    setTimeout(() => { btnElement.textContent = original; }, 1800);
-                }
-                showToast('Copiado al portapapeles');
+                temp.setSelectionRange(0, text.length);
+            } catch (e) {}
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
             } catch (err) {
-                showToast('No se pudo copiar el texto');
+                ok = false;
             }
             document.body.removeChild(temp);
+            return ok;
+        }
+
+        function copyText(text, btnElement, customToast, onCopied) {
+            const texto = String(text ?? '');
+            const onSuccess = () => {
+                if (btnElement) {
+                    const original = btnElement.dataset.origLabel || btnElement.textContent;
+                    btnElement.dataset.origLabel = original;
+                    btnElement.textContent = '¡Copiado!';
+                    clearTimeout(btnElement._copyTimer);
+                    btnElement._copyTimer = setTimeout(() => {
+                        btnElement.textContent = original;
+                    }, 1800);
+                }
+                if (typeof onCopied === 'function') onCopied();
+                showToast(customToast || 'Copiado al portapapeles');
+            };
+            const onFailure = () => {
+                showToast('No se pudo copiar automáticamente · mantén pulsado para copiar');
+            };
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+                navigator.clipboard.writeText(texto).then(onSuccess).catch(() => {
+                    if (copiarConFallback(texto)) onSuccess();
+                    else onFailure();
+                });
+                return;
+            }
+            if (copiarConFallback(texto)) onSuccess();
+            else onFailure();
         }
 
         function simulateDownload(filename) {
@@ -1531,11 +1635,59 @@
             try { sessionStorage.setItem('sigilo-promo-bar-dismissed', '1'); } catch (e) {}
         }
 
+        let promoPausaTimer = null;
+        let promoUltimaCopiaMs = 0;
+
+        function pausarCintilloPromos(duracionMs) {
+            const bar = document.getElementById('promo-ticker-bar');
+            if (!bar) return;
+            bar.classList.add('is-paused');
+            clearTimeout(promoPausaTimer);
+            if (duracionMs > 0) {
+                promoPausaTimer = setTimeout(() => {
+                    bar.classList.remove('is-paused');
+                }, duracionMs);
+            }
+        }
+
+        function marcarCodigoPromoCopiado(code) {
+            const track = document.getElementById('promo-ticker-track');
+            if (!track) return;
+            const items = track.querySelectorAll('.promo-ticker-item');
+            items.forEach((item) => {
+                if (item.dataset.promoCode !== code) return;
+                item.classList.add('is-copied');
+                const hintEl = item.querySelector('.promo-ticker-hint');
+                if (hintEl) hintEl.textContent = '✓ Copiado';
+                clearTimeout(item._copiedTimer);
+                item._copiedTimer = setTimeout(() => {
+                    item.classList.remove('is-copied');
+                    if (hintEl) hintEl.textContent = 'Copiar';
+                }, 2000);
+            });
+            pausarCintilloPromos(2100);
+        }
+
+        function copiarCodigoPromo(code) {
+            const ahora = Date.now();
+            if (ahora - promoUltimaCopiaMs < 250) return;
+            promoUltimaCopiaMs = ahora;
+            pausarCintilloPromos(2100);
+            copyText(
+                code,
+                null,
+                'Código ' + code + ' copiado · canjéalo en el Servidor',
+                () => marcarCodigoPromoCopiado(code)
+            );
+        }
+
         function crearBotonPromoTicker(promo) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'promo-ticker-item';
-            btn.title = 'Toca para copiar el código promocional';
+            btn.dataset.promoCode = promo.code;
+            btn.title = 'Toca para copiar el código promocional ' + promo.code;
+            btn.setAttribute('aria-label', 'Copiar código promocional ' + promo.code);
 
             const badge = document.createElement('span');
             badge.className = 'promo-ticker-badge';
@@ -1567,13 +1719,39 @@
             }
 
             const hint = document.createElement('span');
-            hint.className = 'promo-ticker-meta';
+            hint.className = 'promo-ticker-hint';
             hint.textContent = 'Copiar';
             btn.appendChild(hint);
 
+            // Pausa instantánea al tocar (en pantallas táctiles evita que el movimiento cancele el toque)
+            let toqueInicioX = 0;
+            let toqueInicioY = 0;
+            let toqueActivo = false;
+
+            btn.addEventListener('pointerdown', (e) => {
+                toqueActivo = true;
+                toqueInicioX = e.clientX;
+                toqueInicioY = e.clientY;
+                pausarCintilloPromos(4000);
+            });
+            btn.addEventListener('pointercancel', () => {
+                toqueActivo = false;
+                pausarCintilloPromos(800);
+            });
+            btn.addEventListener('pointerup', (e) => {
+                if (!toqueActivo) return;
+                toqueActivo = false;
+                const dx = Math.abs(e.clientX - toqueInicioX);
+                const dy = Math.abs(e.clientY - toqueInicioY);
+                if (dx <= 14 && dy <= 14) {
+                    copiarCodigoPromo(promo.code);
+                } else {
+                    pausarCintilloPromos(800);
+                }
+            });
+            // Respaldo para teclado (Enter / Espacio) y navegadores sin Pointer Events
             btn.addEventListener('click', () => {
-                copyText(promo.code);
-                showToast('Código ' + promo.code + ' copiado · canjéalo en el Servidor');
+                copiarCodigoPromo(promo.code);
             });
             return btn;
         }
