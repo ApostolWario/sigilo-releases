@@ -167,17 +167,23 @@
             border-radius: 9999px;
         }
 
-        /* Carrusel continuo de características (derecha → izquierda) */
+        /* Carrusel continuo e interactivo de características (derecha → izquierda, pausa al hover y arrastre) */
         .features-marquee {
             overflow: hidden;
             width: 100%;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
             -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
             mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+        }
+        .features-marquee.is-dragging {
+            cursor: grabbing;
         }
         .features-track {
             display: flex;
             width: max-content;
-            animation: sigilo-features-marquee 42s linear infinite;
             will-change: transform;
         }
         .features-group {
@@ -191,10 +197,6 @@
             flex: 0 0 320px;
             margin-right: 1.25rem;
         }
-        @keyframes sigilo-features-marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
         @media (max-width: 640px) {
             .features-group .feature-card {
                 width: 280px;
@@ -202,7 +204,6 @@
             }
         }
         @media (prefers-reduced-motion: reduce) {
-            .features-track { animation: none; }
             .promo-ticker-track { animation: none; }
         }
 
@@ -319,7 +320,7 @@
                     </div>
                     <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v1.0.108
+                        v1.0.109
                     </span>
                 </button>
 
@@ -399,7 +400,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.108 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--text-secondary)]">v1.0.109 Disponible — Cliente y Servidor</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -702,7 +703,7 @@
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 512 512">
                                     <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 0.1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/>
                                 </svg>
-                                Contactar soporte (@apostolwario)
+                                Contactar soporte vía Telegram
                             </a>
                         </div>
                     </div>
@@ -714,7 +715,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v1.0.108
+                        Última versión estable: v1.0.109
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
                     <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
@@ -730,14 +731,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Cliente</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.108 · app-cliente-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.109 · app-cliente-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('4c965a05fa33f4d2b2e990c080ffe8b4ca07cc315706103fa4cd6d18fb3a0efb', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('fc641aa6924bc4828769f7227e916a9226063043a3d59c88789f75789c3ba744', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">4c965a05fa33f4d2b2e990c080ffe8b4ca07cc315706103fa4cd6d18fb3a0efb</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">fc641aa6924bc4828769f7227e916a9226063043a3d59c88789f75789c3ba744</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-cliente-release.apk"
@@ -755,14 +756,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.108 · app-servidor-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.109 · app-servidor-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('58bee4573b8db20f55add4fe2f5efe5c7d9f2b4cdf58b52692ce9cf07de94fee', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('ac8abb283eb40f98971aaf20d476eb09a326fbedaf60cecd30169e3857d76db6', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">58bee4573b8db20f55add4fe2f5efe5c7d9f2b4cdf58b52692ce9cf07de94fee</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">ac8abb283eb40f98971aaf20d476eb09a326fbedaf60cecd30169e3857d76db6</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-servidor-release.apk"
@@ -772,51 +773,28 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                    <div class="lg:col-span-2 surface-card rounded-2xl p-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <h3 class="font-semibold text-base flex items-center gap-2">
-                                <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                                Verificación de Integridad (SHA-256)
-                            </h3>
-                        </div>
-                        <p class="text-sm text-[var(--text-secondary)] mb-4">
-                            Comprueba la autenticidad de cada archivo ejecutando <code class="font-mono text-xs">sha256sum</code> en tu terminal. La propia aplicación también verifica la integridad de las actualizaciones.
-                        </p>
-                        <div class="space-y-3">
-                            <div>
-                                <p class="text-xs font-mono text-[var(--text-muted)] mb-1">Cliente</p>
-                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">4c965a05fa33f4d2b2e990c080ffe8b4ca07cc315706103fa4cd6d18fb3a0efb</div>
-                            </div>
-                            <div>
-                                <p class="text-xs font-mono text-[var(--text-muted)] mb-1">Servidor</p>
-                                <div class="code-window rounded-xl p-3 font-mono text-[11px] break-all text-emerald-300">58bee4573b8db20f55add4fe2f5efe5c7d9f2b4cdf58b52692ce9cf07de94fee</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="surface-card rounded-2xl p-6">
-                        <h3 class="font-semibold text-base mb-4">Requisitos del Sistema</h3>
-                        <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos (respaldos) y notificaciones para avisos de conexión y licencias</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> notificaciones, ubicación y permisos opcionales según las funciones de supervisión activadas</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet o Wi-Fi local para vincular y supervisar</span></li>
-                        </ul>
-                    </div>
+                <div class="surface-card rounded-2xl p-6 mb-6">
+                    <h3 class="font-semibold text-base mb-4">Requisitos del Sistema</h3>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[var(--text-secondary)]">
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos (respaldos) y notificaciones para avisos de conexión y licencias</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> notificaciones, ubicación y permisos opcionales según las funciones de supervisión activadas</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet o Wi-Fi local para vincular y supervisar</span></li>
+                    </ul>
+                    <p class="mt-4 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
+                        Puedes verificar la autenticidad de cada APK comparando su firma con <code class="font-mono">sha256sum</code> usando el hash SHA-256 mostrado en cada tarjeta de descarga.
+                    </p>
                 </div>
 
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v1.0.108
+                        Novedades en v1.0.109
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Histórico ampliado de órdenes:</strong> las órdenes denegadas por verificación blockchain o revisión se conservan en el historial del Servidor con fecha, motivo, copia de referencia/TXID y enlace a Etherscan.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cintillo de códigos promocionales:</strong> los códigos públicos activos aparecen en vivo en la parte superior de esta web con copia en un toque y acceso directo desde el Servidor.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Navegación guiada en el Servidor:</strong> la pestaña «Dispositivos» se habilita únicamente cuando el enlace de red privada (Tailscale) está conectado.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Guía visual en Dispositivos:</strong> nuevo icono de ayuda «?» en la pestaña Dispositivos del Servidor explicando los colores de conexión, variantes de cliente, iconos e interacciones.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Estadísticas en vivo mejoradas:</strong> reporte autenticado mediante firma criptográfica desde el Servidor y refresco automático en la web.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Interfaz más limpia:</strong> tarjetas de favoritos sin contorno negro en el Servidor y carrusel de características interactivo con pausa y arrastre en la web.</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -1153,9 +1131,21 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h2 class="text-xl font-bold font-mono">v1.0.108</h2>
+                            <h2 class="text-xl font-bold font-mono">v1.0.109</h2>
                             <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Icono de ayuda «?» en la pestaña Dispositivos del Servidor con «Guía de Dispositivos» explicando los colores de estado, variantes, iconos y controles.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Mejora</span><span>Reporte de estadísticas en vivo autenticado criptográficamente, tarjetas de favoritos más limpias y carrusel web interactivo con pausa al hover y arrastre.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.108</h2>
+                            <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Historial de órdenes denegadas en el Servidor (por verificación blockchain o revisión) con motivo, copia de ref./TXID y acceso a Etherscan.</span></div>
@@ -1345,7 +1335,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
                 <span>•</span>
-                <span class="font-mono">v1.0.108</span>
+                <span class="font-mono">v1.0.109</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
@@ -1526,11 +1516,13 @@
         /* ====================================================================
            5. INICIALIZACIÓN AL CARGAR LA PÁGINA
            ==================================================================== */
-        const WORKER_URL = "https://sigilo-status.suricata-family.workers.dev";
-        const PROMO_ENDPOINTS = [
-            "https://sigilo-status.suricata-family.workers.dev/promos/public",
-            "https://sigilo-status.kryptoncoremdm.workers.dev/promos/public"
+        const WORKER_URLS = [
+            "https://sigilo-status.suricata-family.workers.dev",
+            "https://sigilo-status.kryptoncoremdm.workers.dev"
         ];
+        const PROMO_ENDPOINTS = WORKER_URLS.map((u) => u + "/promos/public");
+        const STATUS_ENDPOINTS = WORKER_URLS.map((u) => u + "/status");
+        const ACTIVE_WINDOW_MS = 15 * 60 * 1000;
         let promosFirmaActual = "";
 
         function cerrarCintilloPromos() {
@@ -1663,26 +1655,151 @@
             const elSrv = document.getElementById('servidores-estado');
             const elTot = document.getElementById('clientes-desplegados');
             const elHist = document.getElementById('clientes-historicos');
-            if ((!el && !elSrv && !elTot && !elHist) || WORKER_URL.startsWith('https://REEMPLAZAR')) return;
+            if (!el && !elSrv && !elTot && !elHist) return;
             try {
-                const r = await fetch(WORKER_URL + '/status');
-                if (!r.ok) return;
-                const d = await r.json();
-                if (el && typeof d.onlineCount === 'number') el.textContent = 'Clientes en línea: ' + d.onlineCount;
-                if (elTot && typeof d.totalCount === 'number') elTot.textContent = 'Clientes desplegados: ' + d.totalCount;
-                if (elHist && typeof d.deployedHistory === 'number') elHist.textContent = 'Acumulado histórico: ' + d.deployedHistory;
-                if (elSrv && typeof d.serverCount === 'number') {
-                    const activos = (typeof d.serverOnline === 'number') ? d.serverOnline : 0;
-                    elSrv.textContent = 'Servidores: ' + d.serverCount + ' (' + activos + ' activos)';
+                const resultados = await Promise.allSettled(
+                    STATUS_ENDPOINTS.map(async (url) => {
+                        const r = await fetch(url, { cache: 'no-store' });
+                        if (!r.ok) return null;
+                        return await r.json();
+                    })
+                );
+                const validos = resultados
+                    .filter((res) => res.status === 'fulfilled' && res.value && typeof res.value === 'object')
+                    .map((res) => res.value);
+                if (validos.length === 0) return;
+
+                const mapaServidores = new Map();
+                let histMax = 0;
+                for (const d of validos) {
+                    if (typeof d.deployedHistory === 'number') histMax += d.deployedHistory;
+                    const lista = Array.isArray(d.servers) ? d.servers : [];
+                    for (const s of lista) {
+                        const id = String(s && s.deviceId ? s.deviceId : '').trim();
+                        if (!id) continue;
+                        const prev = mapaServidores.get(id);
+                        const ts = Number(s.updatedAt || 0);
+                        if (!prev || ts >= Number(prev.updatedAt || 0)) {
+                            mapaServidores.set(id, s);
+                        }
+                    }
                 }
+
+                let onlineCount = 0;
+                let totalCount = 0;
+                let serverCount = 0;
+                let serverOnline = 0;
+                if (mapaServidores.size > 0) {
+                    const cutoff = Date.now() - ACTIVE_WINDOW_MS;
+                    for (const s of mapaServidores.values()) {
+                        serverCount += 1;
+                        onlineCount += Number(s.onlineCount || 0);
+                        totalCount += Number(s.totalCount || 0);
+                        if (Number(s.updatedAt || 0) >= cutoff) serverOnline += 1;
+                    }
+                } else {
+                    for (const d of validos) {
+                        onlineCount += Number(d.onlineCount || 0);
+                        totalCount += Number(d.totalCount || 0);
+                        serverCount += Number(d.serverCount || 0);
+                        serverOnline += Number(d.serverOnline || 0);
+                    }
+                }
+                const deployedHistory = Math.max(histMax, totalCount);
+
+                if (el) el.textContent = 'Clientes en línea: ' + onlineCount;
+                if (elTot) elTot.textContent = 'Clientes desplegados: ' + totalCount;
+                if (elHist) elHist.textContent = 'Acumulado histórico: ' + deployedHistory;
+                if (elSrv) elSrv.textContent = 'Servidores: ' + serverCount + ' (' + serverOnline + ' activos)';
             } catch (e) {
-                // Sin conexión o Worker no disponible: se mantiene el texto por defecto.
+                // Sin conexión o servicio no disponible: se mantiene el texto por defecto.
             }
         }
 
+        function iniciarCarruselCaracteristicas() {
+            const marquee = document.querySelector('.features-marquee');
+            const track = marquee ? marquee.querySelector('.features-track') : null;
+            const firstGroup = track ? track.querySelector('.features-group') : null;
+            if (!marquee || !track || !firstGroup) return;
+
+            let offset = 0;
+            let hovering = false;
+            let dragging = false;
+            let pointerId = null;
+            let lastX = 0;
+            let lastTime = performance.now();
+            const speedPxPerSec = 48;
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function normalizarOffset() {
+                const halfWidth = firstGroup.offsetWidth;
+                if (halfWidth <= 0) return;
+                while (offset <= -halfWidth) offset += halfWidth;
+                while (offset > 0) offset -= halfWidth;
+            }
+
+            function aplicarTransform() {
+                normalizarOffset();
+                track.style.transform = 'translate3d(' + offset.toFixed(2) + 'px, 0, 0)';
+            }
+
+            marquee.addEventListener('mouseenter', () => { hovering = true; });
+            marquee.addEventListener('mouseleave', () => { hovering = false; });
+
+            marquee.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                dragging = true;
+                pointerId = e.pointerId;
+                lastX = e.clientX;
+                marquee.classList.add('is-dragging');
+                try { marquee.setPointerCapture(e.pointerId); } catch (_) {}
+            });
+
+            marquee.addEventListener('pointermove', (e) => {
+                if (!dragging || e.pointerId !== pointerId) return;
+                const dx = e.clientX - lastX;
+                lastX = e.clientX;
+                offset += dx;
+                aplicarTransform();
+            });
+
+            function terminarArrastre(e) {
+                if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
+                dragging = false;
+                marquee.classList.remove('is-dragging');
+                try { marquee.releasePointerCapture(pointerId); } catch (_) {}
+                pointerId = null;
+                lastTime = performance.now();
+            }
+            marquee.addEventListener('pointerup', terminarArrastre);
+            marquee.addEventListener('pointercancel', terminarArrastre);
+
+            marquee.addEventListener('wheel', (e) => {
+                const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+                if (delta !== 0) {
+                    e.preventDefault();
+                    offset -= delta;
+                    aplicarTransform();
+                }
+            }, { passive: false });
+
+            function tick(now) {
+                const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+                lastTime = now;
+                if (!reduceMotion && !hovering && !dragging && firstGroup.offsetWidth > 0) {
+                    offset -= speedPxPerSec * dt;
+                    aplicarTransform();
+                }
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            iniciarCarruselCaracteristicas();
             cargarEstadoClientes();
             cargarPromosPublicas();
+            setInterval(cargarEstadoClientes, 60000);
             setInterval(cargarPromosPublicas, 60000);
             let savedTheme = 'dark';
             try { savedTheme = localStorage.getItem('sigilo-theme') || 'dark'; } catch (e) {}
