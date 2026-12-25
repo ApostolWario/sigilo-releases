@@ -286,6 +286,33 @@
             letter-spacing: 0.04em;
             text-transform: uppercase;
         }
+        .promo-ticker-badge.badge-aviso {
+            background: rgba(14, 165, 233, 0.28);
+            color: #bae6fd;
+        }
+        .promo-ticker-badge.badge-novedad {
+            background: rgba(99, 102, 241, 0.34);
+            color: #c7d2fe;
+        }
+        .promo-ticker-badge.badge-mantenimiento {
+            background: rgba(245, 158, 11, 0.3);
+            color: #fde68a;
+        }
+        .promo-ticker-badge.badge-oferta {
+            background: rgba(16, 185, 129, 0.28);
+            color: #a7f3d0;
+        }
+        .promo-ticker-item.is-announcement {
+            text-decoration: none;
+            background: rgba(15, 23, 42, 0.36);
+            border-color: rgba(148, 163, 184, 0.35);
+        }
+        .promo-ticker-item.is-static {
+            cursor: default;
+        }
+        .promo-ticker-item.is-static:active {
+            transform: none;
+        }
         .promo-ticker-code {
             font-family: 'JetBrains Mono', monospace;
             font-weight: 700;
@@ -340,7 +367,7 @@
                     </div>
                     <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v1.0.110
+                        v1.0.111
                     </span>
                 </button>
 
@@ -420,7 +447,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.110 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--text-secondary)]">v1.0.111 Disponible — Cliente y Servidor</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -735,7 +762,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v1.0.110
+                        Última versión estable: v1.0.111
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
                     <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
@@ -751,14 +778,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Cliente</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.110 · app-cliente-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.111 · app-cliente-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('09bde791f1d175d61a96978ddb74687a968c3b9cdad5922ad41e6f443530eda5', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('9848109d8701012063533cd69040a9e192c41ab59e15d286f3120d17e1e76b76', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">09bde791f1d175d61a96978ddb74687a968c3b9cdad5922ad41e6f443530eda5</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">9848109d8701012063533cd69040a9e192c41ab59e15d286f3120d17e1e76b76</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-cliente-release.apk"
@@ -776,14 +803,14 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.110 · app-servidor-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.111 · app-servidor-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('23002bba8dd3f110ff4688826017909a6de64ffbd664112a8f4a30993a49d878', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('3b28c3813f9de0e99d93c97eaf7f9f5c85594fda9a68534dc019b4d70dd9903c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">23002bba8dd3f110ff4688826017909a6de64ffbd664112a8f4a30993a49d878</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">3b28c3813f9de0e99d93c97eaf7f9f5c85594fda9a68534dc019b4d70dd9903c</p>
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-servidor-release.apk"
@@ -809,12 +836,12 @@
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v1.0.110
+                        Novedades en v1.0.111
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Control inmediato de licencias y seguridad:</strong> corte instantáneo de sesiones y bloqueo de controles en el Servidor ante suspensión, revocación o bloqueo administrativo.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Licencia de software actualizada:</strong> condiciones comerciales y marcas de terceros actualizadas en español, inglés y portugués.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Mejoras en la web oficial:</strong> vídeo animado en «Esquema de Conexión» con reproducción automática y copia táctil instantánea en los códigos promocionales.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Avisos en el cintillo web:</strong> ahora el cintillo superior puede mostrar avisos, novedades, mantenimiento y enlaces de forma independiente a los códigos promocionales.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Control inmediato de licencias:</strong> corte instantáneo de túneles y bloqueo de controles en el Servidor ante bloqueo, suspensión o revocación.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Documentación y web mejoradas:</strong> esquema de conexión animado en bucle y copia táctil instantánea de códigos promocionales.</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -1165,9 +1192,20 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h2 class="text-xl font-bold font-mono">v1.0.110</h2>
+                            <h2 class="text-xl font-bold font-mono">v1.0.111</h2>
                             <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Soporte para avisos, novedades y comunicados independientes en el cintillo móvil de la web (con etiqueta personalizada, vigencia y enlace opcional), conviviendo con los códigos promocionales.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.110</h2>
+                            <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Seguridad</span><span>Corte inmediato de túneles activos y bloqueo del acceso a Dispositivos y Panel de control ante bloqueo del servidor, suspensión o revocación de licencias.</span></div>
@@ -1382,7 +1420,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
                 <span>•</span>
-                <span class="font-mono">v1.0.110</span>
+                <span class="font-mono">v1.0.111</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
@@ -1756,7 +1794,45 @@
             return btn;
         }
 
-        function renderizarCintilloPromos(promos) {
+        function crearElementoMensajeTicker(msg) {
+            const link = String(msg.linkUrl || '').trim();
+            const tieneLink = /^https:\/\/[^\s]+$/i.test(link);
+            const el = document.createElement(tieneLink ? 'a' : 'span');
+            el.className = 'promo-ticker-item is-announcement' + (tieneLink ? '' : ' is-static');
+            if (tieneLink) {
+                el.href = link;
+                el.target = '_blank';
+                el.rel = 'noopener noreferrer';
+                el.title = 'Abrir enlace: ' + link;
+            }
+
+            const badgeRaw = String(msg.badge || 'Aviso').trim() || 'Aviso';
+            const badgeNorm = badgeRaw.toLowerCase();
+            const badge = document.createElement('span');
+            let claseBadge = 'badge-aviso';
+            if (badgeNorm.includes('novedad')) claseBadge = 'badge-novedad';
+            else if (badgeNorm.includes('mantenimiento')) claseBadge = 'badge-mantenimiento';
+            else if (badgeNorm.includes('oferta')) claseBadge = 'badge-oferta';
+            badge.className = 'promo-ticker-badge ' + claseBadge;
+            badge.textContent = badgeRaw;
+            el.appendChild(badge);
+
+            const txt = document.createElement('span');
+            txt.textContent = String(msg.message || '').trim();
+            el.appendChild(txt);
+
+            if (tieneLink) {
+                const arrow = document.createElement('span');
+                arrow.className = 'promo-ticker-hint';
+                arrow.textContent = 'Abrir ↗';
+                el.appendChild(arrow);
+            }
+
+            el.addEventListener('pointerdown', () => pausarCintilloPromos(3500));
+            return el;
+        }
+
+        function renderizarCintilloPromos(promos, messages) {
             const bar = document.getElementById('promo-ticker-bar');
             const track = document.getElementById('promo-ticker-track');
             if (!bar || !track) return;
@@ -1767,36 +1843,47 @@
                 }
             } catch (e) {}
 
-            if (!Array.isArray(promos) || promos.length === 0) {
+            const listaPromos = Array.isArray(promos) ? promos : [];
+            const listaMsgs = Array.isArray(messages) ? messages : [];
+            const entradas = [
+                ...listaMsgs.map((m) => ({ tipo: 'msg', data: m })),
+                ...listaPromos.map((p) => ({ tipo: 'promo', data: p }))
+            ];
+
+            if (entradas.length === 0) {
                 promosFirmaActual = "";
                 track.textContent = "";
                 bar.classList.add('hidden');
                 return;
             }
 
-            const firma = JSON.stringify(promos);
+            const firma = JSON.stringify(entradas);
             if (firma === promosFirmaActual) {
                 bar.classList.remove('hidden');
                 return;
             }
             promosFirmaActual = firma;
 
-            // Repetir los elementos en cada mitad para que el recorrido sea continuo incluso con 1 solo código.
-            const repeticiones = Math.max(1, Math.ceil(4 / promos.length));
+            // Repetir los elementos en cada mitad para que el recorrido sea continuo incluso con 1 solo aviso.
+            const repeticiones = Math.max(1, Math.ceil(4 / entradas.length));
             track.textContent = "";
             for (let mitad = 0; mitad < 2; mitad++) {
                 const group = document.createElement('div');
                 group.className = 'promo-ticker-group';
                 if (mitad === 1) group.setAttribute('aria-hidden', 'true');
                 for (let r = 0; r < repeticiones; r++) {
-                    for (const p of promos) {
-                        group.appendChild(crearBotonPromoTicker(p));
+                    for (const item of entradas) {
+                        if (item.tipo === 'msg') {
+                            group.appendChild(crearElementoMensajeTicker(item.data));
+                        } else {
+                            group.appendChild(crearBotonPromoTicker(item.data));
+                        }
                     }
                 }
                 track.appendChild(group);
             }
 
-            const itemsPorMitad = promos.length * repeticiones;
+            const itemsPorMitad = entradas.length * repeticiones;
             const duracion = Math.max(20, Math.min(60, itemsPorMitad * 7));
             track.style.setProperty('--promo-duration', duracion + 's');
             bar.classList.remove('hidden');
@@ -1812,20 +1899,29 @@
             const resultados = await Promise.allSettled(
                 PROMO_ENDPOINTS.map(async (url) => {
                     const r = await fetch(url, { cache: 'no-store' });
-                    if (!r.ok) return [];
+                    if (!r.ok) return { promos: [], messages: [] };
                     const d = await r.json();
-                    return Array.isArray(d.promos) ? d.promos : [];
+                    return {
+                        promos: Array.isArray(d.promos) ? d.promos : [],
+                        messages: Array.isArray(d.messages) ? d.messages : []
+                    };
                 })
             );
-            const mapa = new Map();
+            const mapaPromos = new Map();
+            const mapaMsgs = new Map();
             for (const res of resultados) {
                 if (res.status !== 'fulfilled') continue;
-                for (const p of res.value) {
+                for (const p of res.value.promos) {
                     const code = String(p && p.code ? p.code : '').trim();
-                    if (code && !mapa.has(code)) mapa.set(code, p);
+                    if (code && !mapaPromos.has(code)) mapaPromos.set(code, p);
+                }
+                for (const m of res.value.messages) {
+                    const id = String(m && m.id ? m.id : '').trim();
+                    const text = String(m && m.message ? m.message : '').trim();
+                    if (id && text && !mapaMsgs.has(id)) mapaMsgs.set(id, m);
                 }
             }
-            renderizarCintilloPromos(Array.from(mapa.values()));
+            renderizarCintilloPromos(Array.from(mapaPromos.values()), Array.from(mapaMsgs.values()));
         }
 
         async function cargarEstadoClientes() {
