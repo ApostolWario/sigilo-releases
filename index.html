@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://sigilo-status.suricata-family.workers.dev https://sigilo-status.kryptoncoremdm.workers.dev">
     <title>Sigilo Pandemic — Descargas y Documentación</title>
     <meta name="description" content="Monitorización remota cifrada de extremo a extremo. Descarga las aplicaciones Cliente y Servidor, consulta la documentación y las novedades.">
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -367,7 +369,7 @@
                     </div>
                     <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v1.0.121
+                        v1.0.122
                     </span>
                 </button>
 
@@ -447,7 +449,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.121 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--text-secondary)]">v1.0.122 Disponible — Cliente y Servidor</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -743,7 +745,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v1.0.121
+                        Última versión estable: v1.0.122
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
                     <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
@@ -759,17 +761,17 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Cliente</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.121 · app-cliente-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.122 · app-cliente-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('9d7d61a2f33618ac3ec579b8408a281a84f8e0c59a2aee1ab4c297f3f12d9bb6', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('42fb296872dc4974a1bff5ba387af2567b733265a7eca135fabe3c3a86df84a2', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">9d7d61a2f33618ac3ec579b8408a281a84f8e0c59a2aee1ab4c297f3f12d9bb6</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">42fb296872dc4974a1bff5ba387af2567b733265a7eca135fabe3c3a86df84a2</p>
                             </div>
                         </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-cliente-release.apk"
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/app-cliente-release.apk" rel="noopener noreferrer"
                            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors text-center">
                             Descargar Cliente
                         </a>
@@ -784,17 +786,17 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.121 · app-servidor-release.apk</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.122 · app-servidor-release.apk</p>
                             <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('b3e168d434a2c49bc0fc753b6cf5b619362348e6dc43e48c0f07a7cbe41525ee', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('933b699e5e47af7ba913a99f845006b61439315e6376585780e511d7a873755c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">b3e168d434a2c49bc0fc753b6cf5b619362348e6dc43e48c0f07a7cbe41525ee</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">933b699e5e47af7ba913a99f845006b61439315e6376585780e511d7a873755c</p>
                             </div>
                         </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-servidor-release.apk"
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/app-servidor-release.apk" rel="noopener noreferrer"
                            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
                             Descargar Servidor
                         </a>
@@ -817,12 +819,12 @@
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v1.0.121
+                        Novedades en v1.0.122
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Compra de suscripciones con slot promocional activo:</strong> tener 1 slot promocional activo ya no bloquea la compra de una suscripción de 2 slots.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Límite de slots coherente:</strong> mínimo garantizado de 2 slots por servidor con ajuste graduado hasta 98 slots.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Control real de soporte en la web:</strong> al deshabilitar soporte se elimina el enlace directo para evitar aperturas en nueva pestaña y mostrar siempre el aviso configurado.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Verificación criptográfica de actualizaciones y plantillas APK:</strong> comprobación de firma digital (certificado oficial), hash SHA-256, anti-downgrade y lista blanca estricta de servidores HTTPS.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Endurecimiento de pagos y licencias:</strong> unicidad global atómica de referencias/TXID, red y dirección congeladas por orden, y autenticación exclusiva por firma ECDSA P-256 en telemetría.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Seguridad reforzada en Servidor, Admin y Web:</strong> bloqueo local monotónico con backoff exponencial, respaldos exclusivamente v2, confirmación de eventos con el Worker y cabeceras CSP en la web.</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -1196,9 +1198,22 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v1.0.122</h2>
+                            <span class="text-xs text-[var(--text-muted)]">26 de Diciembre, 2026</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Seguridad</span><span>Verificación criptográfica de firma digital (certificado oficial), hash SHA-256, protección anti-downgrade y lista blanca de hosts HTTPS en actualizaciones in-app y plantillas APK.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Seguridad</span><span>Endurecimiento completo del motor de pagos y licencias: unicidad global atómica de TXID/referencias, congelación de red y destino por orden, atomicidad en liberación de slots y promos, y autenticación exclusiva ECDSA P-256.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Seguridad</span><span>Refuerzo del bloqueo local (reloj monotónico, backoff exponencial y limpieza de caché en memoria), retirada de respaldos legados v1, endurecimiento de WebView/intents y política CSP en la web.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
                             <h2 class="text-xl font-bold font-mono">v1.0.121</h2>
                             <span class="text-xs text-[var(--text-muted)]">25 de Diciembre, 2026</span>
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0">Corrección</span><span>Corregido el aviso que impedía comprar una suscripción cuando el Servidor tenía 1 slot promocional activo o un límite heredado de 1 slot.</span></div>
@@ -1544,7 +1559,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
                 <span>•</span>
-                <span class="font-mono">v1.0.121</span>
+                <span class="font-mono">v1.0.122</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
@@ -1729,11 +1744,13 @@
         let toastTimer;
         function showToast(message) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
+            const msgEl = document.getElementById('toast-msg');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = String(message || '');
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
             }, 2600);
         }
 
@@ -2005,16 +2022,30 @@
             return btn;
         }
 
+        function validarUrlExternaHttps(rawUrl) {
+            const limpia = String(rawUrl || '').trim();
+            if (!limpia || /\s/.test(limpia)) return null;
+            try {
+                const parsed = new URL(limpia);
+                if (parsed.protocol !== 'https:') return null;
+                if (parsed.username || parsed.password) return null;
+                if (!parsed.hostname) return null;
+                return parsed;
+            } catch {
+                return null;
+            }
+        }
+
         function crearElementoMensajeTicker(msg) {
-            const link = String(msg.linkUrl || '').trim();
-            const tieneLink = /^https:\/\/[^\s]+$/i.test(link);
+            const urlSegura = validarUrlExternaHttps(msg.linkUrl);
+            const tieneLink = Boolean(urlSegura);
             const el = document.createElement(tieneLink ? 'a' : 'span');
             el.className = 'promo-ticker-item is-announcement' + (tieneLink ? '' : ' is-static');
             if (tieneLink) {
-                el.href = link;
+                el.href = urlSegura.href;
                 el.target = '_blank';
                 el.rel = 'noopener noreferrer';
-                el.title = 'Abrir enlace: ' + link;
+                el.title = 'Abrir enlace externo (' + urlSegura.hostname + ')';
             }
 
             const badgeRaw = String(msg.badge || 'Aviso').trim() || 'Aviso';
@@ -2162,7 +2193,9 @@
                     .filter((res) => res.status === 'fulfilled' && res.value && typeof res.value === 'object')
                     .map((res) => res.value);
                 if (validos.length === 0) {
-                    if (!soporteEstadoVerificado) aplicarEstadoSoporte(true, '');
+                    if (!soporteEstadoVerificado) {
+                        aplicarEstadoSoporte(false, 'No se pudo verificar la disponibilidad del soporte en este momento. Inténtalo de nuevo.');
+                    }
                     return;
                 }
 
@@ -2174,7 +2207,9 @@
                 const mapaServidores = new Map();
                 let histMax = 0;
                 for (const d of validos) {
-                    if (typeof d.deployedHistory === 'number') histMax += d.deployedHistory;
+                    if (typeof d.deployedHistory === 'number' && Number.isFinite(d.deployedHistory) && d.deployedHistory > histMax) {
+                        histMax = Math.floor(d.deployedHistory);
+                    }
                     const lista = Array.isArray(d.servers) ? d.servers : [];
                     for (const s of lista) {
                         const id = String(s && s.deviceId ? s.deviceId : '').trim();
@@ -2311,5 +2346,9 @@
             switchInstallTab('servidor');
         });
     </script>
+    <div id="toast" role="status" aria-live="polite"
+         class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-200 px-4 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-primary)] shadow-xl">
+        <span id="toast-msg"></span>
+    </div>
 </body>
 </html>
