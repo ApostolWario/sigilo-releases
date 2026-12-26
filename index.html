@@ -449,7 +449,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.122 Disponible — Cliente y Servidor</span>
+                            <span class="text-[var(--text-secondary)]">v1.0.122 Disponible — Servidor y 3 variantes de Cliente</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -748,7 +748,7 @@
                         Última versión estable: v1.0.122
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
-                    <p class="text-[var(--text-secondary)]">Elige la aplicación según el rol. Ambos APK están firmados con la misma clave de distribución.</p>
+                    <p class="text-[var(--text-secondary)]">Elige el <strong class="text-[var(--text-primary)]">Servidor</strong> para controlar tus dispositivos y la variante de <strong class="text-[var(--text-primary)]">Cliente</strong> que mejor se adapte a tus permisos (Completo, Explorador o Ubicación). Todos los APK están firmados con la misma clave oficial.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
@@ -756,38 +756,13 @@
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
-                                    <img src="cliente-icon.png" alt="Icono Cliente" class="w-11 h-11 object-cover">
-                                </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
-                            </div>
-                            <h3 class="font-semibold text-lg mb-1">Cliente</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.122 · app-cliente-release.apk</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación para el dispositivo monitorizado. Captura notificaciones y ubicación y mantiene el túnel cifrado con el Servidor.</p>
-                            <div class="mb-5">
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('42fb296872dc4974a1bff5ba387af2567b733265a7eca135fabe3c3a86df84a2', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
-                                </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">42fb296872dc4974a1bff5ba387af2567b733265a7eca135fabe3c3a86df84a2</p>
-                            </div>
-                        </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/app-cliente-release.apk" rel="noopener noreferrer"
-                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors text-center">
-                            Descargar Cliente
-                        </a>
-                    </div>
-
-                    <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
                                     <img src="servidor-icon.png" alt="Icono Servidor" class="w-11 h-11 object-cover">
                                 </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">APK</span>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">CONTROL · APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
                             <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.122 · app-servidor-release.apk</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los clientes, muestra notificaciones, ubicación y estado, y gestiona la licencia.</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de cualquier variante de Cliente, muestra notificaciones, mapa, archivos y gestiona licencias.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
@@ -797,8 +772,83 @@
                             </div>
                         </div>
                         <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/app-servidor-release.apk" rel="noopener noreferrer"
-                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
+                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors text-center">
                             Descargar Servidor
+                        </a>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
+                                    <img src="cliente-icon.png" alt="Icono Cliente Completo" class="w-11 h-11 object-cover">
+                                </div>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--accent-soft)] border border-indigo-500/30 text-[var(--accent)]">CLIENTE · COMPLETO</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-1">Cliente (Completo)</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.122 · app-cliente-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Versión completa para el dispositivo supervisado: notificaciones, ubicación y geocercas, explorador de archivos y funciones remotas cifradas.</p>
+                            <div class="mb-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
+                                    <button onclick="copyText('42fb296872dc4974a1bff5ba387af2567b733265a7eca135fabe3c3a86df84a2', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                </div>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">42fb296872dc4974a1bff5ba387af2567b733265a7eca135fabe3c3a86df84a2</p>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/app-cliente-release.apk" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
+                            Descargar Cliente Completo
+                        </a>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
+                                    <img src="explorador-icon.png" alt="Icono Cliente Explorador" class="w-11 h-11 object-cover">
+                                </div>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400">CLIENTE · EXPLORADOR</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-1">Cliente Explorador</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.122 · app-explorador-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Variante enfocada en el explorador y transferencia cifrada de archivos (se instala como «Estadísticas»). Sin captura de notificaciones.</p>
+                            <div class="mb-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
+                                    <button onclick="copyText('63a77d7b2a6a269031d68d828b507f8e6396cf911bcd66926ea82ec907c2b2a5', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                </div>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">63a77d7b2a6a269031d68d828b507f8e6396cf911bcd66926ea82ec907c2b2a5</p>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/app-explorador-release.apk" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
+                            Descargar Explorador
+                        </a>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
+                                    <img src="ubicacion-icon.png" alt="Icono Cliente Ubicación" class="w-11 h-11 object-cover">
+                                </div>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">CLIENTE · UBICACIÓN</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-1">Cliente Ubicación</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.122 · app-cliente-ubicacion-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Variante ligera solo de ubicación en mapa y geocercas (icono verde neón). Solicita únicamente permisos de ubicación y red.</p>
+                            <div class="mb-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
+                                    <button onclick="copyText('d00184b98473d3b9db7cd951ce15b32f1914b7d8a90ce3ed04cb670aea1acd5d', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                </div>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">d00184b98473d3b9db7cd951ce15b32f1914b7d8a90ce3ed04cb670aea1acd5d</p>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/app-cliente-ubicacion-release.apk" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
+                            Descargar Ubicación
                         </a>
                     </div>
                 </div>
@@ -808,11 +858,11 @@
                     <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[var(--text-secondary)]">
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior</span></li>
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos (respaldos) y notificaciones para avisos de conexión y licencias</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> notificaciones, ubicación y permisos opcionales según las funciones de supervisión activadas</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Clientes (3 variantes):</strong> <em>Completo</em> (notificaciones, ubicación y funciones remotas), <em>Explorador</em> (solo archivos) o <em>Ubicación</em> (solo GPS y geocercas).</span></li>
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet o Wi-Fi local para vincular y supervisar</span></li>
                     </ul>
                     <p class="mt-4 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
-                        Puedes verificar la autenticidad de cada APK comparando su firma con <code class="font-mono">sha256sum</code> usando el hash SHA-256 mostrado en cada tarjeta de descarga.
+                        Puedes verificar la autenticidad de cada APK comparando su firma con <code class="font-mono">sha256sum</code> usando el hash mostrado en cada tarjeta o descargando <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.122/SHA256SUMS.txt" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline font-mono">SHA256SUMS.txt</a>.
                     </p>
                 </div>
 
@@ -849,11 +899,11 @@
 
                             <nav id="docs-sidebar-nav" class="space-y-1">
                                 <p class="px-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">Guía de Usuario</p>
-                                <button onclick="selectDoc('intro')" data-doc="intro" data-keywords="introduccion arquitectura vision general componentes cliente servidor tunel cifrado"
+                                <button onclick="selectDoc('intro')" data-doc="intro" data-keywords="introduccion arquitectura vision general componentes cliente servidor explorador ubicacion variantes flavors tunel cifrado"
                                         class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
                                     1. Introducción y Funcionamiento
                                 </button>
-                                <button onclick="selectDoc('instalacion')" data-doc="instalacion" data-keywords="instalacion rapida descarga apk android permisos requisitos tailscale cuenta gratis registro servidor cliente"
+                                <button onclick="selectDoc('instalacion')" data-doc="instalacion" data-keywords="instalacion rapida descarga apk android permisos requisitos tailscale cuenta gratis registro servidor cliente explorador ubicacion"
                                         class="doc-nav-item w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors">
                                     2. Instalación Rápida
                                 </button>
@@ -916,8 +966,10 @@
 
                                 <h2 class="text-lg font-semibold pt-2">Aplicaciones incluidas</h2>
                                 <ul class="space-y-2.5 text-sm text-[var(--text-secondary)]">
-                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente:</strong> mantiene la conexión cifrada hacia tu Servidor, captura notificaciones y ubicación, y responde a las consultas remotas autorizadas.</span></li>
                                     <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> centraliza todos tus clientes en línea, alertas, geocercas, archivos, widget, respaldos cifrados y la gestión de suscripciones.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente (Completo):</strong> mantiene la conexión cifrada hacia tu Servidor con notificaciones, ubicación, explorador de archivos y consultas remotas autorizadas.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-amber-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente Explorador:</strong> variante especializada en el explorador y transferencia cifrada de archivos (icono naranja, «Estadísticas»), sin captura de notificaciones.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente Ubicación:</strong> variante ligera enfocada exclusivamente en ubicación en vivo y geocercas (icono verde neón), con permisos mínimos.</span></li>
                                 </ul>
                             </div>
 
@@ -974,7 +1026,7 @@
                                         <ol class="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
                                             <li class="flex items-start gap-3">
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0 mt-0.5">1</span>
-                                                <span><strong class="text-[var(--text-primary)]">Descarga o genera el instalador:</strong> descarga <strong class="text-[var(--text-primary)]">Cliente</strong> desde la sección <button onclick="switchView('descargas')" class="text-[var(--accent)] underline hover:text-[var(--accent-hover)]">Descargas</button>, o aún más fácil: crea un <strong class="text-[var(--text-primary)]">APK preconfigurado</strong> desde la pestaña <strong class="text-[var(--text-primary)]">Conexión</strong> del Servidor para que se vincule solo.</span>
+                                                <span><strong class="text-[var(--text-primary)]">Descarga o genera el instalador:</strong> elige en <button onclick="switchView('descargas')" class="text-[var(--accent)] underline hover:text-[var(--accent-hover)]">Descargas</button> la variante que necesites (<strong class="text-[var(--text-primary)]">Cliente Completo</strong>, <strong class="text-[var(--text-primary)]">Explorador</strong> solo archivos o <strong class="text-[var(--text-primary)]">Ubicación</strong> solo GPS), o genera un <strong class="text-[var(--text-primary)]">APK preconfigurado</strong> desde la pestaña <strong class="text-[var(--text-primary)]">Conexión</strong> del Servidor.</span>
                                             </li>
                                             <li class="flex items-start gap-3">
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0 mt-0.5">2</span>
@@ -1203,6 +1255,7 @@
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Disponibles en la web las nuevas variantes de Cliente: <strong>Cliente Explorador</strong> (solo archivos, icono naranja) y <strong>Cliente Ubicación</strong> (ligero solo GPS y geocercas, icono verde neón), junto con sus hashes SHA-256 oficiales.</span></div>
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Seguridad</span><span>Verificación criptográfica de firma digital (certificado oficial), hash SHA-256, protección anti-downgrade y lista blanca de hosts HTTPS en actualizaciones in-app y plantillas APK.</span></div>
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Seguridad</span><span>Endurecimiento completo del motor de pagos y licencias: unicidad global atómica de TXID/referencias, congelación de red y destino por orden, atomicidad en liberación de slots y promos, y autenticación exclusiva ECDSA P-256.</span></div>
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Seguridad</span><span>Refuerzo del bloqueo local (reloj monotónico, backoff exponencial y limpieza de caché en memoria), retirada de respaldos legados v1, endurecimiento de WebView/intents y política CSP en la web.</span></div>
