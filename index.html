@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://sigilo-status.suricata-family.workers.dev https://sigilo-status.kryptoncoremdm.workers.dev">
-    <title>Sigilo Pandemic — Descargas y Documentación</title>
-    <meta name="description" content="Monitorización remota cifrada de extremo a extremo. Descarga las aplicaciones Cliente y Servidor, consulta la documentación y las novedades.">
+    <title>Suite Sigilo — Descargas y Documentación</title>
+    <meta name="description" content="Monitorización remota modular cifrada de extremo a extremo. Descarga el Servidor, el Hub y los Addons de Suite Sigilo, consulta la documentación y las novedades.">
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer">
@@ -365,11 +365,11 @@
             <div class="flex items-center justify-between h-16">
                 <button onclick="switchView('inicio')" class="flex items-center gap-2.5 group focus:outline-none">
                     <div class="w-8 h-8 rounded-lg overflow-hidden bg-[var(--accent-soft)] border border-[var(--border-subtle)] shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-                        <img src="servidor-icon.png" alt="Sigilo Pandemic" class="w-8 h-8 object-cover">
+                        <img src="servidor-icon.png" alt="Suite Sigilo" class="w-8 h-8 object-cover">
                     </div>
-                    <span class="font-bold text-lg tracking-tight">Sigilo Pandemic</span>
+                    <span class="font-bold text-lg tracking-tight">Suite Sigilo</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v1.0.123
+                        v0.1.129
                     </span>
                 </button>
 
@@ -449,7 +449,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v1.0.123 Disponible — Servidor y 4 variantes de Cliente</span>
+                            <span class="text-[var(--text-secondary)]">v0.1.129 Disponible — Servidor, Hub y 6 Addons modulares</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -745,10 +745,10 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v1.0.123
+                        Última versión estable: v0.1.129
                     </span>
-                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Sigilo Pandemic</h1>
-                    <p class="text-[var(--text-secondary)]">Elige el <strong class="text-[var(--text-primary)]">Servidor</strong> para controlar tus dispositivos y la variante de <strong class="text-[var(--text-primary)]">Cliente</strong> que mejor se adapte a tus permisos (Completo, Explorador, Ubicación o Notificaciones). Todos los APK están firmados con la misma clave oficial.</p>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Suite Sigilo</h1>
+                    <p class="text-[var(--text-secondary)]">Instala el <strong class="text-[var(--text-primary)]">Servidor</strong> en tu teléfono principal y el <strong class="text-[var(--text-primary)]">Hub</strong> en el dispositivo supervisado. Desde el propio Hub (o aquí) puedes añadir los <strong class="text-[var(--text-primary)]">Addons modulares</strong> (~600 KB) que necesites. Todos los APK están firmados con la misma clave oficial.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
@@ -761,17 +761,17 @@
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">CONTROL · APK</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.123 · app-servidor-release.apk</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de cualquier variante de Cliente, muestra notificaciones, mapa, archivos y gestiona licencias.</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-servidor-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los Hubs, muestra dinámicamente las opciones de cada addon instalado, gestiona alertas, mapa, archivos y licencias.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('b878639ecf789b0891e904e9c61e2045b97d65dd6ceae62e7dcae6d939be12fd', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('5ea14298b4a1cd8d3b7d8d1db63a7feffa612e213c3bea0eb82aa6672343db03', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">b878639ecf789b0891e904e9c61e2045b97d65dd6ceae62e7dcae6d939be12fd</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">5ea14298b4a1cd8d3b7d8d1db63a7feffa612e213c3bea0eb82aa6672343db03</p>
                             </div>
                         </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.123/app-servidor-release.apk" rel="noopener noreferrer"
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-servidor-release.apk" rel="noopener noreferrer"
                            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors text-center">
                             Descargar Servidor
                         </a>
@@ -781,24 +781,24 @@
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
-                                    <img src="cliente-icon.png" alt="Icono Cliente Completo" class="w-11 h-11 object-cover">
+                                    <img src="hub-icon.png" alt="Icono Hub" class="w-11 h-11 object-cover">
                                 </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--accent-soft)] border border-indigo-500/30 text-[var(--accent)]">CLIENTE · COMPLETO</span>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--accent-soft)] border border-indigo-500/30 text-[var(--accent)]">CLIENTE · HUB</span>
                             </div>
-                            <h3 class="font-semibold text-lg mb-1">Cliente (Completo)</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.123 · app-cliente-release.apk</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Versión completa para el dispositivo supervisado: notificaciones, ubicación y geocercas, explorador de archivos y funciones remotas cifradas.</p>
+                            <h3 class="font-semibold text-lg mb-1">Hub (Cliente Base)</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-hub-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Núcleo cifrado para el dispositivo supervisado: mantiene el túnel Tailnet con tu Servidor, sincroniza el catálogo remoto de addons y coordina cada módulo por IPC firmado.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('fb0afd5f7b51eb693e355a85e65d4db67f540594c1961fb247ad107ba06c258a', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('a29d36d7e661dad3d0398104e275ff52c4c2481a289f074a6438e06da5f7149c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">fb0afd5f7b51eb693e355a85e65d4db67f540594c1961fb247ad107ba06c258a</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">a29d36d7e661dad3d0398104e275ff52c4c2481a289f074a6438e06da5f7149c</p>
                             </div>
                         </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.123/app-cliente-release.apk" rel="noopener noreferrer"
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-hub-release.apk" rel="noopener noreferrer"
                            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
-                            Descargar Cliente Completo
+                            Descargar Hub
                         </a>
                     </div>
 
@@ -806,24 +806,24 @@
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
-                                    <img src="explorador-icon.png" alt="Icono Cliente Explorador" class="w-11 h-11 object-cover">
+                                    <img src="explorador-icon.png" alt="Icono Addon Explorador" class="w-11 h-11 object-cover">
                                 </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400">CLIENTE · EXPLORADOR</span>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400">ADDON 01 · 620 KB</span>
                             </div>
-                            <h3 class="font-semibold text-lg mb-1">Cliente Explorador</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.123 · app-explorador-release.apk</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Variante enfocada en el explorador y transferencia cifrada de archivos (se instala como «Estadísticas»). Sin captura de notificaciones.</p>
+                            <h3 class="font-semibold text-lg mb-1">Addon Explorador</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-addon01-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Exploración, descarga y subida cifrada de archivos del dispositivo vía IPC local con el Hub (sin Tailnet propio).</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('ae8bc8adf5a5d8e296f774dd4ba6060f6652954b37344b4b93ace08f2f7fef2f', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('c4a663d209e7652b0cb7af89f77fb486951957589aeed816a500505319b9b3d6', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">ae8bc8adf5a5d8e296f774dd4ba6060f6652954b37344b4b93ace08f2f7fef2f</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">c4a663d209e7652b0cb7af89f77fb486951957589aeed816a500505319b9b3d6</p>
                             </div>
                         </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.123/app-explorador-release.apk" rel="noopener noreferrer"
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-addon01-release.apk" rel="noopener noreferrer"
                            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
-                            Descargar Explorador
+                            Descargar Addon Explorador
                         </a>
                     </div>
 
@@ -831,24 +831,24 @@
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
-                                    <img src="ubicacion-icon.png" alt="Icono Cliente Ubicación" class="w-11 h-11 object-cover">
+                                    <img src="screenshot-icon.png" alt="Icono Addon Screenshot" class="w-11 h-11 object-cover">
                                 </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">CLIENTE · UBICACIÓN</span>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/15 border border-purple-500/30 text-purple-400">ADDON 02 · 619 KB</span>
                             </div>
-                            <h3 class="font-semibold text-lg mb-1">Cliente Ubicación</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.123 · app-ubicacion-release.apk</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Variante ligera solo de ubicación en mapa y geocercas (icono verde pastel). Solicita únicamente permisos de ubicación y red.</p>
+                            <h3 class="font-semibold text-lg mb-1">Addon Screenshot</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-addon02-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Captura de pantalla remota bajo demanda vía MediaProjection y transferencia cifrada al Servidor a través del Hub.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('cd23eac0c9f409767dfa3c8dec76c8b24ce9a820ab7a6974a5026da58741318f', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('cf846d29fa584d124dda9efb7a42bc4ad2379c89b20dbd87cb0c775dc0327ef7', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">cd23eac0c9f409767dfa3c8dec76c8b24ce9a820ab7a6974a5026da58741318f</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">cf846d29fa584d124dda9efb7a42bc4ad2379c89b20dbd87cb0c775dc0327ef7</p>
                             </div>
                         </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.123/app-ubicacion-release.apk" rel="noopener noreferrer"
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-addon02-release.apk" rel="noopener noreferrer"
                            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
-                            Descargar Ubicación
+                            Descargar Addon Screenshot
                         </a>
                     </div>
 
@@ -856,24 +856,99 @@
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
-                                    <img src="notificaciones-icon.png" alt="Icono Cliente Notificaciones" class="w-11 h-11 object-cover">
+                                    <img src="audio-icon.png" alt="Icono Addon Audio" class="w-11 h-11 object-cover">
                                 </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-400">CLIENTE · NOTIFICACIONES</span>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/15 border border-blue-500/30 text-blue-400">ADDON 03 · 604 KB</span>
                             </div>
-                            <h3 class="font-semibold text-lg mb-1">Cliente Notificaciones</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v1.0.123 · app-notificaciones-release.apk</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Variante ligera solo de notificaciones y mensajes con filtro por apps, llamadas y SMS (icono violeta). Sin ubicación ni explorador de archivos.</p>
+                            <h3 class="font-semibold text-lg mb-1">Addon Audio</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-addon03-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Grabación remota de audio ambiente (de 30 s hasta 30 min) con envío cifrado al Servidor.</p>
                             <div class="mb-5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
-                                    <button onclick="copyText('f449875473efc9e01f803733ab94422c25b2163e3db54c9b0d534478e2aeac1f', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                    <button onclick="copyText('5646068be588af622abbf9c1dc96b6d1fc0c3e2668c607dd6cf8789743d1613c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                 </div>
-                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">f449875473efc9e01f803733ab94422c25b2163e3db54c9b0d534478e2aeac1f</p>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">5646068be588af622abbf9c1dc96b6d1fc0c3e2668c607dd6cf8789743d1613c</p>
                             </div>
                         </div>
-                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.123/app-notificaciones-release.apk" rel="noopener noreferrer"
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-addon03-release.apk" rel="noopener noreferrer"
                            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
-                            Descargar Notificaciones
+                            Descargar Addon Audio
+                        </a>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
+                                    <img src="notificaciones-icon.png" alt="Icono Addon Notificaciones" class="w-11 h-11 object-cover">
+                                </div>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/30 text-orange-400">ADDON 04 · 611 KB</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-1">Addon Notificaciones</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-addon04-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Captura y filtrado por aplicación de notificaciones, llamadas y SMS en tiempo real, con envío cifrado vía Hub.</p>
+                            <div class="mb-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
+                                    <button onclick="copyText('0dd332e6390ce56f8050403e759d6728102f6510b218f05e5431cf178becb809', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                </div>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">0dd332e6390ce56f8050403e759d6728102f6510b218f05e5431cf178becb809</p>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-addon04-release.apk" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
+                            Descargar Addon Notificaciones
+                        </a>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
+                                    <img src="control-icon.png" alt="Icono Addon Control" class="w-11 h-11 object-cover">
+                                </div>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">ADDON 05 · 604 KB</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-1">Addon Control</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-addon05-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Control remoto de modo de sonido (silencio, vibración, normal), volumen multimedia/timbre y alerta sonora (buzz).</p>
+                            <div class="mb-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
+                                    <button onclick="copyText('2dd7ba29f4235271acb442195415faebff55425a5de413422a38fc234651888b', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                </div>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">2dd7ba29f4235271acb442195415faebff55425a5de413422a38fc234651888b</p>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-addon05-release.apk" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
+                            Descargar Addon Control
+                        </a>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
+                                    <img src="ubicacion-icon.png" alt="Icono Addon Ubicación" class="w-11 h-11 object-cover">
+                                </div>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-400">ADDON 06 · 604 KB</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-1">Addon Ubicación</h3>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.129 · app-addon06-release.apk</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Ubicación GPS en vivo y geocercas bajo demanda, aislado en un módulo ligero con permisos mínimos.</p>
+                            <div class="mb-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256</span>
+                                    <button onclick="copyText('2fbf38147eea90bcd2523d9156698720b635baed0120d1fe6a575b5d34ac9498', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                </div>
+                                <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">2fbf38147eea90bcd2523d9156698720b635baed0120d1fe6a575b5d34ac9498</p>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-addon06-release.apk" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
+                            Descargar Addon Ubicación
                         </a>
                     </div>
                 </div>
@@ -883,23 +958,23 @@
                     <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[var(--text-secondary)]">
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior</span></li>
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos (respaldos) y notificaciones para avisos de conexión y licencias</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Clientes (4 variantes):</strong> <em>Completo</em> (notificaciones, ubicación y funciones remotas), <em>Explorador</em> (solo archivos), <em>Ubicación</em> (solo GPS y geocercas) o <em>Notificaciones</em> (solo notificaciones, llamadas y SMS).</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Hub + Addons:</strong> el Hub gestiona el túnel cifrado; cada Addon (~600 KB) se instala solo si necesitas su función (Explorador, Screenshot, Audio, Notificaciones, Control o Ubicación).</span></li>
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet o Wi-Fi local para vincular y supervisar</span></li>
                     </ul>
                     <p class="mt-4 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
-                        Puedes verificar la autenticidad de cada APK comparando su firma con <code class="font-mono">sha256sum</code> usando el hash mostrado en cada tarjeta o descargando <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v1.0.123/SHA256SUMS.txt" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline font-mono">SHA256SUMS.txt</a>.
+                        Puedes verificar la autenticidad de cada APK comparando su firma con <code class="font-mono">sha256sum</code> usando el hash mostrado en cada tarjeta o descargando <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline font-mono">SHA256SUMS.txt</a>.
                     </p>
                 </div>
 
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v1.0.123
+                        Novedades en v0.1.129
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Nuevas variantes de Cliente:</strong> <strong class="text-[var(--text-primary)]">Cliente Explorador</strong> (solo archivos, icono naranja), <strong class="text-[var(--text-primary)]">Cliente Ubicación</strong> (ligero solo GPS y geocercas, icono verde pastel) y <strong class="text-[var(--text-primary)]">Cliente Notificaciones</strong> (solo notificaciones, llamadas y SMS, icono violeta), junto con sus hashes SHA-256 oficiales.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Seguridad reforzada por variante:</strong> permisos y componentes recortados por flavor (sin cámara, audio ni paquetes heredados), allowlist fail-closed de canales de datos y protocolos, y validación estricta de geocercas, llamadas y SMS.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Endurecimiento del Servidor:</strong> verificación HMAC en `PAIR_PROOF`, inmutabilidad de `appId`/`rolApp`, límite de conexiones simultáneas por IP, registro anti-replay y diálogos sensibles con `FLAG_SECURE`.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Arquitectura modular Suite Sigilo:</strong> nuevo <strong class="text-[var(--text-primary)]">Hub</strong> central y 6 <strong class="text-[var(--text-primary)]">Addons ligeros</strong> (~604–620 KB con R8, sin Tailnet) que se comunican por AIDL/IPC verificado con el mismo certificado oficial.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Catálogo remoto y panel dinámico:</strong> el Hub sincroniza <code class="font-mono">addons.json</code> desde GitHub Releases para descubrir nuevos módulos sin actualizar el Hub, y el Servidor muestra solo las opciones de los addons instalados.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Privacidad y seguridad por módulo:</strong> visibilidad independiente del icono de cada addon (local y remota), permisos estrictos por módulo y auditoría completa de IPC/licencias.</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -956,11 +1031,11 @@
                                 <div class="border-b border-[var(--border-subtle)] pb-5">
                                     <span class="text-xs font-mono text-[var(--accent)]">Guía de Usuario / 01</span>
                                     <h1 class="text-2xl sm:text-3xl font-bold mt-1">Introducción y Funcionamiento</h1>
-                                    <p class="text-[var(--text-secondary)] mt-2">Cómo interactúan las aplicaciones Cliente y Servidor de Sigilo Pandemic.</p>
+                                    <p class="text-[var(--text-secondary)] mt-2">Cómo interactúan el Servidor, el Hub y los Addons modulares de Suite Sigilo.</p>
                                 </div>
 
                                 <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                                    Sigilo Pandemic está formado por dos aplicaciones Android: el <strong class="text-[var(--text-primary)]">Cliente</strong>, instalado en el dispositivo supervisado, y el <strong class="text-[var(--text-primary)]">Servidor</strong>, desde el cual gestionas tus dispositivos, alertas, ubicación y licencias. Toda la información viaja directamente entre ambos por un túnel cifrado de extremo a extremo (AES-256-GCM).
+                                    Suite Sigilo utiliza una arquitectura modular: el <strong class="text-[var(--text-primary)]">Servidor</strong> (en tu teléfono principal), el <strong class="text-[var(--text-primary)]">Hub</strong> (en el dispositivo supervisado) y hasta 6 <strong class="text-[var(--text-primary)]">Addons ligeros</strong> (~600 KB). El Hub mantiene el único túnel cifrado de extremo a extremo (AES-256-GCM) con el Servidor y coordina localmente cada addon instalado mediante AIDL/IPC verificado con el mismo certificado oficial.
                                 </p>
 
                                 <div class="rounded-xl p-4 bg-sky-500/10 border border-sky-500/20 flex gap-3">
@@ -989,13 +1064,16 @@
                                     </video>
                                 </div>
 
-                                <h2 class="text-lg font-semibold pt-2">Aplicaciones incluidas</h2>
+                                <h2 class="text-lg font-semibold pt-2">Aplicaciones y módulos incluidos</h2>
                                 <ul class="space-y-2.5 text-sm text-[var(--text-secondary)]">
-                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> centraliza todos tus clientes en línea, alertas, geocercas, archivos, widget, respaldos cifrados y la gestión de suscripciones.</span></li>
-                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente (Completo):</strong> mantiene la conexión cifrada hacia tu Servidor con notificaciones, ubicación, explorador de archivos y consultas remotas autorizadas.</span></li>
-                                    <li class="flex items-start gap-2.5"><span class="text-amber-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente Explorador:</strong> variante especializada en el explorador y transferencia cifrada de archivos (icono naranja, «Estadísticas»), sin captura de notificaciones.</span></li>
-                                    <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente Ubicación:</strong> variante ligera enfocada exclusivamente en ubicación en vivo y geocercas (icono verde pastel), con permisos mínimos.</span></li>
-                                    <li class="flex items-start gap-2.5"><span class="text-violet-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Cliente Notificaciones:</strong> variante ligera enfocada en captura y filtro de notificaciones, llamadas y SMS (icono violeta), sin ubicación ni explorador de archivos.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> centraliza todos tus Hubs en línea, muestra dinámicamente las herramientas de cada addon instalado y gestiona alertas, respaldos cifrados y suscripciones.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-indigo-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Hub (Cliente Base):</strong> mantiene el túnel cifrado hacia tu Servidor, descubre módulos desde el catálogo remoto y controla la visibilidad de cada addon.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-amber-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Addon 01 — Explorador:</strong> exploración y transferencia cifrada de archivos.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-purple-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Addon 02 — Screenshot:</strong> captura de pantalla bajo demanda.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-blue-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Addon 03 — Audio:</strong> grabación remota de audio ambiente (30 s a 30 min).</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-orange-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Addon 04 — Notificaciones:</strong> captura y filtro por apps de notificaciones, llamadas y SMS.</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Addon 05 — Control:</strong> modo de sonido, volumen y alerta sonora (buzz).</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="text-cyan-400 mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Addon 06 — Ubicación:</strong> ubicación GPS en vivo y geocercas.</span></li>
                                 </ul>
                             </div>
 
@@ -1048,19 +1126,19 @@
                                     </div>
 
                                     <div id="tab-cliente" class="install-pane hidden space-y-4">
-                                        <p class="text-sm text-[var(--text-secondary)]">Ahora instala el <strong class="text-[var(--text-primary)]">Cliente</strong> en el dispositivo que deseas supervisar (no necesita cuenta de Tailscale):</p>
+                                        <p class="text-sm text-[var(--text-secondary)]">Ahora instala el <strong class="text-[var(--text-primary)]">Hub</strong> y los <strong class="text-[var(--text-primary)]">Addons</strong> que necesites en el dispositivo supervisado (no necesita cuenta de Tailscale):</p>
                                         <ol class="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
                                             <li class="flex items-start gap-3">
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0 mt-0.5">1</span>
-                                                <span><strong class="text-[var(--text-primary)]">Descarga o genera el instalador:</strong> elige en <button onclick="switchView('descargas')" class="text-[var(--accent)] underline hover:text-[var(--accent-hover)]">Descargas</button> la variante que necesites (<strong class="text-[var(--text-primary)]">Cliente Completo</strong>, <strong class="text-[var(--text-primary)]">Explorador</strong> solo archivos, <strong class="text-[var(--text-primary)]">Ubicación</strong> solo GPS o <strong class="text-[var(--text-primary)]">Notificaciones</strong> solo notificaciones/llamadas/SMS), o genera un <strong class="text-[var(--text-primary)]">APK preconfigurado</strong> desde la pestaña <strong class="text-[var(--text-primary)]">Conexión</strong> del Servidor.</span>
+                                                <span><strong class="text-[var(--text-primary)]">Instala el Hub:</strong> descárgalo en <button onclick="switchView('descargas')" class="text-[var(--accent)] underline hover:text-[var(--accent-hover)]">Descargas</button> o genera un <strong class="text-[var(--text-primary)]">APK preconfigurado</strong> desde la pestaña <strong class="text-[var(--text-primary)]">Conexión</strong> del Servidor.</span>
                                             </li>
                                             <li class="flex items-start gap-3">
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0 mt-0.5">2</span>
-                                                <span><strong class="text-[var(--text-primary)]">Instala y concede los permisos:</strong> abre el archivo descargado, instálalo y sigue las indicaciones en pantalla para activar las funciones que quieras usar (notificaciones, ubicación, archivos y ahorro de batería sin restricciones).</span>
+                                                <span><strong class="text-[var(--text-primary)]">Añade tus Addons:</strong> desde la pestaña <strong class="text-[var(--text-primary)]">Addons</strong> del Hub (o desde esta web) instala solo los módulos que necesites (Explorador, Screenshot, Audio, Notificaciones, Control o Ubicación) y concede los permisos de cada módulo.</span>
                                             </li>
                                             <li class="flex items-start gap-3">
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0 mt-0.5">3</span>
-                                                <span><strong class="text-[var(--text-primary)]">Vincula con tu Servidor:</strong> si usaste el APK preconfigurado se conectará automáticamente; si instalaste el APK normal, genera un <strong class="text-[var(--text-primary)]">código temporal de 6 dígitos</strong>, QR o token desde tu Servidor e ingrésalo en el Cliente.</span>
+                                                <span><strong class="text-[var(--text-primary)]">Vincula con tu Servidor:</strong> si usaste el APK preconfigurado se conectará automáticamente; si instalaste el Hub normal, genera un <strong class="text-[var(--text-primary)]">código temporal de 6 dígitos</strong>, QR o token desde tu Servidor e ingrésalo en el Hub.</span>
                                             </li>
                                         </ol>
                                     </div>
@@ -1095,7 +1173,7 @@
                                 </div>
 
                                 <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                                    Sigilo Pandemic funciona mediante <strong class="text-[var(--text-primary)]">suscripciones por slots</strong>. Cada suscripción habilita <strong class="text-[var(--text-primary)]">2 slots de Cliente</strong> durante el periodo vigente (por defecto 30 días), y puedes acumular varias suscripciones activas o renovarlas desde <strong class="text-[var(--text-primary)]">Ajustes → Licencia y slots</strong>.
+                                    Suite Sigilo funciona mediante <strong class="text-[var(--text-primary)]">suscripciones por slots</strong>. Cada suscripción habilita <strong class="text-[var(--text-primary)]">2 slots de Hub</strong> durante el periodo vigente (por defecto 30 días), y puedes acumular varias suscripciones activas o renovarlas desde <strong class="text-[var(--text-primary)]">Ajustes → Licencia y slots</strong>.
                                 </p>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1276,9 +1354,22 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v0.1.129</h2>
+                            <span class="text-xs text-[var(--text-muted)]">27 de Diciembre, 2026</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Arquitectura modular <strong>Suite Sigilo</strong>: <strong>Hub</strong> central con túnel Tailnet y 6 <strong>Addons ligeros</strong> (~604–620 KB con R8, sin Tailnet): Explorador, Screenshot, Audio, Notificaciones, Control y Ubicación.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Catálogo remoto <code class="font-mono">addons.json</code> en el Hub para descubrir nuevos módulos sin actualizar el Hub, y panel dinámico en el Servidor según los addons instalados.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Seguridad</span><span>Comunicación AIDL/IPC autenticada por firma de certificado oficial, controles independientes de visibilidad de icono por addon y endurecimiento fail-closed de licencias.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
                             <h2 class="text-xl font-bold font-mono">v1.0.123</h2>
                             <span class="text-xs text-[var(--text-muted)]">26 de Diciembre, 2026</span>
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span>Disponibles en la web las variantes de Cliente <strong>Cliente Explorador</strong> (solo archivos, icono naranja), <strong>Cliente Ubicación</strong> (ligero solo GPS y geocercas, icono verde pastel) y <strong>Cliente Notificaciones</strong> (solo notificaciones, llamadas y SMS, icono violeta), junto con sus hashes SHA-256 oficiales.</span></div>
@@ -1648,9 +1739,9 @@
     <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
             <div class="flex items-center gap-2">
-                <span class="font-semibold text-[var(--text-primary)]">Sigilo Pandemic</span>
+                <span class="font-semibold text-[var(--text-primary)]">Suite Sigilo</span>
                 <span>•</span>
-                <span class="font-mono">v1.0.123</span>
+                <span class="font-mono">v0.1.129</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
