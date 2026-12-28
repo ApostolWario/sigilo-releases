@@ -179,7 +179,23 @@
       }
       if (uri.indexOf("sigilo://pair?") !== 0) return;
 
+      var apkUrl = "https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-hub-release.apk";
+      var appAbierta = false;
+      function marcarAbierta() {
+        appAbierta = true;
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) marcarAbierta();
+      });
+      window.addEventListener("pagehide", marcarAbierta);
+      window.addEventListener("blur", marcarAbierta);
+
       window.location.href = uri;
+      setTimeout(function () {
+        if (!appAbierta && document.visibilityState === "visible") {
+          window.location.href = apkUrl;
+        }
+      }, 1500);
     })();
   </script>
 </body>
