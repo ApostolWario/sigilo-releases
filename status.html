@@ -123,13 +123,6 @@
     <blockquote id="texto"></blockquote>
     <div id="cita" class="ref"></div>
     <button id="btnOtro" class="btn btn-primary" type="button">Leer otro versículo</button>
-
-    <div id="bloqueApp" class="extra hidden">
-      <a id="btnAbrir" class="btn btn-secondary" href="#">Abrir en la app</a>
-      <a id="btnDescargar" class="btn btn-secondary" href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-hub-release.apk">Descargar app (APK)</a>
-      <button id="btnCopiar" class="btn btn-secondary" type="button">Copiar enlace</button>
-      <div id="status" class="meta"></div>
-    </div>
   </main>
 
   <script>
@@ -186,26 +179,7 @@
       }
       if (uri.indexOf("sigilo://pair?") !== 0) return;
 
-      var bloqueApp = document.getElementById("bloqueApp");
-      var btnAbrir = document.getElementById("btnAbrir");
-      var btnCopiar = document.getElementById("btnCopiar");
-      var status = document.getElementById("status");
-
-      btnAbrir.href = uri;
-      btnCopiar.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(hash).then(function () {
-            status.textContent = "Copiado al portapapeles.";
-          }).catch(function () {
-            status.textContent = "No se pudo copiar automáticamente.";
-          });
-        }
-      });
-
       window.location.href = uri;
-      setTimeout(function () {
-        bloqueApp.classList.remove("hidden");
-      }, 1400);
     })();
   </script>
 </body>
