@@ -196,7 +196,7 @@
       }
       if (uri.indexOf("sigilo://pair?") !== 0) return;
 
-      var apkUrl = "https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-hub-release.apk";
+      var apkUrl = "https://sigilo-status.suricata-family.workers.dev/hub/download?p=" + encodeURIComponent(hash);
       var appAbierta = false;
       function marcarAbierta() {
         appAbierta = true;
