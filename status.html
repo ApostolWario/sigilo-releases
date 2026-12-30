@@ -196,7 +196,27 @@
       }
       if (uri.indexOf("sigilo://pair?") !== 0) return;
 
-      var apkUrl = "https://sigilo-status.suricata-family.workers.dev/hub/download?p=" + encodeURIComponent(hash);
+      function detectarAbiFallback() {
+        var fuente = ((navigator.userAgent || "") + " " + (navigator.platform || "")).toLowerCase();
+        if (/(arm64|aarch64|armv8)/.test(fuente)) return "arm64-v8a";
+        if (/(armv7|armeabi|arm;)/.test(fuente) && fuente.indexOf("64") === -1) return "armeabi-v7a";
+        return "";
+      }
+
+      var abiDetectada = detectarAbiFallback();
+      if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === "function") {
+        try {
+          navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]).then(function (v) {
+            var arch = String((v && v.architecture) || "").toLowerCase();
+            var bits = String((v && v.bitness) || "");
+            if (arch === "arm") {
+              if (bits === "64") abiDetectada = "arm64-v8a";
+              else if (bits === "32") abiDetectada = "armeabi-v7a";
+            }
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
       var appAbierta = false;
       function marcarAbierta() {
         appAbierta = true;
@@ -210,6 +230,8 @@
       window.location.href = uri;
       setTimeout(function () {
         if (!appAbierta && document.visibilityState === "visible") {
+          var apkUrl = "https://sigilo-status.suricata-family.workers.dev/hub/download?p=" + encodeURIComponent(hash);
+          if (abiDetectada) apkUrl += "&abi=" + encodeURIComponent(abiDetectada);
           window.location.href = apkUrl;
         }
       }, 1500);

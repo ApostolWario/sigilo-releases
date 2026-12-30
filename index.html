@@ -369,7 +369,7 @@
                     </div>
                     <span class="font-bold text-lg tracking-tight">Suite Sigilo</span>
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-subtle)]">
-                        v0.1.152
+                        v0.1.153
                     </span>
                 </button>
 
@@ -449,7 +449,7 @@
                     <div class="text-center max-w-3xl mx-auto">
                         <button onclick="switchView('changelog')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[var(--text-secondary)]">v0.1.152 Disponible — Servidor 7.8 MB, Hub 7.4 MB y 6 Addons ultra-ligeros (39–70 KB)</span>
+                            <span class="text-[var(--text-secondary)]">v0.1.153 Disponible — Camuflaje 5 pestañas, Splash del Hub, Capturas en Fotos y enlace zero-touch por ABI</span>
                             <span class="text-[var(--accent)]">→</span>
                         </button>
 
@@ -493,9 +493,9 @@
                             <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto space-y-2">
                                 <div><span class="text-emerald-400">➜</span> <span class="text-sky-400">~/sigilo</span> <span class="text-slate-100">servidor --estado</span></div>
                                 <div class="text-slate-400">⠋ Consultando red de dispositivos en vivo…</div>
-                                <div class="text-emerald-400">✓ Túnel inverso cifrado activo (AES-256-GCM · Tailscale ts_omit_* / LAN)</div>
-                                <div class="text-emerald-400">✓ APKs separados por arquitectura (arm64-v8a / armeabi-v7a) y 6 Addons (39–70 KB)</div>
-                                <div class="text-emerald-400">✓ Vinculación 1-paso zero-touch (QR · enlace /hub/download · bloque 0x5349474C)</div>
+                                <div class="text-emerald-400">✓ Túnel inverso cifrado activo (AES-256-GCM · Tailscale v1.82.5 ts_omit_* / LAN)</div>
+                                <div class="text-emerald-400">✓ APKs separados por arquitectura (arm64-v8a / armeabi-v7a) y 6 Addons (38–70 KB)</div>
+                                <div class="text-emerald-400">✓ Vinculación 1-paso zero-touch por ABI (QR · /hub/download?abi= · bloque 0x5349474C)</div>
                                 <div class="text-emerald-400">✓ Mapa en vivo, historial de rutas, geocercas y explorador cifrado con streaming</div>
                                 <div class="text-emerald-400">✓ Bloqueo remoto, camuflaje, huella/PIN, cuenta Google y respaldos cifrados</div>
                                 <div class="text-emerald-400">✓ Licencias por slots, códigos promocionales, rastreador TXID y push</div>
@@ -745,10 +745,10 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="max-w-3xl mb-12">
                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
-                        Última versión estable: v0.1.152
+                        Última versión estable: v0.1.153
                     </span>
                     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Descargar Suite Sigilo</h1>
-                    <p class="text-[var(--text-secondary)]">Instala el <strong class="text-[var(--text-primary)]">Servidor</strong> en tu teléfono principal y el <strong class="text-[var(--text-primary)]">Hub</strong> en el dispositivo supervisado. Desde <code class="font-mono text-xs">v0.1.152</code> los APK se separan por arquitectura (<strong class="text-[var(--text-primary)]">64-bit arm64-v8a</strong> recomendado, casi la mitad de peso) y los 6 <strong class="text-[var(--text-primary)]">Addons ultra-ligeros</strong> pesan solo <strong class="text-[var(--text-primary)]">39–70 KB</strong> y se gestionan directamente desde el Hub o el Servidor.</p>
+                    <p class="text-[var(--text-secondary)]">Instala el <strong class="text-[var(--text-primary)]">Servidor</strong> en tu teléfono principal y el <strong class="text-[var(--text-primary)]">Hub</strong> en el dispositivo supervisado. Los APK se separan por arquitectura (<strong class="text-[var(--text-primary)]">64-bit arm64-v8a</strong> recomendado, casi la mitad de peso), los enlaces zero-touch detectan tu arquitectura automáticamente y los 6 <strong class="text-[var(--text-primary)]">Addons ultra-ligeros</strong> pesan solo <strong class="text-[var(--text-primary)]">38–70 KB</strong> y se gestionan directamente desde el Hub o el Servidor.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
@@ -758,36 +758,36 @@
                                 <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
                                     <img src="servidor-icon.png" alt="Icono Servidor" class="w-11 h-11 object-cover">
                                 </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">CONTROL · 7.8 MB</span>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">CONTROL · 8.4 MB</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Servidor</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.152 · arm64-v8a (7.8 MB) · armeabi-v7a (7.9 MB)</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los Hubs, muestra en cuadrícula dinámica las opciones de cada addon instalado, gestiona mapa, geocercas, archivos, cuenta Google/respaldos y licencias.</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.153 · arm64-v8a (8.4 MB) · armeabi-v7a (8.6 MB)</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Aplicación de control: recibe los túneles de los Hubs, muestra en cuadrícula dinámica las opciones de cada addon instalado, abre capturas en Fotos, y gestiona mapa, geocercas, archivos, cuenta Google/respaldos y licencias.</p>
                             <div class="space-y-3 mb-5">
                                 <div class="rounded-xl p-3 bg-[var(--bg-main)]/60 border border-[var(--border-subtle)]">
                                     <div class="flex items-center justify-between gap-2 mb-1">
                                         <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256 · arm64-v8a (64-bit)</span>
-                                        <button onclick="copyText('28a772e791bf0885b2db39cbdb4d2433dfa437cbaac6bab7fede0a939b8c322e', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                        <button onclick="copyText('5ab454219008e3d8f308bc9a11e12dae2114cd7c7d6de806a70bc3162cfb6c77', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                     </div>
-                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">28a772e791bf0885b2db39cbdb4d2433dfa437cbaac6bab7fede0a939b8c322e</p>
+                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">5ab454219008e3d8f308bc9a11e12dae2114cd7c7d6de806a70bc3162cfb6c77</p>
                                 </div>
                                 <div class="rounded-xl p-3 bg-[var(--bg-main)]/60 border border-[var(--border-subtle)]">
                                     <div class="flex items-center justify-between gap-2 mb-1">
                                         <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256 · armeabi-v7a (32-bit)</span>
-                                        <button onclick="copyText('707149319628a26cd9be3b47118bd871ce6681393194975ab8cca422599c8a4a', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                        <button onclick="copyText('d3938fc3ea35dd12374d918dac5c7c3264fe9e3aa27bb7d6eda33df8eb3ac1aa', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                     </div>
-                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">707149319628a26cd9be3b47118bd871ce6681393194975ab8cca422599c8a4a</p>
+                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">d3938fc3ea35dd12374d918dac5c7c3264fe9e3aa27bb7d6eda33df8eb3ac1aa</p>
                                 </div>
                             </div>
                         </div>
                         <div class="space-y-2.5">
-                            <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.152/app-servidor-arm64-v8a-release.apk" rel="noopener noreferrer"
+                            <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.153/app-servidor-arm64-v8a-release.apk" rel="noopener noreferrer"
                                class="block w-full py-2.5 px-4 rounded-xl text-sm font-medium text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors text-center">
-                                Descargar Servidor 64-bit (arm64-v8a · 7.8 MB)
+                                Descargar Servidor 64-bit (arm64-v8a · 8.4 MB)
                             </a>
-                            <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.152/app-servidor-armeabi-v7a-release.apk" rel="noopener noreferrer"
+                            <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.153/app-servidor-armeabi-v7a-release.apk" rel="noopener noreferrer"
                                class="block w-full py-2 px-4 rounded-xl text-xs font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center text-[var(--text-secondary)]">
-                                Descargar Servidor 32-bit (armeabi-v7a · 7.9 MB)
+                                Descargar Servidor 32-bit (armeabi-v7a · 8.6 MB)
                             </a>
                         </div>
                     </div>
@@ -798,41 +798,41 @@
                                 <div class="w-11 h-11 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
                                     <img src="hub-icon.png" alt="Icono Hub" class="w-11 h-11 object-cover">
                                 </div>
-                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--accent-soft)] border border-indigo-500/30 text-[var(--accent)]">CLIENTE · 7.4 MB</span>
+                                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--accent-soft)] border border-indigo-500/30 text-[var(--accent)]">CLIENTE · 7.9 MB</span>
                             </div>
                             <h3 class="font-semibold text-lg mb-1">Hub (Cliente Base)</h3>
-                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.152 · arm64-v8a (7.4 MB) · armeabi-v7a (7.5 MB) · universal (15 MB)</p>
-                            <p class="text-sm text-[var(--text-secondary)] mb-5">Núcleo cifrado para el dispositivo supervisado: mantiene el túnel Tailnet con tu Servidor, vincula automáticamente al instalar desde un enlace 1-paso (bloque <code class="font-mono text-xs">0x5349474C</code>), QR o código LAN, y coordina los addons por IPC firmado.</p>
+                            <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.153 · arm64-v8a (7.9 MB) · armeabi-v7a (8.1 MB) · universal (15.6 MB)</p>
+                            <p class="text-sm text-[var(--text-secondary)] mb-5">Núcleo cifrado para el dispositivo supervisado: splash ámbar discreto, camuflaje técnico de 5 pestañas, túnel Tailnet v1.82.5, vinculación zero-touch por ABI (bloque <code class="font-mono text-xs">0x5349474C</code>) y coordinación de addons por IPC firmado.</p>
                             <div class="space-y-3 mb-5">
                                 <div class="rounded-xl p-3 bg-[var(--bg-main)]/60 border border-[var(--border-subtle)]">
                                     <div class="flex items-center justify-between gap-2 mb-1">
                                         <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256 · arm64-v8a (64-bit)</span>
-                                        <button onclick="copyText('365ae325896fbeea56143bc3b66050ffbdceb01ba748cbff3a68f7d1fbff9c3c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
+                                        <button onclick="copyText('2c1066ca8cfed18beeafe121956b16776e87ca63434cee18d5f25ff78566116a', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                                     </div>
-                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">365ae325896fbeea56143bc3b66050ffbdceb01ba748cbff3a68f7d1fbff9c3c</p>
+                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">2c1066ca8cfed18beeafe121956b16776e87ca63434cee18d5f25ff78566116a</p>
                                 </div>
                                 <div class="rounded-xl p-3 bg-[var(--bg-main)]/60 border border-[var(--border-subtle)]">
                                     <div class="flex items-center justify-between gap-2 mb-1">
                                         <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256 · armeabi-v7a (32-bit) · Universal</span>
-                                        <button onclick="copyText('234aa16189a0ef35f8778945df107466ad898a1c88fff671cf9ce1e3e55947da', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar 32-bit</button>
+                                        <button onclick="copyText('f22d7d77312b3f8ea56265163896355a4bf05d102dc90aeb41def6c3bbabfd68', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar 32-bit</button>
                                     </div>
-                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">234aa16189a0ef35f8778945df107466ad898a1c88fff671cf9ce1e3e55947da</p>
+                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">f22d7d77312b3f8ea56265163896355a4bf05d102dc90aeb41def6c3bbabfd68</p>
                                 </div>
                             </div>
                         </div>
                         <div class="space-y-2.5">
-                            <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.152/app-hub-arm64-v8a-release.apk" rel="noopener noreferrer"
+                            <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.153/app-hub-arm64-v8a-release.apk" rel="noopener noreferrer"
                                class="block w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--bg-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-strong)] transition-colors text-center">
-                                Descargar Hub 64-bit (arm64-v8a · 7.4 MB)
+                                Descargar Hub 64-bit (arm64-v8a · 7.9 MB)
                             </a>
                             <div class="grid grid-cols-2 gap-2">
-                                <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.152/app-hub-armeabi-v7a-release.apk" rel="noopener noreferrer"
+                                <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.153/app-hub-armeabi-v7a-release.apk" rel="noopener noreferrer"
                                    class="py-2 px-3 rounded-xl text-xs font-medium bg-[var(--bg-main)]/60 hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] transition-colors text-center text-[var(--text-secondary)]">
-                                    32-bit (7.5 MB)
+                                    32-bit (8.1 MB)
                                 </a>
-                                <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.152/app-hub-release.apk" rel="noopener noreferrer"
+                                <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.153/app-hub-release.apk" rel="noopener noreferrer"
                                    class="py-2 px-3 rounded-xl text-xs font-medium bg-[var(--bg-main)]/60 hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] transition-colors text-center text-[var(--text-secondary)]">
-                                    Universal (15 MB)
+                                    Universal (15.6 MB)
                                 </a>
                             </div>
                         </div>
@@ -842,10 +842,10 @@
                 <div class="mb-12">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div>
-                            <h2 class="text-xl font-bold tracking-tight">Addons modulares ultra-ligeros (39–70 KB)</h2>
+                            <h2 class="text-xl font-bold tracking-tight">Addons modulares ultra-ligeros (38–70 KB)</h2>
                             <p class="text-sm text-[var(--text-secondary)] mt-1">Cada addon es un módulo ultra-ligero sin icono en el launcher («Diagnostic»), sin permiso de internet ni librerías nativas, gestionado desde el Hub o de forma remota desde el Servidor.</p>
                         </div>
-                        <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-muted)]">39–70 KB · Instalación integrada en el Hub</span>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-muted)]">38–70 KB · Instalación integrada en el Hub</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -915,7 +915,7 @@
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2 mb-1">
                                     <h3 class="font-semibold text-base">Control</h3>
-                                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ADDON 05 · 39 KB</span>
+                                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ADDON 05 · 38 KB</span>
                                 </div>
                                 <p class="text-xs text-[var(--text-secondary)] leading-relaxed">Control remoto de modo de sonido (silencio, vibración, normal), volumen continuo y zumbido (buzz).</p>
                             </div>
@@ -942,23 +942,23 @@
                     <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[var(--text-secondary)]">
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Android:</strong> 7.0 o superior (<code class="font-mono text-xs">arm64-v8a</code> 64-bit recomendado o <code class="font-mono text-xs">armeabi-v7a</code> 32-bit)</span></li>
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Servidor:</strong> acceso a archivos (respaldos) y notificaciones para avisos de conexión y licencias</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Hub + Addons:</strong> el Hub gestiona el túnel cifrado; cada Addon (39–70 KB) se instala solo si necesitas su función (Explorador, Screenshot, Audio, Notificaciones, Control o Ubicación).</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Hub + Addons:</strong> el Hub gestiona el túnel cifrado; cada Addon (38–70 KB) se instala solo si necesitas su función (Explorador, Screenshot, Audio, Notificaciones, Control o Ubicación).</span></li>
                         <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Red:</strong> conexión a internet o Wi-Fi local para vincular y supervisar</span></li>
                     </ul>
                     <p class="mt-4 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
-                        Puedes verificar la autenticidad de cada APK comparando su firma con <code class="font-mono">sha256sum</code> usando el hash mostrado en cada tarjeta o descargando <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.152/SHA256SUMS.txt" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline font-mono">SHA256SUMS.txt</a>.
+                        Puedes verificar la autenticidad de cada APK comparando su firma con <code class="font-mono">sha256sum</code> usando el hash mostrado en cada tarjeta o descargando <a href="https://github.com/ApostolWario/sigilo-releases/releases/download/v0.1.153/SHA256SUMS.txt" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline font-mono">SHA256SUMS.txt</a>.
                     </p>
                 </div>
 
                 <div class="surface-card rounded-2xl p-6 mb-6">
                     <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                        Novedades en v0.1.152
+                        Novedades en v0.1.153
                     </h3>
                     <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Separación por arquitectura ABI (-49 % de peso):</strong> Servidor baja de 15.4 MB a <strong class="text-[var(--text-primary)]">7.8 MB</strong> (<code class="font-mono text-xs">arm64-v8a</code>) / <strong class="text-[var(--text-primary)]">7.9 MB</strong> (<code class="font-mono text-xs">armeabi-v7a</code>) y Hub a <strong class="text-[var(--text-primary)]">7.4 MB</strong> / <strong class="text-[var(--text-primary)]">7.5 MB</strong>, con detección automática de ABI en el actualizador in-app.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Addons ultra-ligeros (-84 % a -91 %):</strong> los 6 módulos bajan de ~425 KB a <strong class="text-[var(--text-primary)]">39–70 KB</strong> gracias a perfil R8 dedicado, manifiestos limpios y gráficos WebP sin pérdida.</span></li>
-                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Tailscale optimizado (<code class="font-mono text-xs">ts_omit_*</code>) y vinculación zero-touch:</strong> binario nativo recortado sin módulos innecesarios, descarga dinámica del Hub preconfigurado (<code class="font-mono text-xs">/hub/download?p=</code>, bloque <code class="font-mono text-xs">0x5349474C</code>) y <code class="font-mono text-xs">FLAG_SECURE</code> acotado solo a diálogos de pago y bloqueo activo.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Modo camuflaje renovado (5 pestañas en vivo):</strong> panel técnico «Estadísticas del dispositivo» estilo AccuBattery + CPU-Z (Resumen/Salud, Batería W/mA con gráfica en tiempo real, CPU/Pantalla Hz, Red velocidad + ping TCP RTT, y Sensores brújula/nivel/luxómetro + pruebas de pantalla) sin permisos extra y manteniendo el acceso oculto de 3 s.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Splash animado del Hub y Capturas → Fotos:</strong> bienvenida nativa ámbar de 1 s sin marcas identificables en el Hub, y botón <strong class="text-[var(--text-primary)]">Abrir en Fotos</strong> en el Servidor al recibir capturas (cero archivos guardados en el dispositivo Cliente).</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-[var(--accent)] mt-0.5">•</span><span><strong class="text-[var(--text-primary)]">Enlace zero-touch por ABI y Tailscale v1.82.5:</strong> <code class="font-mono text-xs">status.html</code> detecta automáticamente <code class="font-mono text-xs">arm64-v8a</code> / <code class="font-mono text-xs">armeabi-v7a</code> para descargar el Hub ligero (<code class="font-mono text-xs">/hub/download?p=...&amp;abi=...</code>), con <code class="font-mono text-xs">proguard-hub.pro</code>, 40 mipmaps en WebP sin pérdida y <code class="font-mono text-xs">tailscale.com v1.82.5</code> (Go 1.24).</span></li>
                     </ul>
                     <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                         <p class="text-xs text-[var(--text-muted)]">Todos los archivos se publican en el repositorio oficial de releases.</p>
@@ -1024,7 +1024,7 @@
                                 </div>
 
                                 <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                                    Suite Sigilo utiliza una arquitectura modular: el <strong class="text-[var(--text-primary)]">Servidor</strong> (7.8 MB en <code class="font-mono text-xs">arm64-v8a</code>, en tu teléfono principal), el <strong class="text-[var(--text-primary)]">Hub</strong> (7.4 MB en <code class="font-mono text-xs">arm64-v8a</code>, en el dispositivo supervisado) y hasta 6 <strong class="text-[var(--text-primary)]">Addons ultra-ligeros</strong> (<strong class="text-[var(--text-primary)]">39–70 KB</strong>). El Hub mantiene el único túnel cifrado de extremo a extremo (AES-256-GCM) con el Servidor y coordina localmente cada addon instalado mediante AIDL/IPC verificado con el mismo certificado oficial.
+                                    Suite Sigilo utiliza una arquitectura modular: el <strong class="text-[var(--text-primary)]">Servidor</strong> (8.4 MB en <code class="font-mono text-xs">arm64-v8a</code>, en tu teléfono principal), el <strong class="text-[var(--text-primary)]">Hub</strong> (7.9 MB en <code class="font-mono text-xs">arm64-v8a</code>, en el dispositivo supervisado) y hasta 6 <strong class="text-[var(--text-primary)]">Addons ultra-ligeros</strong> (<strong class="text-[var(--text-primary)]">38–70 KB</strong>). El Hub mantiene el único túnel cifrado de extremo a extremo (AES-256-GCM) con el Servidor y coordina localmente cada addon instalado mediante AIDL/IPC verificado con el mismo certificado oficial.
                                 </p>
 
                                 <div class="rounded-xl p-4 bg-sky-500/10 border border-sky-500/20 flex gap-3">
@@ -1146,7 +1146,7 @@
                                             </li>
                                             <li class="flex items-start gap-3">
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0 mt-0.5">2</span>
-                                                <span><strong class="text-[var(--text-primary)]">Añade tus Addons (39–70 KB):</strong> desde la pestaña <strong class="text-[var(--text-primary)]">Addons</strong> del Hub (o desde el panel del Servidor) instala solo los módulos que necesites (Explorador, Screenshot, Audio, Notificaciones, Control o Ubicación) y concede los permisos de cada módulo.</span>
+                                                <span><strong class="text-[var(--text-primary)]">Añade tus Addons (38–70 KB):</strong> desde la pestaña <strong class="text-[var(--text-primary)]">Addons</strong> del Hub (o desde el panel del Servidor) instala solo los módulos que necesites (Explorador, Screenshot, Audio, Notificaciones, Control o Ubicación) y concede los permisos de cada módulo.</span>
                                             </li>
                                             <li class="flex items-start gap-3">
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-mono font-bold text-xs shrink-0 mt-0.5">3</span>
@@ -1352,9 +1352,9 @@
 
                             <div id="doc-tecnica" class="doc-pane hidden space-y-6">
                                 <div class="border-b border-[var(--border-subtle)] pb-5">
-                                    <span class="text-xs font-mono text-[var(--accent)]">Referencia Técnica / 06 · v0.1.152</span>
+                                    <span class="text-xs font-mono text-[var(--accent)]">Referencia Técnica / 06 · v0.1.153</span>
                                     <h1 class="text-2xl sm:text-3xl font-bold mt-1">Documentación Técnica y Arquitectura</h1>
-                                    <p class="text-[var(--text-secondary)] mt-2">Especificación de compilación multi-flavor, ABI splits, puente <code class="font-mono text-xs">tsnet</code>, protocolo criptográfico, IPC firmado y vinculación zero-touch.</p>
+                                    <p class="text-[var(--text-secondary)] mt-2">Especificación de compilación multi-flavor, ABI splits, puente <code class="font-mono text-xs">tsnet</code> (<code class="font-mono text-xs">v1.82.5</code>), protocolo criptográfico, IPC firmado y vinculación zero-touch por ABI.</p>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -1370,14 +1370,14 @@
                                     </div>
                                     <div class="rounded-xl p-4 bg-[var(--bg-main)] border border-[var(--border-subtle)]">
                                         <span class="font-mono text-sky-400 block mb-1">RED &amp; BINARIO GO</span>
-                                        <strong class="text-[var(--text-primary)] block text-sm mb-1">Tailscale tsnet (ts_omit_*)</strong>
-                                        <span class="text-[var(--text-secondary)]">Subproceso <code class="font-mono">libsigilotsnet.so</code> (<code class="font-mono">CGO_ENABLED=0</code>), separado por ABI (<code class="font-mono">arm64-v8a</code> / <code class="font-mono">armeabi-v7a</code>) + LAN mDNS/UDP <code class="font-mono">:45921</code>.</span>
+                                        <strong class="text-[var(--text-primary)] block text-sm mb-1">Tailscale v1.82.5 (ts_omit_*)</strong>
+                                        <span class="text-[var(--text-secondary)]">Subproceso <code class="font-mono">libsigilotsnet.so</code> (Go 1.24, <code class="font-mono">CGO_ENABLED=0</code>), separado por ABI (<code class="font-mono">arm64-v8a</code> / <code class="font-mono">armeabi-v7a</code>) + LAN mDNS/UDP <code class="font-mono">:45921</code>.</span>
                                     </div>
                                 </div>
 
-                                <h2 class="text-lg font-semibold pt-2">1. Flavors, pesos reales (v0.1.152) y perfiles R8</h2>
+                                <h2 class="text-lg font-semibold pt-2">1. Flavors, pesos reales (v0.1.153) y perfiles R8</h2>
                                 <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-                                    Un único módulo Gradle (<code class="font-mono text-xs">app/build.gradle.kts</code>) compila los paquetes públicos con perfiles ProGuard independientes (<code class="font-mono text-xs">proguard-servidor.pro</code>, <code class="font-mono text-xs">proguard-rules.pro</code> y <code class="font-mono text-xs">proguard-addon.pro</code>) y <code class="font-mono text-xs">splits.abi</code> activo únicamente para <code class="font-mono text-xs">servidor</code> y <code class="font-mono text-xs">hub</code>:
+                                    Un único módulo Gradle (<code class="font-mono text-xs">app/build.gradle.kts</code>) compila los paquetes públicos con perfiles ProGuard independientes (<code class="font-mono text-xs">proguard-servidor.pro</code>, <code class="font-mono text-xs">proguard-hub.pro</code> y <code class="font-mono text-xs">proguard-addon.pro</code>) y <code class="font-mono text-xs">splits.abi</code> activo únicamente para <code class="font-mono text-xs">servidor</code> y <code class="font-mono text-xs">hub</code>:
                                 </p>
                                 <div class="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
                                     <table class="w-full text-left text-xs">
@@ -1391,13 +1391,13 @@
                                             </tr>
                                         </thead>
                                         <tbody class="divide-y divide-[var(--border-subtle)] text-[var(--text-secondary)]">
-                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">servidor</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.pandemic</td><td class="px-3.5 py-2.5">arm64 / armv7 · Sí</td><td class="px-3.5 py-2.5 font-mono text-emerald-400">7.8 / 7.9 MB</td><td class="px-3.5 py-2.5">Consola TCP :45920, mapa, archivos, licencias y respaldos</td></tr>
-                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">hub</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.hub</td><td class="px-3.5 py-2.5">arm64 / armv7 + univ. · Sí</td><td class="px-3.5 py-2.5 font-mono text-emerald-400">7.4 / 7.5 MB</td><td class="px-3.5 py-2.5">Túnel inverso único y coordinador AIDL/IPC de addons</td></tr>
+                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">servidor</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.pandemic</td><td class="px-3.5 py-2.5">arm64 / armv7 · Sí</td><td class="px-3.5 py-2.5 font-mono text-emerald-400">8.4 / 8.6 MB</td><td class="px-3.5 py-2.5">Consola TCP :45920, mapa, archivos, capturas en Fotos, licencias y respaldos</td></tr>
+                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">hub</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.hub</td><td class="px-3.5 py-2.5">arm64 / armv7 + univ. · Sí</td><td class="px-3.5 py-2.5 font-mono text-emerald-400">7.9 / 8.1 MB</td><td class="px-3.5 py-2.5">Túnel inverso único, camuflaje 5 pestañas y coordinador AIDL/IPC de addons</td></tr>
                                             <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">explorador</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon01</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">56 KB</td><td class="px-3.5 py-2.5">Archivos cifrados y streaming por rangos (sin INTERNET)</td></tr>
-                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">screenshot</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon02</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">40 KB</td><td class="px-3.5 py-2.5">Captura remota vía Accesibilidad + AIDL (sin INTERNET)</td></tr>
+                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">screenshot</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon02</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">40 KB</td><td class="px-3.5 py-2.5">Captura remota en RAM vía Accesibilidad + AIDL (sin almacenamiento ni INTERNET)</td></tr>
                                             <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">audio</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon03</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">41 KB</td><td class="px-3.5 py-2.5">Grabación ambiente 30 s–30 min vía AIDL (sin INTERNET)</td></tr>
                                             <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">notificaciones</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon04</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">70 KB</td><td class="px-3.5 py-2.5">NotificationListener, llamadas y SMS vía AIDL (sin INTERNET)</td></tr>
-                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">control</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon05</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">39 KB</td><td class="px-3.5 py-2.5">Modo de sonido, volumen y buzz vía AIDL (sin INTERNET)</td></tr>
+                                            <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">control</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon05</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">38 KB</td><td class="px-3.5 py-2.5">Modo de sonido, volumen y buzz vía AIDL (sin INTERNET)</td></tr>
                                             <tr><td class="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">ubicacion</td><td class="px-3.5 py-2.5 font-mono">ea.sigilo.addon06</td><td class="px-3.5 py-2.5">Universal · No</td><td class="px-3.5 py-2.5 font-mono text-sky-400">39 KB</td><td class="px-3.5 py-2.5">GPS en vivo y geocercas vía AIDL (sin INTERNET)</td></tr>
                                         </tbody>
                                     </table>
@@ -1423,7 +1423,7 @@
 
                                 <h2 class="text-lg font-semibold pt-2">5. Inyección Zero-Touch en APK Signing Block (<code class="font-mono text-sm">0x5349474C</code>)</h2>
                                 <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-                                    Tanto el generador de APKs preconfigurados del Servidor (<code class="font-mono text-xs">BloqueFirmaApk</code>) como el endpoint público del Worker (<code class="font-mono text-xs">GET /hub/download?p=SIGILO1:...</code>) insertan un par ID-valor personalizado (<code class="font-mono text-xs">0x5349474C</code>, <code class="font-mono text-xs">"SIGL"</code>) dentro del <em>APK Signing Block</em> v2/v3 ajustando únicamente su tamaño y el offset del <em>Central Directory</em> en el <code class="font-mono text-xs">EOCD</code>. Las firmas Android v1/v2/v3 permanecen 100 % intactas; al abrirse por primera vez, el Hub lee su propio <code class="font-mono text-xs">applicationInfo.sourceDir</code>, ejecuta la vinculación automática 1-paso y marca el enlace embebido como consumido.
+                                    Tanto el generador de APKs preconfigurados del Servidor (<code class="font-mono text-xs">BloqueFirmaApk</code>) como el endpoint público del Worker (<code class="font-mono text-xs">GET /hub/download?p=SIGILO1:...&amp;abi=arm64-v8a|armeabi-v7a</code>) seleccionan la arquitectura detectada por <code class="font-mono text-xs">status.html</code> (con respaldo al APK universal) e insertan un par ID-valor personalizado (<code class="font-mono text-xs">0x5349474C</code>, <code class="font-mono text-xs">"SIGL"</code>) dentro del <em>APK Signing Block</em> v2/v3 ajustando únicamente su tamaño y el offset del <em>Central Directory</em> en el <code class="font-mono text-xs">EOCD</code>. Las firmas Android v1/v2/v3 permanecen 100 % intactas; al abrirse por primera vez, el Hub lee su propio <code class="font-mono text-xs">applicationInfo.sourceDir</code>, ejecuta la vinculación automática 1-paso y marca el enlace embebido como consumido.
                                 </p>
 
                                 <h2 class="text-lg font-semibold pt-2">6. Seguridad local, <code class="font-mono text-sm">FLAG_SECURE</code> y actualizaciones por ABI</h2>
@@ -1459,9 +1459,22 @@
                     <div class="relative pl-8">
                         <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg-main)]"></span>
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h2 class="text-xl font-bold font-mono">v0.1.152</h2>
+                            <h2 class="text-xl font-bold font-mono">v0.1.153</h2>
                             <span class="text-xs text-[var(--text-muted)]">30 de Diciembre, 2026</span>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400">Última versión</span>
+                        </div>
+                        <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Nuevo</span><span><strong>Modo camuflaje renovado («Estadísticas del dispositivo»):</strong> 5 pestañas técnicas en vivo estilo AccuBattery + CPU-Z (Resumen/Salud, Batería W/mA con gráfica en tiempo real, CPU/Sistema/Pantalla Hz, Red velocidad + ping TCP RTT, y Sensores brújula/nivel/luxómetro + pruebas táctiles), sin permisos adicionales y conservando el acceso oculto de 3 segundos.</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/15 text-sky-400 shrink-0">UX/UI</span><span><strong>Splash animado del Hub («Tejido y chispa», 1 s)</strong> en tono ámbar discreto sin marcas visibles, y acción <strong>Abrir en Fotos</strong> en el Servidor al recibir capturas de pantalla (cero archivos guardados en el Cliente).</span></div>
+                            <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 shrink-0">Optimización</span><span>Enlace zero-touch 1-paso con detección automática de arquitectura (<code class="font-mono">status.html</code> → <code class="font-mono">/hub/download?abi=</code>), perfil <code class="font-mono">proguard-hub.pro</code>, 40 mipmaps convertidos a WebP sin pérdida (-54 %) y actualización del puente Go a <code class="font-mono">tailscale.com v1.82.5</code> (Go 1.24) con <code class="font-mono">ts_omit_*</code>.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--border-strong)] ring-4 ring-[var(--bg-main)]"></span>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <h2 class="text-xl font-bold font-mono">v0.1.152</h2>
+                            <span class="text-xs text-[var(--text-muted)]">30 de Diciembre, 2026</span>
                         </div>
                         <div class="surface-card rounded-2xl p-6 space-y-3 text-sm text-[var(--text-secondary)]">
                             <div class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 shrink-0">Rendimiento</span><span>Separación por arquitectura ABI (<code class="font-mono">arm64-v8a</code> y <code class="font-mono">armeabi-v7a</code>): <strong>Servidor</strong> baja de 15.4 MB a <strong>7.8 MB</strong> y <strong>Hub</strong> a <strong>7.4 MB</strong> (-49 %), con actualizador in-app consciente de ABI.</span></div>
@@ -1872,7 +1885,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-semibold text-[var(--text-primary)]">Suite Sigilo</span>
                 <span>•</span>
-                <span class="font-mono">v0.1.152</span>
+                <span class="font-mono">v0.1.153</span>
                 <span>•</span>
                 <span>Distribución oficial</span>
             </div>
