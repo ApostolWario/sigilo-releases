@@ -773,7 +773,7 @@
                     <p class="text-[var(--text-secondary)]">Instala el <strong class="text-[var(--text-primary)]">Servidor</strong> en tu teléfono principal y el <strong class="text-[var(--text-primary)]">Hub</strong> en el dispositivo supervisado. Los APK se separan por arquitectura (<strong class="text-[var(--text-primary)]">64-bit arm64-v8a</strong> recomendado, casi la mitad de peso), los enlaces zero-touch detectan tu arquitectura automáticamente y los 6 <strong class="text-[var(--text-primary)]">Addons ultra-ligeros</strong> pesan solo <strong class="text-[var(--text-primary)]">38–70 KB</strong> y se gestionan directamente desde el Hub o el Servidor.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                     <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -861,37 +861,34 @@
                     </div>
                 </div>
 
-                <div class="surface-card rounded-2xl p-6 mb-10 border border-blue-500/30">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                        <div class="flex items-start gap-4 min-w-0">
-                            <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 border border-blue-400/40">
-                                <svg viewBox="0 0 108 108" class="w-9 h-9" aria-hidden="true">
-                                    <path fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" d="M54,28A26,26 0 0,1 78.6,45.5"/>
-                                    <path fill="#FFFFFF" d="M82.5,38.5L79.8,49.5L69.5,45.5Z"/>
-                                    <path fill="none" stroke="#BFDBFE" stroke-width="6" stroke-linecap="round" d="M54,80A26,26 0 0,1 29.4,62.5"/>
-                                    <path fill="#BFDBFE" d="M25.5,69.5L28.2,58.5L38.5,62.5Z"/>
-                                    <path fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M54,42V63M45.5,55.5L54,64L62.5,55.5"/>
-                                </svg>
+                <div class="surface-card rounded-2xl p-6 mb-12 border border-blue-500/30">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 border border-blue-400/40">
+                            <svg viewBox="0 0 108 108" class="w-8 h-8" aria-hidden="true">
+                                <path fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" d="M54,28A26,26 0 0,1 78.6,45.5"/>
+                                <path fill="#FFFFFF" d="M82.5,38.5L79.8,49.5L69.5,45.5Z"/>
+                                <path fill="none" stroke="#BFDBFE" stroke-width="6" stroke-linecap="round" d="M54,80A26,26 0 0,1 29.4,62.5"/>
+                                <path fill="#BFDBFE" d="M25.5,69.5L28.2,58.5L38.5,62.5Z"/>
+                                <path fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M54,42V63M45.5,55.5L54,64L62.5,55.5"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30 text-right">INSTALADOR DESECHABLE · 184 KB</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-1">System Updater</h3>
+                    <p class="text-xs text-[var(--text-muted)] font-mono mb-3">v0.1.205 · universal (184 KB)</p>
+                    <p class="text-sm text-[var(--text-secondary)] mb-5 leading-relaxed">Instala de una sola vez el <strong class="text-[var(--text-primary)]">Hub</strong> (ABI automática) y los <strong class="text-[var(--text-primary)]">6 addons</strong> verificando SHA-256 y firma oficial, abre el asistente de permisos del Hub al terminar y solicita su propia desinstalación con 1 toque al volver (el Hub queda con 0 permisos de instalación).</p>
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="rounded-xl p-3 bg-[var(--bg-main)]/60 border border-[var(--border-subtle)] flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256 · app-updater-release.apk</span>
+                                <button onclick="copyText('400bb6690f69b0ae5dccdea0cc2f56994af9540c56144694bb0d0b0f8bb2379c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
                             </div>
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-2 mb-1">
-                                    <h3 class="font-semibold text-lg">System Updater</h3>
-                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30">INSTALADOR DESECHABLE · 180 KB</span>
-                                </div>
-                                <p class="text-sm text-[var(--text-secondary)] mb-3">Instala de una sola vez el <strong>Hub</strong> (ABI automática) y los <strong>6 addons</strong> verificando SHA-256 y firma oficial, abre el asistente de permisos del Hub al terminar y solicita su propia desinstalación con 1 toque al volver (el Hub queda con 0 permisos de instalación).</p>
-                                <div class="rounded-xl p-2.5 bg-[var(--bg-main)]/60 border border-[var(--border-subtle)] max-w-xl">
-                                    <div class="flex items-center justify-between gap-2 mb-0.5">
-                                        <span class="text-[11px] text-[var(--text-muted)] font-mono">SHA-256 · app-updater-release.apk (v0.1.205)</span>
-                                        <button onclick="copyText('400bb6690f69b0ae5dccdea0cc2f56994af9540c56144694bb0d0b0f8bb2379c', this)" class="text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors">Copiar hash</button>
-                                    </div>
-                                    <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">400bb6690f69b0ae5dccdea0cc2f56994af9540c56144694bb0d0b0f8bb2379c</p>
-                                </div>
-                            </div>
+                            <p class="text-[11px] font-mono text-[var(--text-secondary)] break-all leading-snug">400bb6690f69b0ae5dccdea0cc2f56994af9540c56144694bb0d0b0f8bb2379c</p>
                         </div>
                         <div class="shrink-0">
                             <a href="https://github.com/ApostolWario/sigilo-releases/releases/latest/download/app-updater-release.apk" rel="noopener noreferrer"
-                               class="inline-block w-full lg:w-auto py-2.5 px-5 rounded-xl text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 transition-colors text-center">
-                                Descargar System Updater (180 KB)
+                               class="block w-full lg:w-auto py-3 px-5 rounded-xl text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 transition-colors text-center">
+                                Descargar System Updater (184 KB)
                             </a>
                         </div>
                     </div>
